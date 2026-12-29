@@ -1,0 +1,23 @@
+#sea{width:100%;margin-top:7px;gap:8px;min-height:39px;border-radius:10px;background:#aee3ec;color:#112d3a;font-size:1rem;font-weight:600}
+#sea:hover,#sea:focus-visible{background:#d9f9ff}
+#sea span{font-size:.875rem;background:#184453;color:#e3fcff;padding:1px 7px;border-radius:12px}
+#sea svg,.seaCard svg{width:19px;height:19px;flex-shrink:0}
+.seaChoose{position:relative;margin:10px 0}
+.seaChoose select{appearance:none;display:block;width:100%;background:#213849;color:#fff0d6;border:1px solid #63808e;border-radius:8px;padding:8px 31px 8px 11px;font:1.26rem Georgia;cursor:pointer}
+.seaChoose svg{pointer-events:none;position:absolute;right:9px;top:11px;color:#99e5ef}
+#card.seaCard{width:342px}
+.seaStops{margin-top:11px}
+.seaStops>div{display:flex;align-items:center;border-top:1px solid #ffffff20}
+.seaStops button[data-spot]{display:block;flex:1;text-align:left;padding:7px 4px;line-height:1.3}
+.seaStops button strong{font-size:.94rem;font-weight:500;display:block}
+.seaStops small{color:#b4cfdf;font: .875rem ui-monospace,Menlo,monospace;white-space:pre}
+.seaStops button[data-coord]{width:38px;min-height:42px;color:#a6d9cd}
+.seaStops button:hover,.seaStops button.picked{color:#ffdc94;background:#ffffff0b}
+#card.seaCard .extras91{border-top:1px solid #ffffff20}
+#card.seaCard .extras91 button{color:#9fe6ee;font-size:.94rem}
+@media(max-width:1070px){#card.seaCard{width:calc(100% - 24px);max-height:45dvh}#card.seaCard p{font-size:.91rem}#card.seaCard .seaChoose{margin:4px 0 7px}.seaStops{margin-top:7px}.seaStops button[data-spot]{padding-block:4px}}
+@media(max-height:700px){header{height:88px}#sea,#sail{min-height:32px}.brand{bottom:12px}}
+.seaStops button[data-spot]{position:relative;padding-left:34px}
+.seaStops button[data-spot]::before{content:attr(data-letter);position:absolute;left:1px;top:50%;transform:translateY(-50%);border:1px solid #ffce87;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;color:#ffdc94;font-size:.88rem}
+.seaStops button[data-spot="1"]::before{border-color:#95edf3;color:#b1f1ff}
+.seaStops button[data-spot="2"]::before,.seaStops button[data-spot="3"]::before{border-color:#95edf3;color:#b1f1ff}

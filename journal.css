@@ -1,0 +1,76 @@
+#openBook{width:100%;margin:12px 0 2px;padding:8px 13px;border:1px solid #e8c98644;background:#edca8010;border-radius:10px;color:var(--gold);display:flex;justify-content:space-between;font-size:14px}#openBook:hover{background:#e8c98622}
+#journal,#relief{color:var(--gold);font:600 16px Georgia}#exp{margin:auto;padding:0;width:min(910px,96vw);max-width:96vw;color:var(--ink2,#f4f3e7);background:#122133;border:1px solid #b39c6c60;border-radius:20px;box-shadow:0 20px 85px #07111fee}#exp::backdrop{background:#06111dc0;backdrop-filter:blur(4px)}
+#exp section{padding:24px;max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+#exp h2{font:normal 30px Georgia;margin:5px 0 18px;color:#ffe9be}#exp h3{font:normal 21px Georgia;color:#fbdfac;margin:0 0 8px}#exp small{color:#d9bd85;letter-spacing:1.6px;font-size:11px}
+#exp p{font-size:15px;line-height:1.6;color:#c5d0dc;margin:7px 0 12px}
+#exp button,#exp select,#exp input{font:inherit;background:#20354b;color:#f5e5c4;border-radius:10px;border:1px solid #c9d8e421;padding:9px 13px;cursor:pointer;text-align:left}#exp input{max-width:100%}#exp button:hover,#exp button.on{background:#ecd095;color:#102031}#exp nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #ffffff20;margin:0 0 17px;padding-bottom:15px}#exp nav button{font-size:14px}#exp [data-dismiss]{float:right;font-size:24px;line-height:1}
+#exp .eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:13px;margin:12px 0}
+#exp .eg article,#exp details{padding:16px;background:#1a2e42;border:1px solid #ddd7bf15;border-radius:13px}#exp details{margin-top:7px}#exp summary{color:#f3dbac;cursor:pointer}#exp article img{width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:8px;margin-bottom:12px}#exp article p{font-size:14px}
+#exp canvas{width:100%;display:block;touch-action:none;height:clamp(245px,50vh,580px);border-radius:14px;cursor:grab;background:#0c1a28;margin:10px 0}#exp canvas:active{cursor:grabbing}
+#exp .econtrols{display:flex;gap:7px;align-items:center;flex-wrap:wrap}#exp .econtrols select{min-width:0;max-width:100%}#exp .progress8{height:6px;background:#0d1923;border-radius:6px;margin:10px 0 22px;overflow:hidden}#exp .progress8 i{height:100%;display:block;background:var(--gold)}
+@media(max-width:700px){#exp section{padding:15px}#exp h2{font-size:24px}#exp nav button{padding:7px 9px}#exp article img{aspect-ratio:2}#exp .eg{grid-template-columns:1fr}}
+@media(max-height:580px){#journal{display:none}#zoom{gap:4px}#zoom .square{width:36px;height:36px}}
+#exp .silkHeader,#silkDetail>div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#exp .silkHeader h3{margin:0;font:normal 26px Georgia;color:#ffe8b5}
+.silkHeader span{color:#bed1dc;font-size:14px}
+.silkMap{position:relative;overflow:hidden;aspect-ratio:2160/826;margin:12px 0;border-radius:12px;background:#1a2934}
+.silkMap img{position:absolute;top:-25.4237%;width:100%;height:auto;left:0}
+#exp .silkMap button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#102332;color:#ffdd91;border:2px solid #e6bf78;padding:0;width:clamp(23px,3.8vw,32px);aspect-ratio:1;font:bold 15px Georgia}
+#exp .silkMap button[aria-pressed=true],#exp .silkMap button:hover{background:#ffda8b;color:#112336;box-shadow:0 0 0 5px #f4cf8740,0 0 19px #e6ac50}
+.silkStops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#exp .silkStops button{font-size:14px;justify-content:flex-start;padding:9px 10px;gap:8px}
+.silkStops strong{font:600 16px Georgia;min-width:16px;text-align:center}
+#exp .silkStops button[aria-pressed=true]{color:#ffdc94;background:#493c2c;border-color:#c49b58}
+#silkDetail{margin:12px 0;padding:12px 15px;background:#0e1c2b;border-left:3px solid #dbb472;border-radius:0 10px 10px 0}
+#silkDetail b{color:#ffe7b5;font:normal 20px Georgia}
+#exp #silkDetail p{font-size:16px;margin:6px 0 0}
+#exp #silkXYZ{font-size:14px;color:#a6f1d8;padding:5px 9px;background:transparent}
+#exp #silkXYZ svg{width:16px;height:16px}
+#exp .silkLinks button,.silkLinks a{font-size:14px}.silkLinks a{color:#efcf90;padding:7px;text-underline-offset:3px}
+#exp .silkLinks{margin-bottom:13px}
+@media(max-width:620px){.silkStops{grid-template-columns:repeat(2,minmax(0,1fr))}#exp .silkStops button{padding:7px 5px;gap:3px;min-height:44px}#exp .silkHeader h3{font-size:22px}#exp .silkMap button{width:22px;font-size:13px}#exp .silkHeader span{font-size:13px}#silkDetail{padding:10px}}
+@media(min-width:810px){#exp nav button{padding:8px 8px}#exp nav{gap:5px}}
+@media(min-width:760px) and (max-height:900px){#exp section{padding:16px 21px;max-height:94dvh}#exp h2{margin-bottom:10px}#exp nav{padding-bottom:10px;margin-bottom:10px}.silkMap{margin:8px 0}#exp .silkStops button{padding:7px 10px}#silkDetail{margin:8px 0;padding:8px 12px}}
+
+#sail{width:100%;margin-top:7px;gap:8px;min-height:37px;border:1px solid #6cd3e966;border-radius:10px;background:#224153;color:#b1f1ff;font-size:15px}
+#sail:hover,#sail:focus-visible{background:#27566b}
+#sail svg,#waterway svg{width:20px;height:20px}
+#waterway{display:none;color:#a2efff}
+#riverPins{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#riverPins button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid #93f6ff;color:white;background:#123547;box-shadow:0 2px 6px #05121cb5}
+#riverPins button[hidden]{display:none}
+#riverPins button.here,#riverPins button:hover{background:#ffdf91;color:#172131;border-color:#fff8d3}
+#riverPins span{position:absolute;left:36px;font:16px Georgia;white-space:nowrap;line-height:1.15;padding:5px 9px;border-radius:6px;background:#0a1c2be8;color:#f6faf3;box-shadow:0 2px 6px #07111c55}
+#riverPins .flip span{left:auto;right:36px}
+#riverPins .compact:not(:hover):not(:focus) span{display:none}
+#card.voyage{right:18px;top:50%;transform:translateY(-46%);width:316px;max-height:calc(100% - 135px)}
+#card.voyage p{font-size:16px;line-height:1.43;margin:10px 0 14px}
+#card.voyage h2{margin:6px 0 12px;font-size:24px}
+#card.voyage .view91{display:block;width:100%;height:124px;object-fit:cover;border-radius:9px;margin:6px 0 10px}
+#card.voyage .next91{background:#b4edec;color:#122535}
+.extras91,.legend91{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#bcd3de;gap:6px}
+.extras91 button{gap:6px;margin-top:8px;padding:5px 0}
+.extras91 button:hover{color:#fff4d2}
+.legend91 span:before{content:'';display:inline-block;width:20px;margin:0 6px 4px 0;border-top:3px dashed #f8cb78}
+.legend91 span+span:before{border-top:3px solid #5ee6ff}
+.sailing #zoom{bottom:76px;right:auto;left:18px}
+.sailing #compass,.sailing #waterway{display:none}
+@media(max-width:780px){#waterway{display:inline-flex}}
+@media(max-width:1070px){
+ #card.voyage{width:calc(100% - 24px);top:auto;bottom:10px;right:12px;left:auto;transform:none;padding:12px 15px;max-height:41dvh}
+ #card.voyage .view91{display:none}
+ #card.voyage h2{font-size:22px;margin:1px 0 6px}
+ #card.voyage p{font-size:15px;line-height:1.36;margin:7px 0}
+ #card.voyage .extras91 button{margin-top:4px;padding-block:2px}
+ .sailing #zoom,.sailing #bottom{display:none}
+ #riverPins span{font-size:14px}
+ #riverPins button{width:27px;height:27px}
+}
+@media (max-height:610px){#card.voyage .view91{display:none}#riverPins span{font-size:14px}}
+#card.voyage .actions button{min-height:38px;border-radius:8px;padding:0 12px;flex:1}
+#card.voyage .actions button:first-child{box-shadow:inset 0 0 0 1px #b6d2e443}
+#card.voyage .actions button:hover{filter:brightness(1.12)}
+#riverPins .lake-up span{bottom:22px}
+#riverPins .grottolabel span{top:12px}
+#riverPins .compact span{display:none!important}
+@media(max-width:1070px){body:not(.sailing):has(#card:not([hidden])) #zoom{bottom:calc(44dvh + 18px);gap:4px}body:not(.sailing):has(#card:not([hidden])) #zoom .square{height:36px;width:36px}}
