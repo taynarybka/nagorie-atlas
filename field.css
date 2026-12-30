@@ -130,3 +130,15 @@
 .atlas #map .top #floo[aria-pressed=true]{color:white;background:#16574b}
 @media(max-width:760px){.home #shell #bar{gap:13px!important}.home #shell #bar .imprint img{width:53px}}
 @media(max-width:360px){.home #shell #bar .imprint img{display:none}.home #shell #bar{gap:9px!important}}
+
+.atlas #floorMaps{display:flex;position:absolute;left:22px;top:75px;align-items:center;gap:8px;z-index:2}
+.atlas #map #floorMaps #openCuts{position:static}
+.atlas #map.cutting #floorMaps{display:none}
+.atlas #castleLink{display:flex;align-items:center;background:#173f37;color:#fff4d6;font-size:15px;height:38px;padding:0 16px;text-decoration:none;box-shadow:0 2px 5px #1129294a;border-radius:3px}
+.atlas #castleLink:hover{background:#71322b}
+.atlas .sliceMode{flex-wrap:wrap}
+@media(max-width:780px){
+.atlas #floorMaps{left:12px;top:65px;gap:6px}
+.atlas #castleLink,.atlas #map #floorMaps #openCuts{font-size:13px;padding:0 10px;height:34px}
+}
+@media(max-width:380px){.atlas #map #floorMaps #openCuts svg{display:none}.atlas #castleLink,.atlas #map #floorMaps #openCuts{font-size:12px;padding:0 7px}}

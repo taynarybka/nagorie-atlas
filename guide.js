@@ -58,7 +58,7 @@ function home(){
  <div class="spread">
  <article class="plateMap"><a href="atlas.html#0/8250/-2500/1.3/0" class="window" aria-label="Хогвартс в атласе"><div class="quadrants">${['15_-6','16_-6','15_-5','16_-5'].map(x=>'<img alt="" src="tiles/'+x+'.webp">').join('')}<span>Хогвартс</span></div></a>
  <div class="caption"><a href="atlas.html">Открыть атлас ↗</a><small>X 8250　Z −2500</small></div>
- <div class="nearby">На карте <a href="atlas.html#fire">Камины</a><a href="atlas.html#slice/hall">Зал распределения</a><a href="fate.html">Материки</a></div>
+ <div class="nearby"><a href="castle.html">Хогвартс в 3D</a> <a href="atlas.html#fire">Камины</a><a href="atlas.html#slice/hall">Зал распределения</a><a href="fate.html">Материки</a></div>
  </article>
  <nav class="contents" aria-label="Разделы справочника">${contents.map(([href,t,d])=>'<a href="'+href+'"><span>'+t+'</span><small>'+d+'</small></a>').join('')}</nav>
  </div>
@@ -193,8 +193,9 @@ function find(){
  const onMap=q.trim()?mapLocations.filter(([n,k,url,x,z])=>norm(n+' '+k+' '+x+' '+z).includes(norm(q))):[];
  const inBook=matches.map(e=>`<a href="${hash(e.id)}">${icon(e.group)}<span>${e.label}<small>${e.region} · ${e.effect||chapter(e.group)}</small></span></a>`).join('');
  const links=onMap.map(([n,k,url,x,z])=>`<a href="${esc(url)}">${icon('pin')}<span>${esc(n)}<small>${esc(k)} · X ${x}　Z ${z}</small></span></a>`).join('');
+ const castleLink=!q.trim()||['хогвартс в 3d','хогвартс 3д','объемная карта','карта замка','этажи','срезы','комнаты','лестницы'].some(v=>v.includes(norm(q.trim())))?'<a href="castle.html">'+icon('map')+'<span>Хогвартс в 3D<small>Комнаты, этажи и пути по замку</small></span></a>':'';
  const mapLink=!q.trim()||['атлас мира','карта мира','интерактивная карта','этажи','срезы'].some(v=>v.includes(norm(q.trim())))?'<a href="atlas.html">'+icon('map')+'<span>Атлас мира<small>Четыре материка · Маршруты и срезы</small></span></a>':'';
- $('#matches').innerHTML=(!q.trim()||'бестиарий звери биомы животные болота клювокрыл дракон инкубатор яйцо разведение змея василиск метла полёт доверие питомцы рыбы природа'.includes(norm(q.trim()))?'<a href="animals.html">'+icon('book')+'<span>Звери и биомы<small>Портреты, разведение и полёты</small></span></a>':'')+((!q.trim()||'спорт игры правила квиддич кольца метла тренировка кубок балет лилий диск ледяное кольцо силовой круг след зверя танец тайфуна трасса молний гонки школы'.includes(norm(q.trim()))?'<a href="sports.html">'+icon('star')+'<span>Спорт шести школ<small>Площадки, правила и управление</small></span></a>':'')+ledgerLink(q)+commandShortcut(q)+mapLink+inBook+(links?'<h3>На картах · '+onMap.length+'</h3>'+links:''))||'<p>Совпадений нет. Попробуй другое слово.</p>';
+ $('#matches').innerHTML=(!q.trim()||'бестиарий звери биомы животные болота клювокрыл дракон инкубатор яйцо разведение змея василиск метла полёт доверие питомцы рыбы природа'.includes(norm(q.trim()))?'<a href="animals.html">'+icon('book')+'<span>Звери и биомы<small>Портреты, разведение и полёты</small></span></a>':'')+((!q.trim()||'спорт игры правила квиддич кольца метла тренировка кубок балет лилий диск ледяное кольцо силовой круг след зверя танец тайфуна трасса молний гонки школы'.includes(norm(q.trim()))?'<a href="sports.html">'+icon('star')+'<span>Спорт шести школ<small>Площадки, правила и управление</small></span></a>':'')+ledgerLink(q)+commandShortcut(q)+castleLink+mapLink+inBook+(links?'<h3>На картах · '+onMap.length+'</h3>'+links:''))||'<p>Совпадений нет. Попробуй другое слово.</p>';
  $('#matches').scrollTop=0;
 }
 function openSearch(){dialog.showModal();$('#seek').value='';find();$('#seek').focus()}
