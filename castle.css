@@ -101,6 +101,7 @@ aside{flex:none;border:0;border-top:1px solid var(--line)}
 #tip{display:none}#labels button{font-size:11px;padding:4px 6px}
 }
 @media(max-width:375px){header .back span{font-size:0}header .back span:after{font-size:13px;content:'Атлас'}header div{gap:0}#help{width:30px}}
-@media(max-height:575px) and (max-width:780px){main{display:grid;grid-template-columns:245px 1fr}#scene{order:1}aside{overflow:auto}#controls button{height:32px;width:32px}#tools button{padding:0 6px}#height{bottom:3px}}
+@media(max-height:575px) and (max-width:780px) and (min-width:540px){main{display:grid;grid-template-columns:245px 1fr}#scene{order:1}aside{overflow:auto}#controls button{height:32px;width:32px}#tools button{padding:0 6px}#height{bottom:3px}}
 
 #tip{width:fit-content;max-width:95%;left:50%;transform:translateX(-50%);background:#191518de;color:#f7ecdb;padding:3px 8px;border-radius:4px;bottom:8px}
+@media(min-width:781px) and (max-height:505px){:root{--head:46px}h1{font-size:20px}#tip{display:none}#height{bottom:8px}#controls{top:12px}#controls button{height:35px}#plan{padding:7px 12px}.points{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center}#from,#to{min-width:0;background:none;border:0;padding:2px;min-height:44px;font-size:14px}#to{padding-left:9px}.points span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#swap{position:static;width:30px;height:30px;transform:rotate(90deg)}.actions button{min-height:34px;font-size:14px}#stephead{padding:1px 14px}#more{padding:5px 10px}#steps button{padding:6px 12px}}
