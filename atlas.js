@@ -349,7 +349,7 @@ function draw(){
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
   for(let [u,v,text,angle] of [[5850,-1460,'ЗАПАДНОЕ МОРЕ',-1.24],[11150,-1840,'СЕВЕРНОЕ МОРЕ',.17],[11550,3590,'ВОСТОЧНЫЙ ЗАЛИВ',-1.2],[6150,4040,'МОРЕ ТУМАНОВ',-.91],[8870,5620,'ПРОЛИВ',0]]){
    let [px,py]=project(u,v);if(px<26||px>W-26||py<65||py>H-60)continue;
-   ctx.save();ctx.translate(px,py);ctx.rotate(angle);ctx.font='italic '+clamp(zoom*183,10,16)+'px Cormorant, Georgia';ctx.fillStyle='#bedeeac4';ctx.fillText(text,0,0);ctx.restore()
+   ctx.save();ctx.translate(px,py);ctx.rotate(angle);ctx.font='500 '+clamp(zoom*183,10,16)+'px Cormorant, Georgia';ctx.fillStyle='#bedeeac4';ctx.fillText(text,0,0);ctx.restore()
   }ctx.restore()
  }
  roadLayer();for(let [k,path] of lines){

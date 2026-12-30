@@ -2,7 +2,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="silver.webp" as="image"><title>Нагорье · Полевой справочник</title>
 <link rel="icon" href="seal.svg"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="scroll.css?v=3303">
-<script>if(/^#(slice|walk|fire|sea|silk|boats|221b|\d+\/)/.test(location.hash))location.replace('atlas.html'+location.search+location.hash)</script><link rel="stylesheet" href="economy.css?v=3601"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="field.css?v=1"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=03"></head>
+<script>if(/^#(slice|walk|fire|sea|silk|boats|221b|\d+\/)/.test(location.hash))location.replace('atlas.html'+location.search+location.hash)</script><link rel="stylesheet" href="economy.css?v=3601"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="field.css?v=argent04"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=04"></head>
 <body><template id="cover"><style>*{box-sizing:border-box}
 
 :host{display:block;line-height:normal;color-scheme:dark;font:15px Onest,Arial,sans-serif}
@@ -56,7 +56,7 @@ h2{font:400 clamp(29px,2.4vw,55px)/1.2 var(--serif);letter-spacing:-.024em}
 .chapter svg{grid-area:arrow;justify-self:end;width:20px}
 .under{padding:1vw 0 2.8vw}
 .folio{border-top:1px solid var(--rule);padding:1.4vw 0}
-.folio h2{font:italic 500 clamp(25px,2vw,40px) Cormorant}
+.folio h2{font:550 clamp(25px,2vw,40px) Cormorant}
 .folio nav,footer{display:flex;gap:2vw;flex-wrap:wrap}
 footer{padding:2.5vw 0;border-top:1px solid var(--rule)}
 footer span{font:22px Prata;color:var(--gold)}
@@ -66,17 +66,17 @@ footer span{font:22px Prata;color:var(--gold)}
 [data-skin="2"] .art{background-image:url(silver.webp)}
 [data-skin="2"] .title{margin:0;align-items:center;padding-top:5.5vw}
 [data-skin="2"] h1{font-size:7.7vw;font-weight:450;text-transform:uppercase;letter-spacing:.12em;text-indent:.12em;line-height:1.07;color:#faf3e6}
-[data-skin="2"] .title p{order:1;font:italic 500 clamp(22px,2.15vw,45px) Cormorant;letter-spacing:.02em;text-transform:none;color:#f1d8ae;margin:.2vw 0}
+[data-skin="2"] .title p{order:1;font:400 clamp(18px,1.42vw,29px)/1.4 Prata,serif;letter-spacing:.018em;text-transform:none;color:#e3d6c3;margin:.8vw 0 .45vw}
 [data-skin="2"] .title p:before{display:none}
 [data-skin="2"] .actions{order:2;margin-top:1.95vw}
 [data-skin="2"] .opening{background:linear-gradient(120deg,#310d14 0%,#54131c 42%,#360c12 90%)}
 [data-skin="2"] .index{padding-top:2.5vw}
 [data-skin="2"] .lead{justify-content:center}
-[data-skin="2"] .lead h2{display:flex;align-items:center;gap:1.8vw;font-style:italic;font-size:clamp(36px,3vw,56px)}
+[data-skin="2"] .lead h2{display:flex;align-items:center;gap:1.8vw;font-size:clamp(36px,3vw,56px)}
 [data-skin="2"] .lead h2:before,[data-skin="2"] .lead h2:after{content:'';width:5vw;height:1px;background:var(--rule)}
 [data-skin="2"] .lead a{display:none}
 [data-skin="2"] .chapter{display:flex;flex-direction:column;align-items:center;text-align:center}
-[data-skin="2"] .chapter i{align-self:center;padding:0;font:italic 500 17px Cormorant}
+[data-skin="2"] .chapter i{align-self:center;padding:0;font:500 17px Cormorant}
 [data-skin="2"] .chapter svg{display:none}
 [data-skin="2"] .under{padding-top:3vw}
 
@@ -115,7 +115,7 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 [data-skin="2"] .art{height:100%;background-size:148% auto;background-position:69% 100%;mask-image:linear-gradient(transparent 40%,black 60%)}
 [data-skin="2"] .title{padding-top:60px}
 [data-skin="2"] h1{font-size:clamp(44px,12.7vw,85px);letter-spacing:.08em;text-indent:.08em}
-[data-skin="2"] .title p{margin:6px 0 0;font-size:24px}
+[data-skin="2"] .title p{margin:12px 0 2px;font-size:16px}
 [data-skin="2"] .actions{margin-top:22px}
 [data-skin="2"] .index{padding:22px 0}
 [data-skin="2"] .chapter{display:grid;text-align:left}.chapter i{font-size:16px;justify-self:start}
@@ -131,7 +131,8 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 /* Лист оглавления */
 [data-skin="2"] .opening{background:radial-gradient(ellipse at 48% 71%,#511420,#330d15 68%,#220b0f)}
 [data-skin="2"] .index{max-width:1536px;padding-bottom:clamp(35px,4vw,86px)}
-[data-skin="2"] .lead h2{font-weight:500}
+[data-skin="2"] .lead h2{font-weight:550;letter-spacing:-.02em}
+[data-skin="2"] .lead h2:before,[data-skin="2"] .lead h2:after{display:none}
 [data-skin="2"] .chapter{position:relative;isolation:auto;padding:clamp(20px,2.1vw,38px) 0}
 [data-skin="2"] .chapter:before{
  content:"";display:block;width:clamp(82px,7vw,120px);aspect-ratio:1;mix-blend-mode:screen;
@@ -143,7 +144,7 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 .chapter:nth-child(8){--plate:97% 97%}.chapter:nth-child(9){--plate:0% 48%}
 [data-skin="2"] .chapter:hover:before{transform:translateY(-3px)}
 [data-skin="2"] .chapter span{font-weight:550}
-[data-skin="2"] .chapter i{font-size:16px;position:absolute;left:2px;top:17px}
+[data-skin="2"] .chapter i{font:400 14px Prata,serif;position:absolute;left:2px;top:17px}
 [data-skin="2"] .chapter:hover span{color:#f4d492}
 [data-skin="2"] .under{max-width:1536px}
 [data-skin="2"] .folio a{padding:7px 0}

@@ -68,7 +68,7 @@
 .ridge{position:absolute;width:136px;right:0;bottom:-1px}
 .atlas .brand{left:20px;bottom:15px}
 .atlas .brand h1{font:40px/1.12 var(--type);color:inherit;text-shadow:none;letter-spacing:-1.6px}
-.atlas .brand span{color:var(--fern);font:italic 18px/1.2 var(--type)}
+.atlas .brand span{color:var(--fern);font:18px/1.2 var(--type)}
 .atlas .hidebar{color:var(--pine);top:0;right:0}
 .atlas #bar{padding:16px 16px 0}
 .atlas #find{background:#fffdf6;border:1px solid #aeb9aa;color:var(--fern);border-radius:3px;height:42px}
@@ -79,7 +79,7 @@
 .atlas .tabs button{flex:none;padding:0 4px;color:var(--fern);height:44px;font:15px "Segoe UI",sans-serif;border-radius:0}
 .atlas .tabs button.selected{color:var(--rust);font-weight:600;border-color:var(--rust)}
 .atlas #list,#voyages{scrollbar-color:#97ab9e transparent;padding:0 16px 12px;flex:1;overflow:auto}
-.atlas .cap{color:var(--fern);font:italic 16px var(--type);letter-spacing:0;text-transform:none;padding:12px 4px 5px}
+.atlas .cap{color:var(--fern);font:16px var(--type);letter-spacing:0;text-transform:none;padding:12px 4px 5px}
 .atlas .cap button{font:14px "Segoe UI",sans-serif}
 .atlas :is(.row,.entry){border-bottom:1px solid #264a381b;border-radius:0;min-height:42px;padding:0 3px;gap:6px}
 .atlas .entry{padding-block:5px}

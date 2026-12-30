@@ -24,7 +24,7 @@ summary{cursor:pointer;color:var(--red)}
 .layout{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(24px,5vw,74px);align-items:start}
 .top,.dayline{height:60px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font:22px var(--serif)}
 .top select{margin-right:auto;min-width:102px;border:1px solid #7d9388;padding:4px 8px;font:17px "Segoe UI",sans-serif;background:var(--paper)}
-#schoolyear{font:italic 20px var(--serif);color:var(--fern)}
+#schoolyear{font:20px var(--serif);color:var(--fern)}
 #grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
 .term{min-width:0;border-top:2px solid #bdc9bc}
 .term.selected{border-color:var(--red)}

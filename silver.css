@@ -1,7 +1,6 @@
 @font-face{font-display:swap;font-family:Prata;src:url('Prata-Regular.ttf')}
 @font-face{font-display:swap;font-family:Onest;src:url('Onest.ttf');font-weight:100 900}
 @font-face{font-display:swap;font-family:Cormorant;src:url('CormorantGaramond.ttf');font-weight:300 700}
-@font-face{font-display:swap;font-family:Cormorant;src:url('CormorantGaramond-Italic.ttf');font-weight:300 700;font-style:italic}
 
 :root{--grain:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 70' width='140' height='70' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='x'%3E%3CfeTurbulence baseFrequency='.32 .95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' opacity='.22' filter='url%28%23x%29' d='M0 0h140v70H0z'/%3E%3C/svg%3E");}
 /* Серебро · общие материалы */
@@ -52,7 +51,7 @@ html:is([data-edition=animals],[data-edition=sports],[data-edition=calendar],[da
 :is([data-edition=animals],[data-edition=sports],[data-edition=love]) .intro{margin:0 0 32px;padding:clamp(28px,4.2vw,70px) 0}
 :is([data-edition=animals],[data-edition=sports],[data-edition=love],[data-edition=calendar]) h1{color:var(--ivory);line-height:1.04;font-size:clamp(45px,5vw,81px);font-weight:500;letter-spacing:-.028em}
 :is([data-edition=animals],[data-edition=sports],[data-edition=love]) .intro p{color:#f2e5d7}
-:is([data-edition=animals],[data-edition=sports],[data-edition=love]) .intro :is(small,.kicker){color:var(--brass);font:italic 500 21px/1.3 var(--type);text-transform:none;letter-spacing:.02em}
+:is([data-edition=animals],[data-edition=sports],[data-edition=love]) .intro :is(small,.kicker){color:var(--brass);font:500 21px/1.3 var(--type);text-transform:none;letter-spacing:.02em}
 :is([data-edition=animals],[data-edition=sports],[data-edition=love]) :is(h2,h3){color:var(--ivory);font-weight:500}
 :is([data-edition=animals],[data-edition=sports],[data-edition=love]) :is(input,select){background:#211a1b;color:var(--ivory);border:1px solid #886d60;font:15px var(--text);border-radius:3px}
 :is([data-edition=animals],[data-edition=sports]) :is(article,aside,.trails>div,.card){background:var(--shell);border-color:var(--hair);border-radius:3px}
@@ -328,8 +327,7 @@ body:has(#finder[open]){overflow:hidden}
 .dial{--plate:0% 0%}.birds{--plate:48% 0%}.wing{--plate:97% 0%}
 .cup{--plate:0% 48%}.quill{--plate:48% 48%}.potion{--plate:97% 48%}
 .key{--plate:0% 97%}.compass{--plate:48% 97%}.scales{--plate:97% 97%}
-.signature{display:flex;align-items:center;gap:15px;font:italic 500 21px/1.2 var(--type);color:#e2c394;letter-spacing:.015em}
-.signature:after{content:"";width:64px;height:7px;background:linear-gradient(90deg,currentColor,transparent) 0 center/100% 1px no-repeat;opacity:.65}
+.signature{display:block;font:480 15px/1.4 var(--text);color:#e1c69e;letter-spacing:.015em}
 :is([data-edition=animals],[data-edition=sports],[data-edition=love]) .intro:before,[data-edition=calendar] .headline:before{
  background:linear-gradient(120deg,#1b1014 0%,transparent 42%),radial-gradient(ellipse at 68% 28%,#68152388,transparent 58%),var(--linen);
  box-shadow:inset 0 -6px #1f10144a,inset 0 -7px #d6b8833d; border-bottom:1px solid #d6b88377
@@ -345,7 +343,7 @@ body:has(#finder[open]){overflow:hidden}
 [data-edition=calendar] .sync{margin-bottom:24px}
 [data-edition=calendar] .year .top,[data-edition=calendar] .lesson .dayline{border-top:var(--hairline);border-bottom:var(--hairline);height:auto;padding:12px 0}
 [data-edition=calendar] .lesson .dayline strong{font:500 30px var(--type)}
-[data-edition=calendar] #schoolyear{font:italic 500 25px var(--type);color:var(--brass)}
+[data-edition=calendar] #schoolyear{font:450 17px var(--text);font-variant-numeric:tabular-nums;color:var(--brass)}
 [data-edition=calendar] .top label{font:500 25px var(--type)}
 [data-edition=calendar] .term{border-width:1px}
 [data-edition=calendar] .term.selected{background:linear-gradient(180deg,#661e2b55,transparent 90%)}
@@ -355,16 +353,16 @@ body:has(#finder[open]){overflow:hidden}
 [data-edition=calendar] .month{padding-left:6px}
 [data-edition=calendar] .lesson{position:relative;padding-inline:clamp(16px,2.2vw,38px);padding-bottom:22px;background:#1f1719;border:1px solid var(--hair);box-shadow:inset 0 0 0 5px #1c1517,inset 0 0 0 6px #debb8526}
 [data-edition=calendar] .lesson .dayline{border-top:none}
-[data-edition=calendar] .lesson h2{font-style:italic;font-size:clamp(32px,3vw,49px)}
+[data-edition=calendar] .lesson h2{font-weight:550;font-size:clamp(32px,3vw,49px)}
 [data-edition=calendar] .lesson .action{font-size:17px}
 [data-edition=calendar] .target a{display:inline-block;font-size:15px;color:#ffe1b0;text-decoration:none;padding:7px 0;border-bottom:1px solid #d6b88388}
-[data-edition=calendar] .overview>h2,[data-edition=love] .note h2{font:italic 500 clamp(32px,3vw,50px)/1.2 var(--type)}
+[data-edition=calendar] .overview>h2,[data-edition=love] .note h2{font:500 clamp(32px,3vw,50px)/1.2 var(--type)}
 /* Альбом */
 [data-edition=love] .intro{margin:0}
 [data-edition=love] .intro .birds{--size:clamp(185px,18vw,276px);margin-right:6%}
 [data-edition=love] .letters{max-width:66%}
 [data-edition=love] .anchors{display:flex;justify-content:center;align-items:center;gap:clamp(20px,4vw,85px);border-bottom:var(--hairline);padding:11px 0;margin:0}
-[data-edition=love] .anchors a{font:italic 500 23px/1.3 var(--type);border:none;display:inline-flex;align-items:center;gap:.8em;color:var(--brass);text-shadow:none}
+[data-edition=love] .anchors a{font:450 16px/1.4 var(--text);border:none;display:inline-flex;align-items:center;gap:.8em;color:var(--brass);text-shadow:none}
 [data-edition=love] .anchors a:after{float:none;content:"↓";font:15px var(--text)}
 [data-edition=love] .anchors a:hover{color:white}
 [data-edition=love] #filter{border-top:none;padding:24px 0 18px;gap:24px}
@@ -377,7 +375,7 @@ body:has(#finder[open]){overflow:hidden}
 [data-edition=love] .tile:hover .art{box-shadow:inset 0 0 0 3px #661927,inset 0 0 0 4px #ffe2be,0 6px 25px #84182f42;outline-color:var(--brass)}
 [data-edition=love] .tile .source{margin:22px 0 0;font:500 11px/1.4 var(--text);letter-spacing:.09em;color:var(--brass)}
 [data-edition=love] .tile strong{font:550 clamp(21px,1.8vw,28px)/1.06 var(--type);margin:6px 0 2px}
-[data-edition=love] .gift{font:italic 500 20px/1.1 var(--type);color:#e2ceb8}
+[data-edition=love] .gift{font:450 16px/1.4 var(--text);color:#e2ceb8}
 [data-edition=love] .gift:before{content:""}
 [data-edition=love] .role{font-size:14px}
 [data-edition=love] article{background:linear-gradient(#43131c88,transparent 350px)}
@@ -418,8 +416,7 @@ body:has(#finder[open]){overflow:hidden}
 .inner #shell #stage .workspace{border-width:0 1px;border-radius:0!important;grid-template-columns:clamp(335px,29vw,420px) minmax(0,1fr)}
 #shell .chapterHead{isolation:isolate;flex-shrink:0;position:relative;padding:23px 90px 23px 20px;min-height:110px;margin:-1.35rem -1.15rem 5px;background:var(--linen);border-bottom:1px solid #d5b68f61;box-shadow:inset 0 -4px #2c0f17,inset 0 -5px #d5b68f47}
 #shell .chapterHead .engraving{--size:76px;position:absolute;top:50%;right:12px;transform:translateY(-50%)}
-#shell .chapterHead .signature{font-size:18px;margin-bottom:4px;gap:9px}
-#shell .chapterHead .signature:after{width:37px}
+#shell .chapterHead .signature{font-size:14px;margin-bottom:4px;gap:9px}
 #shell #shelf .chapterHead h1{font-size:clamp(26px,2.1vw,36px);line-height:1.04;display:block;font-weight:500;overflow-wrap:anywhere}
 #shell .chapterHead sup{font:500 13px var(--text);margin-left:3px;color:var(--brass)}
 #shell .workspace #shelf{padding-top:1.35rem}
@@ -450,10 +447,10 @@ body:has(#finder[open]){overflow:hidden}
 .atlas #exp section>h2:after{content:"";flex:1;background:linear-gradient(90deg,#c7a67499,transparent);height:1px}
 [data-edition=fate] .ephemeris{position:relative;padding:14px 0 19px;margin:6px 0}
 [data-edition=fate] .ephemeris h1{margin:0}
-[data-edition=fate] .ephemeris .strap{margin:3px 0 0;font:italic 500 20px var(--type);color:var(--brass)}
+[data-edition=fate] .ephemeris .strap{margin:3px 0 0;font:400 15px var(--text);color:var(--brass)}
 [data-edition=fate] .ephemeris .dial{position:absolute;right:0;top:10%;--size:78px}
 [data-edition=castle] #plan{background:var(--linen);border-bottom:var(--hairline)}
-[data-edition=castle] #plan h2{font:italic 500 32px var(--type);display:flex;align-items:center;gap:14px}
+[data-edition=castle] #plan h2{font:500 32px var(--type);display:flex;align-items:center;gap:14px}
 [data-edition=castle] #plan h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d9ba8877,transparent)}
 [data-edition=castle] #steps button[aria-current=true]{background:linear-gradient(90deg,#4a1620,transparent)}
 #shell #ledger .mint img{display:none}
@@ -480,7 +477,7 @@ body:has(#finder[open]){overflow:hidden}
  :is([data-edition=animals],[data-edition=sports],[data-edition=love]) .intro h1,[data-edition=calendar] .headline h1{font-size:clamp(36px,7vw,50px);margin:7px 0 10px}
  [data-edition=calendar] .headline,[data-edition=love] .intro,[data-edition=sports] main .intro{display:block;padding:28px 0;margin:0 0 18px}
  [data-edition=calendar] .headline .dial,[data-edition=love] .intro .birds,[data-edition=sports] main .intro .cup{position:absolute;top:17px;right:0;transform:none;width:clamp(85px,23vw,126px);margin:0}
- .signature{font-size:18px}
+ .signature{font-size:14px}
  [data-edition=calendar] .headline .cal-type h1,[data-edition=love] .intro h1,[data-edition=sports] main .intro h1{max-width:71%;font-size:clamp(38px,7.2vw,52px)}
  [data-edition=love] .intro p,[data-edition=sports] main .intro p,[data-edition=calendar] .inscription{font-size:15px;max-width:none;margin:17px 0 0}
  [data-edition=calendar] .inscription{font-size:13px;gap:7px;flex-wrap:wrap}
@@ -524,7 +521,7 @@ body:has(#finder[open]){overflow:hidden}
  [data-edition=calendar] .headline .cal-type h1,[data-edition=love] .intro h1,[data-edition=sports] main .intro h1{max-width:68%;font-size:clamp(34px,9.5vw,42px)}
  [data-edition=calendar] .headline .dial,[data-edition=love] .intro .birds,[data-edition=sports] main .intro .cup{top:23px;width:28%}
  [data-edition=calendar] .inscription{font-size:12.5px;gap:5px}
- [data-edition=love] .anchors a{font-size:17px}
+ [data-edition=love] .anchors a{font-size:14px}
 }
 @media(max-height:625px),(max-width:780px){[data-edition=castle] #plan h2{display:none}}
 @media(max-height:620px){.atlas aside header .compass{--size:46px;top:6px}.inner #shell .chapterHead{min-height:0;padding-block:11px}.inner #shell .chapterHead .engraving{--size:52px}}
@@ -542,3 +539,12 @@ body:has(#finder[open]){overflow:hidden}
 
 [data-edition=fate] #profile{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
 [data-edition=fate] label:has(+ #profile:focus-visible){outline:2px solid var(--brass);outline-offset:4px}
+
+[data-edition] :is(i,em,cite,address,dfn){font-style:normal}
+[data-edition] em{font-weight:550}
+[data-edition=calendar] .inscription{gap:.65em}
+[data-edition=calendar] .inscription i{height:13px;border-left:1px solid #ceb49388}
+[data-edition=love] .anchors a{color:var(--ivory)}
+[data-edition=love] .anchors a:hover{color:var(--brass);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){[data-edition=love] .anchors a{font:450 14px/1.35 var(--text)}}
+@media(max-width:420px){[data-edition=calendar] .inscription{gap:7px}}
