@@ -1,9 +1,170 @@
-<!doctype html><html lang="ru"><head>
+<!doctype html><html data-edition="index" lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Нагорье · Полевой справочник</title>
-<meta name="theme-color" content="#04151e"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="scroll.css?v=3303">
-<script>if(/^#(slice|walk|fire|sea|silk|boats|221b|\d+\/)/.test(location.hash))location.replace('atlas.html'+location.search+location.hash)</script><link rel="stylesheet" href="economy.css?v=3601"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="field.css?v=1"></head>
-<body><div id="shell"><header id="bar"></header><main id="stage"></main></div>
+<link rel="preload" href="silver.webp" as="image"><title>Нагорье · Полевой справочник</title>
+<link rel="icon" href="seal.svg"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="scroll.css?v=3303">
+<script>if(/^#(slice|walk|fire|sea|silk|boats|221b|\d+\/)/.test(location.hash))location.replace('atlas.html'+location.search+location.hash)</script><link rel="stylesheet" href="economy.css?v=3601"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="field.css?v=1"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=02"></head>
+<body><template id="cover"><style>*{box-sizing:border-box}
+
+:host{display:block;line-height:normal;color-scheme:dark;font:15px Onest,Arial,sans-serif}
+.edition{--grain:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 70' width='140' height='70' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='x'%3E%3CfeTurbulence baseFrequency='.32 .95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' opacity='.22' filter='url%28%23x%29' d='M0 0h140v70H0z'/%3E%3C/svg%3E");margin:0;--ink:#f7ecd9;--gold:#e5c290;--muted:#c2aca3;--rule:#d6b88348;--base:#180c0d;--serif:Prata,serif;--pad:clamp(24px,6.6vw,144px);background:var(--base);color:var(--ink)}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:color .22s}
+button{border:0;background:none;padding:0}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:2px solid #fff3bd;outline-offset:4px}
+svg{fill:none;stroke:currentColor;stroke-width:1.2;flex:none;pointer-events:none}
+[hidden]{display:none!important}
+header{background:#160b0cee;border-bottom:1px solid var(--rule)}
+.top{height:clamp(72px,5.9vw,100px);display:grid;grid-template-columns:1fr 1.15fr 1.05fr 1.35fr 1.05fr 1.15fr 1fr;align-items:center;text-align:center;padding:0 var(--pad);font-size:clamp(14px,1.08vw,18px);max-width:2100px;margin:auto}
+.top button{display:flex;align-items:center;gap:14px;min-height:44px}
+.top .search{justify-self:end}
+.top .brand{justify-self:center;color:var(--gold)}
+.brand svg{height:clamp(48px,4vw,70px)}
+.top :is(.menu,.search) svg{color:var(--gold)}
+.hero{display:flex;align-items:center;position:relative;isolation:isolate;aspect-ratio:2.5/1;width:100%;border-bottom:1px solid var(--rule);background:#100404}
+.art{position:absolute;inset:0;z-index:-1;background:url(silver.webp) center center/cover no-repeat}
+.art:focus-visible{outline-offset:-6px}
+.title{display:flex;flex-direction:column;align-items:flex-start;margin-left:var(--pad);padding:1vw 0}
+.title p{margin:0 0 1.6vw;text-transform:uppercase;letter-spacing:.3em;font-size:clamp(11px,.87vw,19px);font-weight:450;color:var(--gold)}
+.title p:before{content:'';display:inline-block;vertical-align:middle;width:3vw;margin-right:1.4vw;border-top:1px solid}
+h1,h2{font-weight:400;margin:0}
+h1{font:400 8.15vw/1.17 var(--serif);letter-spacing:-.043em;margin-left:-.035em;color:#feefd4}
+.actions{display:flex;align-items:center;gap:2.4vw;margin-top:3.05vw}
+.more{display:flex;gap:13px;align-items:center;font-size:clamp(14px,1.1vw,20px)}
+.arrow{stroke-width:1;transition:transform .28s;color:var(--gold)}
+a:hover .arrow{transform:translateX(5px)}
+.ingot{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:1em;padding:0 1.55em;min-height:3.4em;font-size:clamp(16px,1.23vw,22px);font-weight:540;letter-spacing:.01em;color:#422305;white-space:nowrap;overflow:hidden;border:1px solid #ffe6aa;border-radius:8px;background:linear-gradient(160deg,#ebbd72 0%,#fff5ce 19%,#cd8c41 41%,#ffe4a8 62%,#ffe8b1 74%,#b87833 97%);box-shadow:0 1px 0 #fff6cf inset,0 -2px 1px #704417 inset,0 1px 0 #532602,0 3px 0 #a3682c,0 4px 1px #271206,0 6px 14px #000a;text-shadow:0 1px 1px #fff9;transition:transform .28s,filter .28s}
+.ingot:before,.ingot:after{content:'';position:absolute;z-index:-1;inset:4px;border:1px solid #58391988;border-radius:5px;box-shadow:inset 0 1px 1px #fff8,0 1px #fff9;background:var(--grain),linear-gradient(118deg,#c68941 -8%,#f4cf90 14%,#fff0c1 31%,#f0ca82 50%,#e0ad5b 73%,#ffe4ac 101%)}
+.ingot:after{z-index:2;inset:0;border:0;box-shadow:none;background:linear-gradient(105deg,transparent 35%,#fff7 48%,transparent 60%);transform:translateX(-110%);transition:transform .75s}
+.ingot svg{width:1.67em;height:1.67em;filter:drop-shadow(0 1px .4px #fff8)}
+.ingot:hover{color:#361806;transform:translateY(-2px);filter:brightness(1.05)}
+.ingot:hover:after{transform:translateX(110%)}
+.ingot:active{transform:translateY(2px)}
+.argent{color:#292724;border-color:#f4eee8;background:linear-gradient(145deg,#8e8477,#fff 21%,#77736d 45%,#fff 70%,#aaa8a1 90%);box-shadow:0 1px 0 white inset,0 -2px 1px #50473d inset,0 2px 0 #736d62,0 5px 16px #000b}
+.argent:before{background:var(--grain),linear-gradient(120deg,#a29d94 -5%,#efeee9 17%,#fff 26%,#c6c2b9 65%,#f9f8f6 98%)}
+.index,.under,footer{margin:0 auto;width:calc(100% - var(--pad) * 2);max-width:1840px}
+.index{padding:clamp(36px,3vw,82px) 0}
+.lead,.folio,footer,.cap{display:flex;align-items:center;justify-content:space-between}
+.lead{margin-bottom:1.7vw}
+h2{font:400 clamp(29px,2.4vw,55px)/1.2 var(--serif);letter-spacing:-.024em}
+.lead>a,.folio nav,footer button{font-size:clamp(13px,1vw,18px);color:var(--muted)}
+.lead>a span{margin-left:7px;color:var(--gold)}
+#chapters{display:grid;grid-template-columns:repeat(3,1fr);column-gap:4.2vw}
+.chapter{border-top:1px solid var(--rule);padding:1.55vw 0;display:grid;grid-template-columns:2.9vw 1fr 30px;grid-template-areas:'i name arrow' 'i sub arrow';row-gap:.36vw;align-items:center}
+.chapter span{grid-area:name;font:500 clamp(23px,2.06vw,45px)/1.1 Cormorant,serif;letter-spacing:-.012em}
+.chapter small{grid-area:sub;font-size:clamp(13px,.96vw,19px);color:var(--muted);line-height:1.45}
+.chapter i{grid-area:i;font:400 clamp(13px,1vw,21px) Prata,serif;color:var(--gold);align-self:start;padding-top:.45em}
+.chapter svg{grid-area:arrow;justify-self:end;width:20px}
+.under{padding:1vw 0 2.8vw}
+.folio{border-top:1px solid var(--rule);padding:1.4vw 0}
+.folio h2{font:italic 500 clamp(25px,2vw,40px) Cormorant}
+.folio nav,footer{display:flex;gap:2vw;flex-wrap:wrap}
+footer{padding:2.5vw 0;border-top:1px solid var(--rule)}
+footer span{font:22px Prata;color:var(--gold)}
+[data-skin="2"]{--serif:Cormorant,serif;--ink:#faf3e6;--base:#140f10;--muted:#d0bfbb;--gold:#e0c596}
+[data-skin="2"] header{background:#130f10}
+[data-skin="2"] .hero{aspect-ratio:2.45;justify-content:center;align-items:flex-start}
+[data-skin="2"] .art{background-image:url(silver.webp)}
+[data-skin="2"] .title{margin:0;align-items:center;padding-top:5.5vw}
+[data-skin="2"] h1{font-size:7.7vw;font-weight:450;text-transform:uppercase;letter-spacing:.12em;text-indent:.12em;line-height:1.07;color:#faf3e6}
+[data-skin="2"] .title p{order:1;font:italic 500 clamp(22px,2.15vw,45px) Cormorant;letter-spacing:.02em;text-transform:none;color:#f1d8ae;margin:.2vw 0}
+[data-skin="2"] .title p:before{display:none}
+[data-skin="2"] .actions{order:2;margin-top:1.95vw}
+[data-skin="2"] .opening{background:linear-gradient(120deg,#310d14 0%,#54131c 42%,#360c12 90%)}
+[data-skin="2"] .index{padding-top:2.5vw}
+[data-skin="2"] .lead{justify-content:center}
+[data-skin="2"] .lead h2{display:flex;align-items:center;gap:1.8vw;font-style:italic;font-size:clamp(36px,3vw,56px)}
+[data-skin="2"] .lead h2:before,[data-skin="2"] .lead h2:after{content:'';width:5vw;height:1px;background:var(--rule)}
+[data-skin="2"] .lead a{display:none}
+[data-skin="2"] .chapter{display:flex;flex-direction:column;align-items:center;text-align:center}
+[data-skin="2"] .chapter i{align-self:center;padding:0;font:italic 500 17px Cormorant}
+[data-skin="2"] .chapter svg{display:none}
+[data-skin="2"] .under{padding-top:3vw}
+
+
+
+@media(max-width:1150px){
+.edition{--pad:4.7vw}.top{grid-template-columns:1fr 1.15fr 1fr 1fr .95fr 1.4fr 1fr}
+#chapters{column-gap:3.1vw}.chapter{grid-template-columns:2.6vw 1fr 16px}.chapter svg{width:15px}
+}
+@media(max-width:900px){
+.top{grid-template-columns:1fr 1fr 1fr}.top>a{display:none}.top{height:67px}
+.title p{letter-spacing:.2em}
+.hero{aspect-ratio:2.1}.art{background-position:76% 50%}
+.actions{gap:16px}.ingot{font-size:14px;min-height:46px;padding:0 18px;gap:10px}.more{gap:8px}.more svg{width:16px}
+#chapters{grid-template-columns:repeat(2,1fr);column-gap:5vw}.chapter{grid-template-columns:32px 1fr 22px;padding:18px 0}.chapter span{font-size:24px}
+.folio{align-items:flex-start;flex-direction:column;gap:12px;padding:18px 0}.folio nav{gap:18px}
+footer{padding:24px 0}
+}
+@media(max-width:710px){
+.edition{--pad:6vw}
+.top{height:60px}.top .brand svg{height:42px;width:54px}.top button{gap:10px}
+.top :is(.menu,.search) span{display:none}.menu,.search{width:44px}.search{justify-content:flex-end}
+.hero{aspect-ratio:auto;align-items:flex-end;justify-content:center;background:#100203}
+.art{inset:0 0 auto;height:clamp(295px,89vw,425px);background-size:auto 91%;background-position:94% 0;background-color:#100203;mask-image:linear-gradient(black 70%,transparent 99%)}
+.title p{font-size:10px;letter-spacing:.26em;margin:0 0 13px}.title p:before{display:none}
+h1{font-size:clamp(54px,15.8vw,82px);letter-spacing:-.04em}
+.actions{margin-top:22px;gap:23px;pointer-events:auto}
+.ingot{font-size:15px;min-height:50px;padding:0 21px}.more{font-size:14px}
+.lead{margin-bottom:20px}.lead h2{font-size:27px}
+.index{padding:31px 0 20px}
+#chapters{display:block}.chapter{grid-template-columns:34px 1fr 24px;row-gap:5px;padding:16px 0}.chapter svg{width:20px}
+.chapter span{font-size:25px}.chapter small{font-size:13px}
+.under{padding-bottom:18px}.folio nav{gap:18px 24px}
+footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
+[data-skin="2"] .hero{aspect-ratio:auto;height:clamp(405px,103vw,510px);background:#121011}
+[data-skin="2"] .art{height:100%;background-size:148% auto;background-position:69% 100%;mask-image:linear-gradient(transparent 40%,black 60%)}
+[data-skin="2"] .title{padding-top:60px}
+[data-skin="2"] h1{font-size:clamp(44px,12.7vw,85px);letter-spacing:.08em;text-indent:.08em}
+[data-skin="2"] .title p{margin:6px 0 0;font-size:24px}
+[data-skin="2"] .actions{margin-top:22px}
+[data-skin="2"] .index{padding:22px 0}
+[data-skin="2"] .chapter{display:grid;text-align:left}.chapter i{font-size:16px;justify-self:start}
+[data-skin="2"] .chapter svg{display:block}
+[data-skin="2"] .lead h2{font-size:33px;gap:18px}
+[data-skin="2"] .lead h2:before,[data-skin="2"] .lead h2:after{width:30px}
+}
+@media(max-width:380px){.ingot{font-size:14px;min-height:46px;padding:0 16px}.actions{gap:16px}.lead h2{font-size:25px}.more svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.archive{font-size:14px;color:var(--muted);max-width:76ch;padding:12px 0;line-height:1.55}.archive summary{cursor:pointer}
+@media(min-width:711px) and (max-width:900px){.hero .art{background-position:center}.title .actions{margin-top:14px}}
+@media(max-width:360px){[data-skin="2"] h1{font-size:12vw}[data-skin="2"] .art{mask-image:linear-gradient(transparent 54%,black 68%);background-color:#121011}}
+</style><div class="edition" data-skin="2">
+<header><div class="top">
+<button data-go="menu" class="menu" aria-label="Меню"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M1 7H25M1 15H25"/></svg><span>Меню</span></button>
+<a href="atlas.html" class="first">Атлас мира</a><a href="calendar.html">Календарь</a>
+<button aria-label="К началу страницы" class="brand"><svg viewBox="0 0 80 66" width="72" height="58" aria-hidden="true">
+<defs><g id="twig"><path d="M40 60C5 55 10 26 16 21M20 45Q8 42 5 31Q15 35 20 45ZM14 32Q5 24 11 17Q15 25 14 32ZM17 24Q22 21 21 13Q16 16 17 24ZM25 52Q13 52 9 44Q19 46 25 52ZM35 57Q27 60 18 54Q26 53 35 57ZM31 52Q28 44 24 43Q24 48 31 52Z"/></g></defs>
+<use href="#twig"/><use href="#twig" transform="translate(80 0) scale(-1 1)"/>
+<path d="M27 21H36 M44 21H53 M27 47H36M44 47H53M31 21V47M49 21V47M31 34H49" stroke-width="1.5"/><path d="M33 21V47M47 21V47M40 2L41.5 10 48 11.5 41.5 13 40 20 38.5 13 32 11.5 38.5 10ZM40 52V64M37 60H43"/></svg></button>
+<a href="#story">Задания</a><a href="love.html">Личные истории</a>
+<button data-go="search" class="search" aria-label="Найти в справочнике"><span>Поиск</span><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.5"/><path d="M16 16L22 22"/></svg></button>
+</div></header>
+<main>
+<div class="opening">
+<section class="hero" aria-label="Нагорье">
+<a class="art" href="atlas.html" aria-label="Открыть атлас мира"></a>
+<div class="title">
+<p>Полевой справочник</p><h1>Нагорье</h1>
+<div class="actions"></div>
+</div>
+</section>
+<section class="index" aria-label="Разделы справочника">
+<div class="lead"><h2>Содержание</h2><a href="#check">Мои отметки <span>↗</span></a></div>
+<div class="shelf"></div><nav id="chapters"></nav>
+</section>
+</div>
+<section class="under">
+<div class="folio"><h2>На карте</h2><nav id="around"></nav></div>
+<div class="folio"><h2>Записи</h2><nav id="extra"></nav></div>
+<details class="archive"><summary>Что изменилось в сборке 13.9.0-night</summary>
+ <p>Большая железная дорога замкнулась в кольцо. На станции сядь в вагонетку и нажми кнопку отправления. До Северного разъезда по-прежнему можно доехать из Хогсмида.</p>
+ <p>Уагаду, Двор ткачей, Курган эха и Египет теперь ищи на западе. Зимой в мире идёт снег. В школьных спальнях появились кровати и личные сундуки.</p>
+ <p>После распределения ты получишь форму своего факультета. Нажми N, чтобы включить золотой след. Если свернёшь с пути, маршрут перестроится.</p>
+ <p>После гибели у тебя останутся надетая броня, палочка, инструменты, мешочки, книги и именные вещи. Остальные предметы могут выпасть с вероятностью 30 %. Найти их поможет метка на карте. Новую палочку и школьные принадлежности можно купить в Косом переулке.</p>
+ </details></section>
+<footer><span>Нагорье</span><button data-go="search">Поиск по справочнику</button></footer>
+</main></div>
+</template><div id="shell"><header id="bar"></header><main id="stage"></main></div>
 <dialog id="finder"><div class="line"><h2>Поиск в справочнике</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><input id="seek" placeholder="Команда, место, эффект или занятие" aria-label="Что найти" type="search"><div id="matches"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=4701"></script><script src="chapters.js?v=4701"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=castle1"></script></body></html>
+<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=4701"></script><script src="chapters.js?v=4701"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=argent02"></script></body></html>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#e0c596" stroke-width="1.25" viewBox="0 0 80 66" width="80" height="66" aria-hidden="true">
+<defs><g id="twig"><path d="M40 60C5 55 10 26 16 21M20 45Q8 42 5 31Q15 35 20 45ZM14 32Q5 24 11 17Q15 25 14 32ZM17 24Q22 21 21 13Q16 16 17 24ZM25 52Q13 52 9 44Q19 46 25 52ZM35 57Q27 60 18 54Q26 53 35 57ZM31 52Q28 44 24 43Q24 48 31 52Z"/></g></defs>
+<use href="#twig"/><use href="#twig" transform="translate(80 0) scale(-1 1)"/>
+<path d="M27 21H36 M44 21H53 M27 47H36M44 47H53M31 21V47M49 21V47M31 34H49" stroke-width="1.5"/><path d="M33 21V47M47 21V47M40 2L41.5 10 48 11.5 41.5 13 40 20 38.5 13 32 11.5 38.5 10ZM40 52V64M37 60H43"/></svg>
