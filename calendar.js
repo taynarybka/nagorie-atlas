@@ -1,4 +1,5 @@
 'use strict';
+function stopLink(id){return id==='owl'?'atlas.html#0/8111/-2506/3.5':'atlas.html#fire/'+id}
 const months=['Сентябрь','Октябрь','Ноябрь','Декабрь','Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август'];
 const dates='сентября октября ноября декабря января февраля марта апреля мая июня июля августа'.split(' ');
 const terms=['Осень','Зима','Весна','Лето'];
@@ -62,10 +63,10 @@ function render(n,part,remember=false){
   $('lesson').innerHTML='<h2>'+q.title+'</h2><p class="subject">'+q.skill+' · Чары «'+q.spell+'»</p>'+
   (mine&&imported.mode?'<p class="complete">'+imported.mode+'</p>':'')+
   '<div class="steps">Шаг '+[0,1,2,3,4,5].map(k=>'<button data-step="'+k+'" aria-label="Шаг '+(k+1)+'" aria-pressed="'+(step===k)+'">'+(k+1)+'</button>').join('')+'</div>'+
-  '<p class="action">'+q.tasks[step]+'</p><ol>'+q.stops.map((id,j)=>{
+  '<p class="action">'+(step===1?'Примени «'+q.spell+'». ':'')+q.tasks[step]+'</p><ol>'+q.stops.map((id,j)=>{
     const dest=fires[id];
-    return '<li class="'+(loc===j?'here':'')+'"><button data-step="'+(j*2)+'">'+(2*j+1)+'–'+(2*j+2)+'　'+dest[0]+'</button><a href="atlas.html#fire/'+id+'">Камин № '+id+' ↗</a></li>';
-  }).join('')+'</ol><div class="target"><a href="atlas.html#fire/'+q.stops[loc]+'">Показать на карте ↗</a><small>X '+place[1]+'　Y '+place[2]+'　Z '+place[3]+'</small></div><p class="note">В игре открой «Мои задания» и включи золотой след. Все шесть шагов можно пройти за один день.</p>'+after;
+    return '<li class="'+(loc===j?'here':'')+'"><button data-step="'+(j*2)+'">'+(2*j+1)+'–'+(2*j+2)+'　'+dest[0]+'</button><a href="'+stopLink(id)+'">'+(id==='owl'?'Стойка':'Камин № '+id)+' ↗</a></li>';
+  }).join('')+'</ol><div class="target"><a href="'+stopLink(q.stops[loc])+'">Показать на карте ↗</a><small>X '+place[1]+'　Y '+place[2]+'　Z '+place[3]+'</small></div><p class="note">В игре открой «Мои задания» и включи золотой след. Все шесть шагов можно пройти за один день.</p>'+after;
  }
  for(const button of $('all').querySelectorAll('button'))button.setAttribute('aria-current',+button.dataset.day===Math.floor(n/12)*12?'true':'false');
 }
@@ -99,7 +100,7 @@ function init(){
  }).join('')+'</div>').join('');
  $('syllabus').innerHTML=lessons.map((q,i)=>'<article><small>'+(Math.floor(i/3)+1)+' курс · '+terms[i%3]+' · '+q.skill+'</small><h3>'+q.title+'</h3><ol>'+q.tasks.map((title,k)=>{
   const id=q.stops[Math.floor(k/2)];
-  return '<li>'+(k%2?'':'<a href="atlas.html#fire/'+id+'">'+fires[id][0]+'</a> · ')+(k===1?'Примени «'+q.spell+'». ':k===4?'Ответь по уликам. ':'')+title+'</li>';
+  return '<li>'+(k%2?'':'<a href="'+stopLink(id)+'">'+fires[id][0]+'</a> · ')+(k===1?'Примени «'+q.spell+'». ':k===4?'Ответь по уликам. ':'')+title+'</li>';
  }).join('')+'</ol></article>').join('');
  if(location.hash==='#practice')$('practice').open=true;
  $('course').onchange=e=>jump(+e.target.value*48+current%48);
