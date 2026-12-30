@@ -44,6 +44,7 @@ function home(){
  bar.innerHTML=`<a class="imprint" href="#home"><img src="ridge.svg" alt=""><span>Нагорье</span></a><a href="#commands">Команды</a>${searchBtn()}`;
  const contents = [
  ['calendar.html','Календарь','Куда идти на каждом курсе'],
+ ['love.html','Личные истории','Знакомства, задания и подарки'],
  ['#story','Задания','С чего начать и к кому идти'],
  ['#path','Путешествия','Поезда, лодки и камины'],
  ['#life','Жизнь в школе','Учёба, заклинания и быт'],
@@ -70,7 +71,7 @@ function home(){
  </details></div>`;
 }
 function nav(group){
- bar.innerHTML=`<a class="brand" aria-label="Главное меню Нагорья" href="#home">${icon('book')}<span>Нагорье</span></a><nav>${[['map','Атлас мира'],['calendar','Календарь'],['commands','Команды'],['sports','Спорт'],['animals','Звери'],['economy','Экономика'],...chapters].map(([k,n])=>`<a href="${k==='map'?'atlas.html':k==='calendar'?'calendar.html':k==='animals'?'animals.html':k==='sports'?'sports.html':'#'+k}" ${k===group?'aria-current="page"':''}>${({new:'Обновления',path:'Пути',life:'Мир',check:'Проверка',brew:'Зелья'})[k]||n}</a>`).join('')}</nav>${searchBtn()}`;
+ bar.innerHTML=`<a class="brand" aria-label="Главное меню Нагорья" href="#home">${icon('book')}<span>Нагорье</span></a><nav>${[['map','Атлас мира'],['calendar','Календарь'],['love','Личные истории'],['commands','Команды'],['sports','Спорт'],['animals','Звери'],['economy','Экономика'],...chapters].map(([k,n])=>`<a href="${k==='map'?'atlas.html':k==='calendar'?'calendar.html':k==='love'?'love.html':k==='animals'?'animals.html':k==='sports'?'sports.html':'#'+k}" ${k===group?'aria-current="page"':''}>${({new:'Обновления',path:'Пути',life:'Мир',check:'Проверка',brew:'Зелья'})[k]||n}</a>`).join('')}</nav>${searchBtn()}`;
  bar.querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})
 }
 let sectionFilter='',tab='',cur=null,filter='',kind='all',mode='hand',pot='',favOnly=false,last='',timeEnd=0,timerId=null;
