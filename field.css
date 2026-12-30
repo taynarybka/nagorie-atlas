@@ -1,0 +1,132 @@
+/* Shared ink, paper and map lettering */
+:root{--paper:#f7f4e9;--pine:#163e37;--fern:#48655b;--rust:#a34120;--rule:#c9cdbd;--type:Georgia,"Times New Roman",serif}
+.home #shell,.atlas aside{color-scheme:light;--gold:var(--rust);--muted:var(--fern);--line:var(--rule);background:var(--paper)!important;color:var(--pine)!important}
+.home #shell a,.atlas aside a{color:inherit;text-decoration:none}
+.home #shell a:hover,.atlas aside a:hover,.atlas aside button:hover{color:var(--rust)}
+.home #shell :focus-visible,.atlas aside :focus-visible{outline:2px solid var(--rust);outline-offset:1px}
+.home #shell #bar,.home #shell #stage{width:min(1180px,91vw);margin:auto;padding:0;max-width:none}
+.home #shell #bar{display:flex;align-items:center;gap:26px;height:80px!important;background:var(--paper)!important;border-bottom:1px solid var(--pine)!important;box-shadow:none;position:relative;font-size:16px}
+.home #bar .imprint{display:flex;align-items:center;font:32px var(--type);letter-spacing:-1px;margin-right:auto;gap:12px}
+.imprint img{width:91px}
+.home #shell #bar .searchbtn{color:var(--pine)!important;font-size:16px!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+.home #shell #bar kbd,.atlas #find kbd{background:none!important;color:var(--fern)!important;border:1px solid var(--rule)!important;border-radius:2px!important}
+.home #shell .folio{padding-bottom:44px}
+.home #shell .folio h1{font:normal clamp(40px,5.25vw,74px)/1.07 var(--type);letter-spacing:-.043em;color:var(--pine);text-shadow:none;margin:clamp(20px,4vh,46px) 0 clamp(20px,4vh,38px)}
+.spread{display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(30px,5vw,78px)}
+.plateMap{display:flex;flex-direction:column;min-width:0}
+.window{display:block;position:relative;overflow:hidden;background:#1a3b49;min-height:290px;flex:1}
+.quadrants{position:absolute;width:100%;aspect-ratio:1;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:1fr 1fr}
+.quadrants img{display:block;width:100%;height:auto}
+.quadrants span{position:absolute;top:55.8%;left:55.7%;transform:translate(-50%,calc(-100% - 15px));background:var(--paper);font:20px/1 var(--type);padding:8px 14px;box-shadow:0 2px 6px #001c2777}
+.quadrants span:after{content:"";position:absolute;left:50%;bottom:-22px;margin-left:-7px;width:10px;height:10px;border:2px solid var(--paper);background:var(--rust);border-radius:50%;box-shadow:0 1px 5px #071f22}
+.caption,.nearby,.marginNotes,.contents a{display:flex;align-items:center}
+.caption{justify-content:space-between;margin:14px 0 11px}
+.caption a{font:24px/1.2 var(--type);color:var(--rust)!important}
+.caption small{font:13px Consolas,monospace;color:var(--fern)}
+.nearby,.marginNotes{gap:10px 20px;flex-wrap:wrap;font-size:15px}
+.nearby{color:var(--fern)}
+.home #shell .nearby a,.home #shell .caption a:hover,.marginNotes a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.contents{display:flex;flex-direction:column;border-top:1px solid var(--pine)}
+.contents a{border-bottom:1px solid var(--rule);justify-content:space-between;gap:6px;min-height:clamp(55px,7.35vh,80px);flex:1;padding:8px 0}
+.contents a span{font:clamp(22px,2.1vw,30px)/1.1 var(--type);letter-spacing:-.025em}
+.contents small{font:14px/1.3 "Segoe UI",sans-serif;color:var(--fern);text-align:right}
+.contents a:hover{border-color:var(--rust)}
+.marginNotes{border-top:1px solid var(--pine);margin-top:clamp(30px,5vh,65px);padding:20px 0 18px;gap:16px 30px}
+.marginNotes a:last-child{margin-left:auto;display:flex;align-items:center;gap:10px}
+.marginNotes b{font:14px Consolas,monospace;color:var(--fern)}
+.marginNotes progress{width:74px;height:6px;accent-color:var(--rust)}
+.notes{border-top:1px solid var(--rule);font-size:15px;color:var(--fern)}
+.notes summary{padding:16px 0;cursor:pointer}
+.notes p{line-height:1.55;max-width:70ch;margin:0 0 12px}
+@media(max-width:1060px){
+ .spread{grid-template-columns:1.35fr 1fr}
+ .contents a{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+ .contents small{text-align:left}
+ .nearby{gap:8px 14px}
+ .quadrants{min-width:340px;left:50%;transform:translate(-50%,-50%)}
+}
+@media(max-width:760px){
+ .home #shell #bar{height:64px!important;gap:17px;font-size:15px}
+ .home #bar .imprint{font-size:25px;gap:6px}
+ .imprint img{width:54px}
+ .home #bar .searchbtn span,.home #bar .searchbtn kbd{display:none!important}
+ .home #shell .folio h1{font-size:clamp(27px,8.85vw,51px);margin:24px 0 20px}
+ .spread{display:block}
+ .window{min-height:clamp(185px,54vw,320px)}
+ .caption{margin:11px 0}
+ .caption a{font-size:21px}
+ .nearby,.marginNotes{font-size:14px;gap:10px 16px}
+ .contents{margin-top:25px}
+ .contents a{flex-direction:row;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+ .contents small{font-size:13px;max-width:48%;text-align:right}
+ .marginNotes a:last-child{margin-left:0}
+}
+@media(max-width:360px){.imprint img{display:none}.contents a span{font-size:19px}}
+/* Map catalogue */
+.atlas aside{border-right:1px solid #163e3755;box-shadow:2px 0 6px #081c251c}
+.atlas aside header{height:94px;background:none;border-bottom:1px solid var(--pine)}
+.ridge{position:absolute;width:136px;right:0;bottom:-1px}
+.atlas .brand{left:20px;bottom:15px}
+.atlas .brand h1{font:40px/1.12 var(--type);color:inherit;text-shadow:none;letter-spacing:-1.6px}
+.atlas .brand span{color:var(--fern);font:italic 18px/1.2 var(--type)}
+.atlas .hidebar{color:var(--pine);top:0;right:0}
+.atlas #bar{padding:16px 16px 0}
+.atlas #find{background:#fffdf6;border:1px solid #aeb9aa;color:var(--fern);border-radius:3px;height:42px}
+.atlas #find:focus-within{border-color:var(--pine)}
+.atlas #find input{color:var(--pine);outline:0}
+.atlas #find input::placeholder{color:#60746c}
+.atlas .tabs{margin-top:5px;justify-content:space-between}
+.atlas .tabs button{flex:none;padding:0 4px;color:var(--fern);height:44px;font:15px "Segoe UI",sans-serif;border-radius:0}
+.atlas .tabs button.selected{color:var(--rust);font-weight:600;border-color:var(--rust)}
+.atlas #list,#voyages{scrollbar-color:#97ab9e transparent;padding:0 16px 12px;flex:1;overflow:auto}
+.atlas .cap{color:var(--fern);font:italic 16px var(--type);letter-spacing:0;text-transform:none;padding:12px 4px 5px}
+.atlas .cap button{font:14px "Segoe UI",sans-serif}
+.atlas :is(.row,.entry){border-bottom:1px solid #264a381b;border-radius:0;min-height:42px;padding:0 3px;gap:6px}
+.atlas .entry{padding-block:5px}
+.atlas :is(.row,.entry):hover,#voyages button:hover{background:#e8ebdd}
+.atlas .row>button:first-child{min-height:41px;gap:10px}
+.atlas #list .chip{width:24px;color:#33665a;background:none}
+.atlas :is(.row .count,.row.mute,.eye,.save:not(.on),.empty){color:var(--fern)}
+.atlas .eye svg{width:16px}
+.atlas :is(.empty b,.subhead){color:var(--pine)}
+.atlas #list .fireHelp{background:#e7ecde;border:0;border-left:2px solid var(--pine);border-radius:0;color:var(--pine);margin:0 0 6px}
+.atlas #list .fireHelp button{color:var(--rust)}
+.atlas #voyages button{width:100%;justify-content:flex-start;gap:14px;height:auto;padding:20px 6px;color:inherit;font:21px var(--type);text-align:left;background:none;border:0;border-radius:0;border-bottom:1px solid var(--rule);margin:0;box-shadow:none}
+.atlas #voyages button span{font:inherit;color:inherit;margin:0;padding:0;background:none;width:auto;height:auto;display:block}
+.atlas #voyages small{display:block;color:var(--fern);font:14px/1.4 "Segoe UI",sans-serif;margin-top:3px}
+.atlas aside footer{background:none;color:var(--pine);padding:4px 12px 4px 20px;position:relative}
+#books{margin-right:auto;font-size:15px}
+#books summary{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+#books summary::-webkit-details-marker{display:none}
+#books summary i:last-child{transform:rotate(180deg)}
+#books[open] summary i:last-child{transform:none}
+#books nav{position:absolute;bottom:100%;left:0;right:0;background:var(--paper);box-shadow:0 -4px 15px #1d38212b;border-block:1px solid var(--rule);max-height:70vh;overflow:auto;padding:6px 20px}
+#books a{display:block;padding:11px 0}
+#books a+a{border-top:1px solid var(--rule)}
+.atlas #map :is(.top button,#openCuts,#coords,#zoom .plate){background:var(--paper);color:var(--pine);box-shadow:0 2px 5px #1129294a;border-radius:3px;border:1px solid #15372d50;backdrop-filter:none}
+.atlas #map :is(.top button,#openCuts,#coords,#zoom button):hover,.atlas #map .top button[aria-pressed=true]{color:var(--paper);background:var(--pine)}
+.atlas #zoom .column button+button{border-color:var(--rule)}
+.atlas #map #openCuts{top:75px}
+@media(max-width:780px){
+ .atlas #map #openCuts{top:65px}
+ .atlas #areas{max-width:calc(100vw - 268px)}
+}
+@media(max-width:520px){
+ .atlas #floo span{display:none}
+ .atlas #map #floo{width:44px;padding:0}
+ .atlas #areas{max-width:calc(100vw - 230px)}
+}
+@media(max-height:620px){
+ .atlas aside header{height:58px}.atlas .brand{bottom:11px;left:14px}.atlas .brand h1{font-size:30px}
+ .atlas .brand span{display:none}.ridge{width:84px;right:46px}.atlas #bar{padding-top:8px}
+}
+
+.home .folio nav,.home .folio nav a{height:auto;white-space:normal;overflow:visible}
+.home .folio .contents{align-items:stretch;gap:0}
+.home .folio .marginNotes a{display:flex;font:inherit}
+.home #shell #bar{justify-content:flex-start}
+.home #shell #bar .imprint img{display:block;flex:none}
+.atlas #map .top button i,.atlas #map .top button svg,.atlas #coords em,.atlas #coords span{color:inherit}
+.atlas #map .top #floo[aria-pressed=true]{color:white;background:#16574b}
+@media(max-width:760px){.home #shell #bar{gap:13px!important}.home #shell #bar .imprint img{width:53px}}
+@media(max-width:360px){.home #shell #bar .imprint img{display:none}.home #shell #bar{gap:9px!important}}

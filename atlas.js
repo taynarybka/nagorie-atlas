@@ -72,6 +72,13 @@ places.push(...highwayStops);
 places.push({"x": 8888, "y": 86, "z": 544, "n": "Квиддич · Луг у Норы", "k": "place", "i": "cup", "p": 9, "t": "Пройди к югу от Летних садов. В траве стоят шесть медных колец на дубовых стойках. Встаньте между кольцами и выберите K → Вдвоём → Квиддич. Алые атакуют на восток, зелёные на запад."}, {"x": 8641, "y": 83, "z": 1342, "n": "Квиддич · Поле Малфоев", "k": "place", "i": "cup", "p": 9, "t": "От станции иди на север вдоль восточной стены усадьбы. Под аркой выйдешь на частное поле с золотыми кольцами. Хозяйская ложа находится с востока. Для матча встаньте в центре и выберите K → Вдвоём → Квиддич. Алые атакуют на юг, зелёные на север."});
 places.push({"x": 7807, "y": 105, "z": -2546, "n": "Хогвартс · Броски в кольца", "k": "place", "i": "cup", "p": 10, "t": "Броски на время и матчи один на один на травяном поле с четырьмя цветными секторами. Тренер Лора. /sport solo — тренировка, /sport join — вдвоём.", "sport": 0}, {"x": 7086, "y": 103, "z": 5981, "n": "Шармбатон · Балет лилий", "k": "place", "i": "cup", "p": 10, "t": "Воздушная восьмёрка с четырьмя остановками. На том же поле можно сыграть в квиддич. Тренер Эмиль. /sport solo — тренировка, /sport join — вдвоём.", "sport": 1}, {"x": 10739, "y": 69, "z": 6032, "n": "Дурмстранг · Ледяное кольцо", "k": "place", "i": "cup", "p": 10, "t": "Ледяная дорожка и круг для дуэлей. Чтобы сыграть в дуэль, оба участника вводят /sport duel. Тренер Фрида. /sport solo — тренировка, /sport join — вдвоём.", "sport": 2}, {"x": 2858, "y": 67, "z": 8653, "n": "Махоутокоро · Танец тайфуна", "k": "place", "i": "cup", "p": 10, "t": "Морской слалом и квиддич с боковым ветром. С берега к трибунам ведёт настил. Тренер Рэн. /sport solo — тренировка, /sport join — вдвоём.", "sport": 3}, {"x": 1684, "y": 127, "z": 3876, "n": "Уагаду · След зверя", "k": "place", "i": "cup", "p": 10, "t": "Бег с препятствиями. Сначала ты быстрый волк, затем прыгучий заяц. Тренер Ама. /sport solo — тренировка, /sport join — вдвоём.", "sport": 4}, {"x": 3690, "y": 67, "z": -2666, "n": "Ильверморни · Трасса молний", "k": "place", "i": "cup", "p": 10, "t": "Воздушная гонка с перепадами высоты и броски светового диска в мишени. Тренер Рут. /sport solo — тренировка, /sport join — вдвоём.", "sport": 5}, {"x": 9135, "y": 83, "z": 3540, "n": "Парк ив · Восточный Лондон", "k": "place", "i": "house", "p": 9, "t": "Прогуляйся к воде. У причала есть лодки и удочки."}, {"x": 4352, "y": 69, "z": -2306, "n": "Парк «Медные часы»", "k": "place", "i": "house", "p": 9, "t": "Зелёный квартал Медного берега между четырьмя дорогами."});
 places.push({n:'Башня фамильяров',x:8015,y:82,z:-2492,k:'castle',p:14,i:'house',t:'У западной дороги. Веда принимает 8 крон за знакомство. Или коснись рун на первых трёх этажах и повтори звуки наверху. ПКМ по выбранному зверю с кормом в руке.'});
+// Keep the order of existing markers so saved IDs and shared links stay valid.
+const fireplaces=[[1, "Западный стадион", 7910, 105, -2549], [2, "Нижний Хогсфилд", 7960, 74, -1921], [3, "Араншир", 8980, 112, -2965], [4, "Верхний Хогсфилд", 8091, 115, -3795], [5, "Запретный лес", 7967, 118, -2967], [6, "Северный разъезд", 8727, 126, -3828], [7, "Южный разъезд", 8727, 126, -1677], [8, "Вокзал", 8743, 126, -2633], [9, "Хогсмид", 8672, 97, -3410], [10, "Зал карт", 8256, -24, -2570], [11, "Башня директора", 8047, 104, -2552], [12, "Подземная гавань", 8452, 64, -2385], [13, "Старт полётов", 8656, 115, -2053], [14, "Центральный зал", 8243, 113, -2508], [15, "Большой зал", 8089, 121, -2681], [16, "Лодочная станция", 8318, 65, -2422], [17, "Личное поместье", 8948, 92, -398], [18, "Вилла Забини", 8507, 81, 576], [19, "Сады Гринграсс", 8954, 72, 136], [20, "Замок Ноттов", 8508, 115, 934], [21, "Дворец Паркинсон", 8938, 95, 1422], [22, "Дом Лонгботтомов", 8526, 81, 2648], [23, "Башня Лавгудов", 8620, 75, 338], [24, "Усадьба Поттеров", 8556, 92, -696], [25, "Шато Розье", 9006, 96, -560], [26, "Старое гнездо Блэков", 8527, 77, 1942], [27, "Дурмстранг", 10700, 90, 6187], [28, "Азкабан", 5878, 70, -1024], [29, "Румынский заповедник", 8944, 122, 800], [30, "Сердце леса", 7912, 132, -3155], [31, "Озёрный город", 8608, 44, -2431], [32, "Деревня Монфлёр", 7396, 95, 6217], [33, "Нижний Гринготтс", 8599, 21, 3478], [34, "Дворы Лондона", 8495, 69, 3601], [35, "Гриффиндор · клуб", 8222, 16, -2468], [36, "Пуффендуй · клуб", 8240, 16, -2468], [37, "Когтевран · клуб", 8258, 16, -2468], [38, "Слизерин · клуб", 8276, 16, -2468], [39, "Кубок · лагерь", 8987, 69, 4061], [40, "Поместье Малфоев", 8600, 83, 1460], [41, "Шармбатон", 7261, 107, 6040], [42, "Кингс-Кросс", 8738, 69, 3676], [43, "Годрикова Впадина", 8563, 89, -497], [44, "Нора", 8889, 79, 456], [45, "Ракушка", 8756, 69, 2017], [46, "Тисовая улица", 9591, 78, 3660], [47, "Министерство магии", 8799, 41, 3695], [48, "Косой переулок", 8593, 69, 3650], [50, "Гриффиндор · гостиная", 8113, 141, -2719], [51, "Когтевран · гостиная", 8499, 139, -2726], [52, "Пуффендуй · гостиная", 8119, 111, -2710], [53, "Слизерин · гостиная", 8243, 29, -2716], [54, "Читальный зал", 8240, 113, -2431], [55, "Зал созвездий", 8490, 127, -2534], [56, "Зельеварение", 8112, 101, -2673], [57, "Скрипторий", 8318, 145, -2558], [58, "Кухни замка", 8298, -24, -2495], [59, "Три метлы", 8667, 97, -3416], [60, "Фолианты и свитки", 8653, 97, -3358], [61, "Дырявый котёл", 8595, 69, 3666], [62, "Площадь Гриммо, 12", 8859, 69, 3606], [63, "Ночное кафе", 8800, 69, 3494], [64, "Ежедневный пророк", 8549, 69, 3562], [65, "Мастерская в Лютном", 8545, 56, 3629], [66, "Бейкер-стрит, 221Б", 8602, 78, 3498], [67, "Кенсингтонская оранжерея", 8074, 73, 3636], [68, "Библиотека Южного берега", 9171, 71, 4012], [69, "Ричмондская ратуша", 7719, 81, 4332], [70, "Шармбатон · Голубой зал", 7260, 107, 6028], [71, "Карпаты · столовая", 9906, 121, 828], [72, "Карпаты · зал приёмов", 9790, 121, 902], [73, "Остров · хижина у маяка", 6180, 74, 3412], [74, "Ильверморни", 3699, 83, -2529], [75, "Медный берег · север", 4244, 96, -2475], [76, "Тёплые сады", 3904, 127, -2202], [77, "Лагуна", 3937, 73, -1698], [78, "Старый завод", 3154, 103, -2117], [79, "Тихая бухта", 2444, 84, -2231], [80, "Северная теплица", 2972, 97, -3126], [81, "Горный приют", 2607, 173, -2697], [82, "Махоутокоро", 2848, 73, 8863], [83, "Город фонарей", 3674, 70, 9325], [84, "Врата луны", 1701, 89, 8856], [85, "Облачный пик", 2281, 166, 9320], [86, "Тёплый ключ", 1412, 110, 9952], [87, "Чайная ветвь", 2280, 77, 11143], [88, "Чаша зерна", 2735, 82, 10226], [89, "Бумажный свет", 3417, 93, 10551], [90, "Уагаду", 1508, 131, 3833], [91, "Баобаб", 900, 73, 4526], [92, "Сад истоков", 2399, 82, 3161], [93, "Лодочная переправа", 1918, 99, 4135], [94, "Двор ткачей", 3254, 84, 3401], [95, "Дом звёзд", 3688, 116, 4066], [96, "Тихий берег", 3164, 87, 5002], [97, "Курган эха", 2447, 93, 5591]];
+for(const [no,n,x,y,z] of fireplaces){
+ let p=places.find(v=>v.k==='fire'&&Number(v.no)===no);
+ if(!p){p={k:'fire',i:'fire',p:1};places.push(p)}
+ Object.assign(p,{no,n,x,y,z,t:'Камин № '+no+' · '+n})
+}
 const byId=new Map(),index=places.map((p,id)=>{if(id>=493)id+=48;else if(id>=106)id+=2;p.id=id;byId.set(id,p);p.search=normal([p.n,cats[p.k][0],p.t,p.no||'',p.x,p.z,...(p.steps||[]).map(r=>r.n)].join(' '));return p}).sort((a,b)=>b.p-a.p||a.n.localeCompare(b.n,'ru'));
 Object.assign(byId.get(776),{y:115,n:'Верфь Дозора',t:'Спуск к лодкам проходит по ступеням вдоль склона.'});
 byId.get(181).search+=' старт новый игрок первое сентября первый день лондон покупки письмо';
@@ -94,14 +101,28 @@ function star(p){return '<button class="save '+(saved.has(p.id)?'on':'')+'" data
 function item(p){if(p.k==='fire')return '<div class="entry"><button data-point="'+p.id+'"><b class="fireNo">'+p.no+'</b><span>'+safe(p.n)+(p.no===17?' · Дом':'')+'<small>'+pos(p)+'</small></span></button>'+star(p)+'</div>';return '<div class="entry"><button data-point="'+p.id+'">'+chip(p.k)+'<span>'+safe(p.n)+'<small>'+pos(p)+'</small></span></button>'+star(p)+'</div>'}
 function coordsQuery(){const a=query.value.trim().replace(/−/g,'-').split(/[\s,;]+/);if(![2,3].includes(a.length)||!a.every(t=>/^-?\d+$/.test(t)))return;let [x,y,z]=a.map(Number);if(!tiles.some(([i,j])=>i===Math.floor(x/512)&&j===Math.floor((z??y)/512)))return;return {n:'Точка на карте',x,y:z==null?null:y,z:z??y,k:'place',i:'pin',t:'Выбранные координаты',p:31,id:-1}}
 function results(){let raw=normal(query.value),terms=raw.split(' ');if(chosen==='fire')return hearths.filter(p=>/^\d+$/.test(raw)?p.no===+raw:terms.every(w=>p.search.includes(w)));if(tab==='favorites')return index.filter(p=>saved.has(p.id)&&terms.every(w=>p.search.includes(w)));if(raw)return index.filter(p=>terms.every(w=>p.search.includes(w))).sort((a,b)=>(normal(b.n).startsWith(raw)?1:0)-(normal(a.n).startsWith(raw)?1:0)||b.p-a.p);return index.filter(p=>!chosen||chosen==='*'||p.k===chosen)}
+const trips=$('#trips'),voyages=$('#voyages'),books=$('#books');
+function tripView(open){
+ list.hidden=open;
+ voyages.hidden=!open;
+ for(const el of [$('#all'),$('#favorites'),trips]){
+   const active=open?el===trips:el.id===tab;
+   el.classList.toggle('selected',active);
+   el.setAttribute('aria-pressed',active);
+ }
+}
+trips.onclick=()=>tripView(true);
+document.addEventListener('click',e=>{if(!books.contains(e.target))books.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&books.open){books.open=false;books.querySelector('summary').focus();e.stopImmediatePropagation()}},true);
 function catalog(preserve=false){
+ tripView(false);
  const fire=chosen==='fire';$('#floo').setAttribute('aria-pressed',fire);query.placeholder=fire?'Название или номер':'Найти место или X, Z';
  if(!fire&&location.hash.startsWith('#fire'))history.replaceState(null,'',location.pathname+location.search);
  let old=list.scrollTop,html='',q=query.value.trim();$('#all').classList.toggle('selected',tab==='all');$('#favorites').classList.toggle('selected',tab==='favorites');
  if(q||chosen||tab==='favorites'){
   const arr=results(),extra=fire?null:coordsQuery();let title=fire?'Каминная сеть':q?'Результаты':tab==='favorites'?'Избранное':chosen==='*'?'Все места':cats[chosen][0];
   html='<button data-back class="subhead">'+svg('back')+title+' · '+(arr.length+(extra?1:0))+'</button>';
-  if(fire)html+='<div class="fireHelp">В сети '+hearths.length+' камина. Число на огоньке показывает, сколько очагов рядом. Нажми на него, чтобы приблизить карту.<br>В игре встань на изумрудный блок или золотую плиту и нажми <b>J</b>. В режиме приключения сначала посети нужный очаг.<div><button data-point="'+hearths[16].id+'">'+svg('fire')+'Дом · № 17</button><button data-network>Вся сеть</button></div></div>';
+  if(fire)html+='<div class="fireHelp">Число на огоньке показывает, сколько каминов рядом. Нажми на огонёк, чтобы увидеть каждый.<br>Для поездки встань на изумрудный блок или золотую плиту и нажми <b>J</b>.<div><button data-point="'+hearths[16].id+'">'+svg('fire')+'Дом · № 17</button><button data-network>Вся сеть</button></div></div>';
   if(extra)html+='<div class="entry"><button data-point="-1">'+chip('place')+'<span>Перейти к точке<small>'+pos(extra)+'</small></span></button></div>';
   html+=arr.map(item).join('');
   if(!arr.length&&!extra)html+='<div class="empty">'+(q?'<b>Мест не найдено</b>Попробуй другое название или координаты X и Z в пределах карты.':'<b>Здесь появятся любимые места</b>Открой метку и нажми на закладку. Избранное хранится в этом браузере.')+'</div>';
@@ -118,21 +139,22 @@ list.onclick=e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
  else if('fav'in d)fav(+d.fav);else if('back'in d)resetTab()
 };
 $('#all').onclick=()=>resetTab();$('#favorites').onclick=()=>resetTab('favorites');query.oninput=()=>{if(chosen!=='fire')chosen='';else{closeCard();frameFires(results())}catalog();render()};query.onkeydown=e=>{if(e.key==='Enter'){let p=(chosen!=='fire'&&coordsQuery())||results()[0];if(p)select(p,true);query.blur()}};
-const imgs=new Map(),ocean29=new Image(),middle29=new Image();
-for(const [img,path]of [[ocean29,'ocean.webp'],[middle29,'continents.jpg']]){
- img.onload=()=>render();img.src=path+'?v=4701'
-}
+const imgs=new Map(),backdrop=new Image();
+backdrop.onload=backdrop.onerror=()=>render();
+backdrop.src='continents.jpg?v=4701';
+
 
 function render(){if(!repaint){repaint=true;requestAnimationFrame(draw)}}
 function resize(){let r=map.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);if(sectionNo>=0)placeCut();render()}
 function fit(i){if(sectionNo>=0)endCut();let a=areas[i];region=i;cx=a[1];cz=a[2];zoom=Math.min(H/a[3],W/(i===11?16900:i===5?1710:i===12?1660:a[3]*(mobile()?.78:1.04)));zoom=Math.max(zoom,.012);if(i===0&&mobile())zoom=Math.min(H/850,W/810);
  opts.bank=i===4;$('#areas span').textContent=a[0];closeCard();hide();resetTab();render()}
-function areaAt(p){if(p.id>=108&&p.id<=120)return 2;if(p.id===813||p.id===808)return 5;if(p.x<5300&&p.z<0)return 25;if(p.x<5080&&p.z>7180)return 26;if(p.x>=11500&&p.z>1620&&p.z<6900&&islandNumber(p)==null)return 27;if(onBeacon(p))return 28;let isl=expedition.places.slice(0,8).findIndex(a=>Math.hypot(p.x-a.x,p.z-a.z)<224);if(isl>=0)return 16+isl;if(Math.hypot(p.x-5878,p.z+1030)<175)return 13;if(p.x<6740&&p.z<2640)return 24;if(p.z>5180)return p.x<8900?6:14;if(p.z>3470&&p.z<3890&&p.x>9410&&p.x<9770)return 15;if(p.z>2840&&p.k!=='bank'&&p.k!=='cup')return 3;if(p.k==='giant'||p.x>=10656&&p.z>=0&&p.z<=1152)return 12;if(p.x===10452&&p.z===-509)return 22;if(p.x>=9120&&p.z>=0||p.k==='dragon'&&p.x>=9000)return 5;if(p.k==='bank')return 4;if(p.z>3930)return 7;if(p.z>3150)return 3;if(p.z<-3300&&p.x>8400)return 1;if(p.z<-2850&&p.x<8140)return 2;if(p.z<-1500)return 0;return 8}
+function areaAt(p){if(p.id>=108&&p.id<=120)return 2;if(p.id===813||p.id===808)return 5;if(p.x<5300&&p.z<0)return 25;if(p.x<5080&&p.z>7180)return 26;if(p.x<5100&&p.z>1200&&p.z<6900&&islandNumber(p)==null)return 27;if(onBeacon(p))return 28;let isl=expedition.places.slice(0,8).findIndex(a=>Math.hypot(p.x-a.x,p.z-a.z)<224);if(isl>=0)return 16+isl;if(Math.hypot(p.x-5878,p.z+1030)<175)return 13;if(p.x<6740&&p.z<2640)return 24;if(p.z>5180)return p.x<8900?6:14;if(p.z>3470&&p.z<3890&&p.x>9410&&p.x<9770)return 15;if(p.z>2840&&p.k!=='bank'&&p.k!=='cup')return 3;if(p.k==='giant'||p.x>=10656&&p.z>=0&&p.z<=1152)return 12;if(p.x===10452&&p.z===-509)return 22;if(p.x>=9120&&p.z>=0||p.k==='dragon'&&p.x>=9000)return 5;if(p.k==='bank')return 4;if(p.z>3930)return 7;if(p.z>3150)return 3;if(p.z<-3300&&p.x>8400)return 1;if(p.z<-2850&&p.x<8140)return 2;if(p.z<-1500)return 0;return 8}
 function showCard(p){
  let no=p.id<0;
  if(p.id===0)p.t='Сюда прибывает школьный экипаж. Справа впереди встань на золото на две секунды. В зале Шляпа вспомнит Лондон и назовёт факультет. Слева от двора — камин № 14.';
  if(schoolShops[p.id]&&!p.londonText){p.t=schoolShops[p.id]+(p.t&&!schoolShops[p.id].includes(p.t)?' '+p.t:'');p.londonText=true}
- if(p.k==='fire')p.t=(p.no===17?'Домашний очаг. Из любой точки мира открой меню J и выбери «Войти через домашний очаг».':'Встань на '+(p.no<=16?'золотую плиту над изумрудным блоком':'изумрудный блок')+' и нажми J для выбора адреса. В режиме приключения сначала открой очаг на месте.');
+ if(p.k==='fire')p.t='Встань на '+(p.no<=16?'золотую плиту над изумрудным блоком':'изумрудный блок')+' и нажми J. В режиме приключения для открытия адреса подойди к камину на расстояние до 50 блоков.';
+
  card.innerHTML='<div class="cardtop"><span>'+svg(p.i)+' '+(p.trip?(p.mode||'Пеший маршрут'):no?'Координаты':p.k==='fire'?'Камин № '+p.no:cats[p.k][0])+'</span>'+(no?'':star(p))+'<button title="Закрыть" data-close>'+svg('close')+'</button></div><h2>'+safe(p.n)+'</h2><button class="xyz" title="Скопировать координаты"><b>X</b> '+p.x+(p.y==null?'':' <b>Y</b> '+p.y)+' <b>Z</b> '+p.z+svg('copy')+'</button>'+(p.t?'<p>'+safe(p.t)+'</p>':'')+(p.steps?'<details><summary>Этапы задания · '+p.steps.length+'</summary><ol>'+p.steps.map(s=>'<li>'+safe(s.n)+'<br>'+safe(s.t)+'<br>'+s.q.join(' · ')+'</li>').join('')+'</ol></details>':'')+'<div class="actions"><button id="near">'+svg('focus')+'Приблизить</button><button id="url">'+svg('link')+'Ссылка</button></div>';
  if(p.sport!=null||[4,5,814,878,879].includes(p.id)){
   const a=document.createElement('a');a.className='fateLink';a.href='sports.html#'+(p.sport==null?'match':'school'+p.sport);a.textContent='Правила игры и управление  ↗';card.querySelector('.actions').before(a)}
@@ -269,6 +291,7 @@ function walkingControls(p){
  card.append(el)
 }
 function roadLayer(){
+ if(zoom<.075&&chosen!=='road')return;
  if(!opts.roads||blocked.has('road'))return;
  if(zoom>.025){
   const thickness=clamp(zoom*3,.9,4.3);
@@ -305,13 +328,13 @@ function stopDot(a,t){
 function draw(){
  repaint=false;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=zoom<1.6;
  ctx.fillStyle='#17394f';ctx.fillRect(0,0,W,H);
- const backdrop=zoom>.077&&middle29.naturalWidth?middle29:ocean29.naturalWidth?ocean29:middle29;
+ ctx.imageSmoothingQuality=zoom<.22?"high":"low";
  if(backdrop.naturalWidth){let [left,top]=project(0,-5120);ctx.drawImage(backdrop,left,top,15872*zoom,17408*zoom)}
- if(zoom>.22||(!ocean29.naturalWidth&&!middle29.naturalWidth&&ocean29.complete&&middle29.complete))for(let [i,j] of tiles){
+ if(zoom>.22||(!backdrop.naturalWidth&&backdrop.complete))for(let [i,j] of tiles){
   
   let [x,y]=project(i*512,j*512),[a,b]=project(i*512+512,j*512+512);if(x>W||y>H||a<0||b<0)continue;
   let key=i+'_'+j,img=imgs.get(key);
-  if(!img){img=new Image();img.onload=render;img.src='tiles/'+key+'.webp?v=4701';imgs.set(key,img);if(imgs.size>180)imgs.delete(imgs.keys().next().value)}
+  if(!img){img=new Image();img.onload=render;img.src='tiles/'+key+'.webp?v=4701';imgs.set(key,img);if(imgs.size>(backdrop.naturalWidth?180:tiles.length))imgs.delete(imgs.keys().next().value)}
   if(img.complete&&img.naturalWidth){let u=Math.round(x*dpr)/dpr,v=Math.round(y*dpr)/dpr;ctx.drawImage(img,u,v,Math.round(a*dpr)/dpr-u,Math.round(b*dpr)/dpr-v)}
  }
  if(sectionNo>=0){showCut();return}
@@ -319,14 +342,6 @@ function draw(){
   let step=zoom>=1.8?32:zoom>=.5?128:zoom>.12?512:1024;ctx.font='12px monospace';ctx.fillStyle='white';ctx.shadowColor='black';ctx.shadowBlur=3;
   for(let i=Math.ceil((cx-W/2/zoom)/step)*step;i<=cx+W/2/zoom;i+=step){stroke([[i,-5200],[i,12288]],'#e6ede475',1);ctx.fillText('X '+i,project(i,0)[0]+3,H-75)}
   for(let j=Math.ceil((cz-H/2/zoom)/step)*step;j<=cz+H/2/zoom;j+=step){stroke([[0,j],[25000,j]],'#e6ede475',1);ctx.fillText('Z '+j,6,project(0,j)[1]-4)}ctx.shadowBlur=0
- }
- if(zoom<.095&&opts.names&&!current&&chosen!=='fire'){
- ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
- const [u,v]=project(7580,-4480);
- ctx.font='600 '+clamp(zoom*280,10,16)+'px Georgia';
- ctx.lineWidth=3;ctx.strokeStyle='#142d39';ctx.fillStyle='#ffdc99';
- ctx.strokeText('НАГОРЬЕ',u,v);ctx.fillText('НАГОРЬЕ',u,v);
- ctx.restore()
  }
  if(chosen!=='fire'&&zoom>=.055&&zoom<.14&&opts.names&&!current){
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
@@ -388,7 +403,7 @@ function pop(k){
  html='<h2>Перейти к региону</h2>'+areas.map(([n,x,z,w,i],id)=>'<button data-region="'+id+'" class="opt">'+svg(i)+n+(id===region?'<span class="tick">'+svg('check')+'</span>':'')+'</button>').join('');
  }else if(k==='layers'){
  html='<h2>Слои карты</h2>'+[['pins','Метки мест','pin'],['names','Названия','book'],['roads','Дороги и тропы','road'],['rails','Поезда и канатка','train'],['bank','Линии Гринготтса','bank'],['grid','Координатная сетка','grid']].map(([key,title,icon])=>'<button class="opt" data-layer="'+key+'" aria-pressed="'+opts[key]+'">'+svg(icon)+title+'<span class="tick">'+svg(opts[key]?'eye':'off')+'</span></button>').join('')+'<hr><button class="opt" id="reset">'+svg('layers')+'Вернуть все категории</button>'
- }else html='<h2>Как читать атлас</h2><p>На общем виде показаны все четыре материка. Нажми «Изменения», чтобы сравнить версии мира и заглянуть под крыши. Карта показывает верхний мир сохранения «Нагорье». Север вверху. Координата X растёт вправо, Z — вниз. Высота Y указана в карточках.</p><p>Перетаскивай карту мышью или пальцем. Колесо и жест двумя пальцами меняют масштаб. Мелкие точки раскрываются при приближении.</p><p>На карте каминов число рядом с огоньком показывает, сколько очагов в группе. Нажми на неё, чтобы приблизить. Число без огонька — номер одного камина.</p><p>В каталоге нажми на категорию, чтобы оставить её места, или на глаз, чтобы скрыть её. Поиск понимает название и пары X, Z.</p><p>Выбери класс, чтобы увидеть путь от парадного двора. Золотые линии показывают тракты, светлые — тропы. Выбери «Пешком отсюда» в карточке места и укажи вторую точку. Маршрут идёт между ближайшими съездами. Пунктир показывает транспорт. Подземные линии банка включаются в слоях.</p><p>Ссылка сохраняет вид карты. Закладки остаются в текущем браузере. Изменения в игре автоматически не переносятся.</p><button class="opt" data-dismiss>'+svg('check')+'Понятно</button>';
+ }else html='<h2>Как читать атлас</h2><p>На общем виде показаны все четыре материка. Нажми «Этажи и изменения», чтобы сравнить версии мира и заглянуть под крыши. Карта показывает верхний мир сохранения «Нагорье». Север вверху. Координата X растёт вправо, Z — вниз. Высота Y указана в карточках.</p><p>Перетаскивай карту мышью или пальцем. Колесо и жест двумя пальцами меняют масштаб. Мелкие точки раскрываются при приближении.</p><p>На карте каминов число рядом с огоньком показывает, сколько очагов в группе. Нажми на неё, чтобы приблизить. Число без огонька — номер одного камина.</p><p>В каталоге нажми на категорию, чтобы оставить её места, или на глаз, чтобы скрыть её. Поиск понимает название и пары X, Z.</p><p>Выбери класс, чтобы увидеть путь от парадного двора. Золотые линии показывают тракты, светлые — тропы. Выбери «Пешком отсюда» в карточке места и укажи вторую точку. Маршрут идёт между ближайшими съездами. Пунктир показывает транспорт. Подземные линии банка включаются в слоях.</p><p>Ссылка сохраняет вид карты. Закладки остаются в текущем браузере. Изменения в игре автоматически не переносятся.</p><button class="opt" data-dismiss>'+svg('check')+'Понятно</button>';
  panel.innerHTML=html;panel.scrollTop=0
 }
 panel.onclick=e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if('region'in d)fit(+d.region);else if(d.layer){let k=d.layer;opts[k]=!opts[k];b.setAttribute('aria-pressed',opts[k]);b.querySelector('.tick').innerHTML=svg(opts[k]?'eye':'off');if(!opts.pins)closeCard();render()}else{if(b.id==='reset'){blocked.clear();opts.pins=true;resetTab()}hide()}};

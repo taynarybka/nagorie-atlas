@@ -103,7 +103,7 @@ function choose(i,to){
  if(pt[6]!=null){let img=el('img','');img.src='fate'+pt[6]+'.jpg';img.alt='Вид по блокам сохранения';d.append(img)}
  if(pt[5])d.append(el('p',pt[5]));
  const copy=el('button',coord(pt));copy.title='Копировать координаты';copy.onclick=async()=>{try{await navigator.clipboard.writeText(pt.slice(1,4).filter(t=>t!==null).join(' '));copy.textContent='Скопировано'}catch{copy.textContent=coord(pt)}};d.append(copy);
- const detailed=el('button','Открыть подробную карту ↗');detailed.style.cssText='display:block;margin-top:8px';detailed.onclick=()=>location.assign(i===13?'atlas.html#slice/lake':'atlas.html#'+(pt[1]<5100?(pt[3]<0?25:26):pt[1]>11500?27:11)+'/'+pt[1]+'/'+pt[3]+'/2.4');d.append(detailed);
+ const detailed=el('button','Открыть подробную карту ↗');detailed.style.cssText='display:block;margin-top:8px';detailed.onclick=()=>location.assign(i===13?'atlas.html#slice/lake':'atlas.html#'+(pt[1]<5100?(pt[3]<0?25:pt[3]>7180?26:pt[3]>1200&&pt[3]<6900?27:11):11)+'/'+pt[1]+'/'+pt[3]+'/2.4');d.append(detailed);
  results();focusMap(pt);document.querySelector('aside').scrollTop=0;d.dataset.to=String(to);walkMenu(i,d);
 }
 function results(){

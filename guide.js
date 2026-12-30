@@ -41,15 +41,33 @@ const emblem=k=>'<span class="emblem"><i>'+icon(k)+'</i></span>';
 const searchBtn=()=>'<button class="searchbtn" data-act="search" aria-label="Найти в справочнике">'+icon('search')+'<span>Поиск</span><kbd>/</kbd></button>';
 function home(){
  document.title='Нагорье · Полевой справочник';
- bar.innerHTML='<a class="brand" aria-label="Главное меню Нагорья" href="#home">'+icon('star')+' Нагорье</a><a class="openRoll" href="#commands">'+icon('commands')+'<span>Свиток команд</span></a>'+searchBtn();
- const item=([k,label,sub])=>`<a href="${k==='map'?'atlas.html':k==='animals'?'animals.html':k==='sports'?'sports.html':'#'+k}" class="portal">${emblem(k)}<span><b>${label}</b><small>${({map:'Материки, пути и этажи',brew:'24 рецепта и алхимия',new:'Первые шаги и маршруты',check:ok()+' из '+all.length+' проверено'})[k]||sub}</small></span></a>`;
- stage.innerHTML=`<section class="hero"><div class="magic" aria-hidden="true"></div><div class="orbit"><div class="wing">${[ ['map','Атлас мира'],chapters[0],chapters[1]].map(item).join('')}</div>
- <a href="animals.html" class="cover" aria-label="Открыть последнее обновление"></a>
- <div class="wing">${[chapters[4],chapters[2],chapters[5]].map(item).join('')}</div></div>
- <a class="update" href="animals.html#tower"><small>Новое в мире　·　13.6.1</small><span>Башня фамильяров и полёты</span></a></section>
- ${footer()}`
+ bar.innerHTML=`<a class="imprint" href="#home"><img src="ridge.svg" alt=""><span>Нагорье</span></a><a href="#commands">Команды</a>${searchBtn()}`;
+ const contents = [
+ ['#story','Задания','С чего начать и к кому идти'],
+ ['#path','Путешествия','Поезда, лодки и камины'],
+ ['#life','Жизнь в школе','Учёба, заклинания и быт'],
+ ['#brew','Зельеварение','Ингредиенты и рецепты'],
+ ['animals.html','Звери и биомы','Где искать и как приручать'],
+ ['sports.html','Спорт','Площадки и правила игр'],
+ ['#economy','Торговля','Товары и цены']
+ ];
+ stage.innerHTML=`<div class="folio">
+ <h1>Полевой справочник</h1>
+ <div class="spread">
+ <article class="plateMap"><a href="atlas.html#0/8250/-2500/1.3/0" class="window" aria-label="Хогвартс в атласе"><div class="quadrants">${['15_-6','16_-6','15_-5','16_-5'].map(x=>'<img alt="" src="tiles/'+x+'.webp">').join('')}<span>Хогвартс</span></div></a>
+ <div class="caption"><a href="atlas.html">Открыть атлас ↗</a><small>X 8250　Z −2500</small></div>
+ <div class="nearby">На карте <a href="atlas.html#fire">Камины</a><a href="atlas.html#slice/hall">Зал распределения</a><a href="fate.html">Материки</a></div>
+ </article>
+ <nav class="contents" aria-label="Разделы справочника">${contents.map(([href,t,d])=>'<a href="'+href+'"><span>'+t+'</span><small>'+d+'</small></a>').join('')}</nav>
+ </div>
+ <nav class="marginNotes"><a href="animals.html#tower">Башня фамильяров</a><a href="fate.html#diary">Хроника</a><a href="#new">Обновления</a><a href="#check">Мои отметки <b id="totals">${ok()} / ${all.length}</b><progress max="${all.length}" value="${ok()}"></progress></a></nav>
+ <details class="notes"><summary>Что изменилось в сборке 13.9.0-night</summary>
+ <p>Большая железная дорога замкнулась в кольцо. На станции сядь в вагонетку и нажми кнопку отправления. До Северного разъезда по-прежнему можно доехать из Хогсмида.</p>
+ <p>Уагаду, Двор ткачей, Курган эха и Египет теперь ищи на западе. Зимой в мире идёт снег. В школьных спальнях появились кровати и личные сундуки.</p>
+ <p>После распределения ты получишь форму своего факультета. Нажми N, чтобы включить золотой след. Если свернёшь с пути, маршрут перестроится.</p>
+ <p>После гибели у тебя останутся надетая броня, палочка, инструменты, мешочки, книги и именные вещи. Остальные предметы могут выпасть с вероятностью 30 %. Найти их поможет метка на карте. Новую палочку и школьные принадлежности можно купить в Косом переулке.</p>
+ </details></div>`;
 }
-function footer(){return `<footer><a href="sports.html">Спорт</a><a href="#economy">${icon("economy")} Экономика</a><a href="fate.html">${icon('world')} Материки</a><a href="fate.html#diary">${icon('book')} Хроника</a><a href="#new">${icon('new')} Все обновления</a><a href="#check" class="footcheck"><b id="totals">${ok()} / ${all.length}</b><progress max="${all.length}" value="${ok()}"></progress></a></footer>`}
 function nav(group){
  bar.innerHTML=`<a class="brand" aria-label="Главное меню Нагорья" href="#home">${icon('book')}<span>Нагорье</span></a><nav>${[['map','Атлас мира'],['commands','Команды'],['sports','Спорт'],['animals','Звери'],['economy','Экономика'],...chapters].map(([k,n])=>`<a href="${k==='map'?'atlas.html':k==='animals'?'animals.html':k==='sports'?'sports.html':'#'+k}" ${k===group?'aria-current="page"':''}>${({new:'Обновления',path:'Пути',life:'Мир',check:'Проверка',brew:'Зелья'})[k]||n}</a>`).join('')}</nav>${searchBtn()}`;
  bar.querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})
