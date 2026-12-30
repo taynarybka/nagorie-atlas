@@ -1,6 +1,7 @@
 <!doctype html><html data-edition="index" lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="silver.webp" as="image"><title>Нагорье · Полевой справочник</title>
+<meta name="description" content="1 сентября 2027 года. Прошло 29 лет с битвы за Хогвартс. Открой письмо из школы и начни путь от Лондона до Большого зала.">
 <link rel="icon" href="seal.svg"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="scroll.css?v=3303">
 <script>if(/^#(slice|walk|fire|sea|silk|boats|221b|\d+\/)/.test(location.hash))location.replace('atlas.html'+location.search+location.hash)</script><link rel="stylesheet" href="economy.css?v=3601"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="field.css?v=argent04"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=04"></head>
 <body><template id="cover"><style>*{box-sizing:border-box}
@@ -158,6 +159,27 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 @media(max-width:360px){[data-skin="2"] .chapter{grid-template-columns:46px 1fr 19px;column-gap:9px}[data-skin="2"] .chapter:before{width:46px}[data-skin="2"] .chapter span{font-size:20px}}
 
 
+.history{background:linear-gradient(180deg,#180f11,#140e10);border-bottom:1px solid var(--rule);outline:0}
+.chronicle{max-width:1280px;width:calc(100% - var(--pad) * 2);margin:auto;padding:clamp(26px,2.4vw,44px) 0 clamp(20px,1.9vw,34px)}
+.history h2{display:flex;align-items:center;gap:26px;font:550 clamp(31px,2.65vw,44px)/1.15 var(--serif);letter-spacing:-.02em}
+.history h2:before,.history h2:after{content:"";flex:1;height:1px;background:var(--rule)}
+.years{display:grid;grid-template-columns:1fr 1fr;gap:6.5%;margin:1.3vw 0 .85vw}
+.years h3{display:flex;align-items:center;gap:18px;margin:0 0 7px;font:500 clamp(17px,1.4vw,23px)/1.2 var(--serif);color:var(--ink)}
+.years time{color:var(--gold);font:400 clamp(27px,2.35vw,41px)/1.25 Prata,serif;letter-spacing:-.03em}
+.years p{margin:0;color:#e0d4c8;line-height:1.62;font-size:clamp(15px,1.08vw,19px);text-wrap:pretty}
+.arrival{display:flex;width:fit-content;align-items:center;gap:12px;min-height:44px;margin:auto;color:var(--gold);font-size:clamp(14px,1.07vw,18px)}
+.arrival span{font:22px Georgia,serif;transition:transform .2s}
+.arrival:hover{color:#fff3dc}.arrival:hover span{transform:translateX(4px)}
+@media(max-width:900px){
+ .years{gap:4%}.years h3{gap:10px;font-size:16px}.chronicle{width:calc(100% - 56px)}
+}
+@media(max-width:710px){
+ .chronicle{width:calc(100% - 44px);max-width:490px;padding:24px 0 14px}
+ .years{display:block;margin:20px auto 8px}.years>div+div{margin-top:19px}
+ .history h2{gap:16px;font-size:30px}
+ .years p{font-size:14px;line-height:1.54}
+ .years h3{margin-bottom:5px;font-size:17px;gap:14px}
+}
 </style><div class="edition" data-skin="2">
 <header><div class="top">
 <button data-go="menu" class="menu" aria-label="Меню"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M1 7H25M1 15H25"/></svg><span>Меню</span></button>
@@ -174,9 +196,25 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 <section class="hero" aria-label="Нагорье">
 <a class="art" href="atlas.html" aria-label="Открыть атлас мира"></a>
 <div class="title">
-<p>Полевой справочник</p><h1>Нагорье</h1>
+<p><time datetime="2027-09-01">1 сентября 2027 года</time></p><h1>Нагорье</h1>
 <div class="actions"></div>
 </div>
+</section>
+<section class="history" id="world" aria-labelledby="history-heading" tabindex="-1">
+ <div class="chronicle">
+  <h2 id="history-heading">История мира</h2>
+  <div class="years">
+   <div>
+    <h3><time datetime="1998-05">1998</time>Хогвартс</h3>
+    <p>В&nbsp;разгар битвы за&nbsp;Хогвартс семикурсник Невилл Лонгботтом вытащил из&nbsp;Распределяющей шляпы меч Гриффиндора. В&nbsp;то утро закончилась война. Осенью в&nbsp;замок снова приехали первокурсники.</p>
+   </div>
+   <div>
+    <h3><time datetime="2027-09-01">2027</time>Двадцать девять лет спустя</h3>
+    <p>Невилл стал директором и&nbsp;перенёс рабочий стол в&nbsp;теплицу. А&nbsp;ты стоишь у&nbsp;колеса обозрения в&nbsp;Лондоне с&nbsp;письмом из&nbsp;Хогвартса. К&nbsp;вечеру та&nbsp;самая Шляпа назовёт твой факультет.</p>
+   </div>
+  </div>
+  <a class="arrival" href="#new/arrival">Как добраться до Хогвартса<span aria-hidden="true">→</span></a>
+ </div>
 </section>
 <section class="index" aria-label="Разделы справочника">
 <div class="lead"><h2>Содержание</h2><a href="#check">Мои отметки <span>↗</span></a></div>
@@ -197,4 +235,4 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 </template><div id="shell"><header id="bar"></header><main id="stage"></main></div>
 <dialog id="finder"><div class="line"><h2>Поиск в справочнике</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><input id="seek" placeholder="Команда, место, эффект или занятие" aria-label="Что найти" type="search"><div id="matches"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=4701"></script><script src="chapters.js?v=4701"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=argent03"></script></body></html>
+<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=4701"></script><script src="chapters.js?v=4701"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=chronicle2027"></script></body></html>

@@ -52,7 +52,7 @@ const menu=[
 const around=[['Хогвартс в 3D','Комнаты, этажи и маршруты','castle.html'],['Замок на карте','','atlas.html#0/8250/-2500/1.3/0'],['Камины','','atlas.html#fire'],['Зал распределения','','atlas.html#slice/hall'],['Материки','','fate.html'],['Башня фамильяров','','animals.html#tower']];
 const extra=[['Команды','','#commands'],['Хроника','','fate.html#diary'],['Обновления','','#new'],['Мои отметки','','#check']];
 const atlas=['Атлас мира','Открыть карту','atlas.html'];
-const sections=[atlas,...menu,...around,...extra];
+const sections=[atlas,["История мира","От битвы за Хогвартс до первого сентября 2027 года","#world"],...menu,...around,...extra];
 
 function openContents(){
  dialog.classList.add('toc');
@@ -233,14 +233,20 @@ function find(){
  const mapLink=!q.trim()||['атлас мира','карта мира','интерактивная карта','этажи','срезы'].some(v=>v.includes(norm(q.trim())))?'<a href="atlas.html">'+icon('map')+'<span>Атлас мира<small>Четыре материка · Маршруты и срезы</small></span></a>':'';
  const query=norm(q.trim());
  const actors=query?castIndex.filter(([name,group])=>norm(name+' '+group).includes(query)).map(([name,group,id])=>'<a href="love.html#hero-'+id+'">'+icon('book')+'<span>'+esc(name)+'<small>'+esc(group)+'</small></span></a>').join(''):'';
- const linksOut=[['Календарь','calendar.html','курсы лето осень весна зима'],['Личные истории','love.html','свидания подарки отношения'],['Материки','fate.html','летопись хроника']].filter(([n,h,k])=>!query||norm(n+' '+k).includes(query)).map(([n,h])=>'<a href="'+h+'">'+icon('book')+'<span>'+n+'</span></a>').join('');
+ const linksOut=[['История мира','#world','первое сентября 2027 год 1998 битва за хогвартс невилл лонгботтом пролог'],['Календарь','calendar.html','курсы лето осень весна зима'],['Личные истории','love.html','свидания подарки отношения'],['Материки','fate.html','летопись хроника']].filter(([n,h,k])=>!query||norm(n+' '+k).includes(query)).map(([n,h])=>'<a href="'+h+'">'+icon('book')+'<span>'+n+'</span></a>').join('');
  $('#matches').innerHTML=(actors+linksOut+(!q.trim()||'бестиарий звери биомы животные болота клювокрыл дракон инкубатор яйцо разведение змея василиск метла полёт доверие питомцы рыбы природа'.includes(norm(q.trim()))?'<a href="animals.html">'+icon('book')+'<span>Звери и биомы<small>Портреты, разведение и полёты</small></span></a>':'')+((!q.trim()||'спорт игры правила квиддич кольца метла тренировка кубок балет лилий диск ледяное кольцо силовой круг след зверя танец тайфуна трасса молний гонки школы'.includes(norm(q.trim()))?'<a href="sports.html">'+icon('star')+'<span>Спорт шести школ<small>Площадки, правила и управление</small></span></a>':'')+ledgerLink(q)+commandShortcut(q)+castleLink+mapLink+inBook+(links?'<h3>На картах · '+onMap.length+'</h3>'+links:'')))||'<p>Совпадений нет. Попробуй другое слово.</p>';
  $('#matches').scrollTop=0;
 }
 function openSearch(){dialog.classList.remove('toc');dialog.querySelector('h2').textContent='Поиск в справочнике';dialog.showModal();$('#seek').value='';find();$('#seek').focus()}
 $('#seek').oninput=find;
-$('#matches').onclick=ev=>{if(ev.target.closest('a')){filter='';pot='';kind='all';favOnly=false;dialog.close();document.body.classList.remove('browsing')}};
+$('#matches').onclick=ev=>{const target=ev.target.closest('a');if(target){
+ if(target.getAttribute('href')==='#world'&&location.hash==='#world'){ev.preventDefault();dialog.close();showHistory();return}
+ filter='';pot='';kind='all';favOnly=false;dialog.close();document.body.classList.remove('browsing')}};
 function reset(){sectionFilter='';filter='';kind='all';pot='';favOnly=false}
+function showHistory(){
+ const section=stage.firstElementChild?.shadowRoot?.getElementById('world');
+ if(section){section.focus({preventScroll:true});section.scrollIntoView({block:'start'})}
+}
 function route(){
  clearInterval(timerId);if(dialog.open)dialog.close();
  let [k,id]=location.hash.slice(1).split('/');if(k==='map'||k==='atlas'){location.replace('atlas.html');return}
@@ -256,7 +262,7 @@ function route(){
  const modeChanged=k==='brew'&&mode!==use;if(modeChanged){mode=use;reset()}
  const same=!modeChanged&&tab===k&&$('#list')&&e&&filterSet().includes(e);
  tab=k;cur=e;document.body.className=k==='home'?'home':'inner';
- if(k==='home'){home();return}
+ if(k==='home'){home();if(location.hash==='#world')showHistory();return}
  if(!same){nav(k);mount()}else{
  $$('.row.active').forEach(n=>n.classList.remove('active'));
  let el=$('[data-key="'+id+'"]');el?.classList.add('active');el?.scrollIntoView({block:'nearest'});detail()}
