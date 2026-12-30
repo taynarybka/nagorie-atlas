@@ -323,7 +323,7 @@ function roadLayer(){
 }
 function stopDot(a,t){
  let [u,v]=project(a[0]+.5,a[1]+.5);ctx.fillStyle='#192439';ctx.beginPath();ctx.arc(u,v,11,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffde72';ctx.lineWidth=2;ctx.stroke();
- ctx.fillStyle='white';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(t,u,v+4);ctx.textAlign='start'
+ ctx.fillStyle='white';ctx.font='bold 12px Onest,sans-serif';ctx.textAlign='center';ctx.fillText(t,u,v+4);ctx.textAlign='start'
 }
 
 
@@ -349,7 +349,7 @@ function draw(){
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
   for(let [u,v,text,angle] of [[5850,-1460,'ЗАПАДНОЕ МОРЕ',-1.24],[11150,-1840,'СЕВЕРНОЕ МОРЕ',.17],[11550,3590,'ВОСТОЧНЫЙ ЗАЛИВ',-1.2],[6150,4040,'МОРЕ ТУМАНОВ',-.91],[8870,5620,'ПРОЛИВ',0]]){
    let [px,py]=project(u,v);if(px<26||px>W-26||py<65||py>H-60)continue;
-   ctx.save();ctx.translate(px,py);ctx.rotate(angle);ctx.font='italic '+clamp(zoom*183,10,16)+'px Georgia';ctx.fillStyle='#bedeeac4';ctx.fillText(text,0,0);ctx.restore()
+   ctx.save();ctx.translate(px,py);ctx.rotate(angle);ctx.font='italic '+clamp(zoom*183,10,16)+'px Cormorant, Georgia';ctx.fillStyle='#bedeeac4';ctx.fillText(text,0,0);ctx.restore()
   }ctx.restore()
  }
  roadLayer();for(let [k,path] of lines){
@@ -380,7 +380,7 @@ function drawPins(){
   if(p.trip)continue;if(p.k==='road'&&!force&&(!opts.roads||!specific&&zoom<2.1))continue;if(p!==current&&(!specific&&blocked.has(p.k)||!force&&p.p<floor&&!(p.k==='bank'&&opts.bank)))continue;
   let [x,y]=project(p.x,p.z);if(x<1||x>W-1||y<0||y>H+30)continue;
   let label=p.n==='Стадион для квиддича'?'Квиддич':p.n==='Астрономическая башня'&&W<850?'Астрономия':p.n;let major=p.p>=24,s=zoom<.09?32:major?57:47,lab=opts.names||p===current;
-  ctx.font='600 '+(zoom<.09?14:major?mobile()?18:21:mobile()?14:16)+'px Georgia';let half=lab?ctx.measureText(label).width/2+9:24;
+  ctx.font='600 '+(zoom<.09?14:major?mobile()?18:21:mobile()?14:16)+'px Cormorant, Georgia';let half=lab?ctx.measureText(label).width/2+9:24;
   let box=[x-half,y-s-8,x+half,y+(lab?31:4)],over=r=>!(box[2]<r[0]||box[0]>r[2]||box[3]<r[1]||box[1]>r[3]);
   let dot=false;
   if(p!==current&&(taken.some(over)||x-half<1||x+half>W||y<s||y>H-25||y<111&&(x<240||x>W-170))){
@@ -508,7 +508,7 @@ function drawFires(){
   let label=b.lastChild;label.hidden=true;
   if(!opts.names)continue;
   const name=many?(a.some(q=>q.no===14)?'Хогвартс':a.some(q=>q.no===48)?'Лондон':a.some(q=>q.no===41)?'Шармбатон':a.some(q=>q.no===9)?'Хогсмид':a.some(q=>q.no===17)?'Поместья':a.some(q=>q.no===7)?'Южный разъезд':a.some(q=>q.no===29)?'Заповедник':a.some(q=>q.no===40)?'Малфои':a.some(q=>q.no===35)?'Клубы':a[0].n):p.n;
-  if(!name)continue;ctx.font='bold 15px Georgia';let w=ctx.measureText(name).width+14;
+  if(!name)continue;ctx.font='bold 15px Cormorant, Georgia';let w=ctx.measureText(name).width+14;
   for(let right of [x<W/2,x>=W/2]){
    let l=right?x+32:x-32-w,r=l+w;
    if(l<3||r>W-3||boxes.some(([u,v,f,h])=>r>u&&l<f&&y+13>v&&y-13<h))continue;
@@ -593,3 +593,5 @@ function sliceCard(p){
 window.onhashchange=readHash;window.onresize=resize;new ResizeObserver(()=>{resize();if(current?.sail)frameSail()}).observe(map);resize();readHash();
 document.querySelectorAll('button[title]').forEach(b=>b.setAttribute('aria-label',b.title));
 
+
+if(document.fonts)Promise.all([document.fonts.load('600 16px Cormorant','Нагорье'),document.fonts.load('700 15px Cormorant','Камин')]).then(render,render);

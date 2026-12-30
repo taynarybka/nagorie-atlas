@@ -65,7 +65,7 @@ function openContents(){
 }
 function home(){
  document.title='Нагорье · Полевой справочник';
- bar.replaceChildren();
+ bar.replaceChildren();delete bar.parentElement.dataset.chapter;
  const cover=document.createElement('div');
  stage.replaceChildren(cover);
  const shadow=cover.attachShadow({mode:'open'});
@@ -100,6 +100,7 @@ function link(row,cls='',brief=false){
  window.scrollTo(0,0);
 }
 function nav(group){
+ bar.parentElement.dataset.chapter=group;
  const current=sections.find(row=>row[2]==='#'+group);
  const links=[atlas, menu[0],menu[1],menu[2],menu[4],menu[5],extra[0]];
  if(current&&!links.includes(current))links.splice(3,0,current);
@@ -130,7 +131,7 @@ function list(reset=false){
  detail()
 }
 function mount(){
- stage.innerHTML=`<div class="workspace"><aside id="shelf"><h1>${chapter(tab)} <sup id="count"></sup></h1>
+ stage.innerHTML=`<div class="workspace"><aside id="shelf"><div class="chapterHead"><div class="engraving" aria-hidden="true"></div><span class="signature">${({story:"Глава III",life:"Глава IV",brew:"Глава V",path:"Глава VI",check:"Дневник",new:"Хроника"})[tab]||"Нагорье"}</span><h1>${chapter(tab)} <sup id="count"></sup></h1></div>
  ${tab==='check'?'<div id="summary"></div>':''}
  ${tab==='brew'?`<div class="switch">${[['hand','Вручную'],['auto','Автокотёл'],['mix','Пары']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${n}</button>`).join('')}</div>`:''}
  <div class="field">${icon('search')}<input type="search" id="filter" value="${esc(filter)}" placeholder="${tab==='brew'?'Название, состав…':'Найти в разделе'}" aria-label="Поиск по разделу"><button data-act="favOnly" aria-label="Только избранное" title="Только избранное" aria-pressed="${favOnly}">★</button></div>

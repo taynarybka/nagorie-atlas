@@ -2,7 +2,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="silver.webp" as="image"><title>Нагорье · Полевой справочник</title>
 <link rel="icon" href="seal.svg"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="scroll.css?v=3303">
-<script>if(/^#(slice|walk|fire|sea|silk|boats|221b|\d+\/)/.test(location.hash))location.replace('atlas.html'+location.search+location.hash)</script><link rel="stylesheet" href="economy.css?v=3601"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="field.css?v=1"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=02"></head>
+<script>if(/^#(slice|walk|fire|sea|silk|boats|221b|\d+\/)/.test(location.hash))location.replace('atlas.html'+location.search+location.hash)</script><link rel="stylesheet" href="economy.css?v=3601"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="field.css?v=1"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=03"></head>
 <body><template id="cover"><style>*{box-sizing:border-box}
 
 :host{display:block;line-height:normal;color-scheme:dark;font:15px Onest,Arial,sans-serif}
@@ -128,6 +128,35 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 .archive{font-size:14px;color:var(--muted);max-width:76ch;padding:12px 0;line-height:1.55}.archive summary{cursor:pointer}
 @media(min-width:711px) and (max-width:900px){.hero .art{background-position:center}.title .actions{margin-top:14px}}
 @media(max-width:360px){[data-skin="2"] h1{font-size:12vw}[data-skin="2"] .art{mask-image:linear-gradient(transparent 54%,black 68%);background-color:#121011}}
+/* Лист оглавления */
+[data-skin="2"] .opening{background:radial-gradient(ellipse at 48% 71%,#511420,#330d15 68%,#220b0f)}
+[data-skin="2"] .index{max-width:1536px;padding-bottom:clamp(35px,4vw,86px)}
+[data-skin="2"] .lead h2{font-weight:500}
+[data-skin="2"] .chapter{position:relative;isolation:auto;padding:clamp(20px,2.1vw,38px) 0}
+[data-skin="2"] .chapter:before{
+ content:"";display:block;width:clamp(82px,7vw,120px);aspect-ratio:1;mix-blend-mode:screen;
+ background:url(engravings.webp) var(--plate,0% 0%)/306% auto no-repeat;transition:transform .35s ease
+}
+.chapter:nth-child(2){--plate:48% 0%}.chapter:nth-child(3){--plate:48% 48%}
+.chapter:nth-child(4){--plate:0% 97%}.chapter:nth-child(5){--plate:97% 48%}
+.chapter:nth-child(6){--plate:48% 97%}.chapter:nth-child(7){--plate:97% 0%}
+.chapter:nth-child(8){--plate:97% 97%}.chapter:nth-child(9){--plate:0% 48%}
+[data-skin="2"] .chapter:hover:before{transform:translateY(-3px)}
+[data-skin="2"] .chapter span{font-weight:550}
+[data-skin="2"] .chapter i{font-size:16px;position:absolute;left:2px;top:17px}
+[data-skin="2"] .chapter:hover span{color:#f4d492}
+[data-skin="2"] .under{max-width:1536px}
+[data-skin="2"] .folio a{padding:7px 0}
+@media(max-width:710px){
+ [data-skin="2"] .chapter{padding:12px 0;grid-template-columns:58px 1fr 21px;column-gap:13px;row-gap:2px}
+ [data-skin="2"] .chapter i{display:none}
+ [data-skin="2"] .chapter:before{grid-area:i;width:58px}
+ [data-skin="2"] .chapter span{font-size:23px}
+ [data-skin="2"] .chapter small{font-size:13px}
+}
+@media(max-width:360px){[data-skin="2"] .chapter{grid-template-columns:46px 1fr 19px;column-gap:9px}[data-skin="2"] .chapter:before{width:46px}[data-skin="2"] .chapter span{font-size:20px}}
+
+
 </style><div class="edition" data-skin="2">
 <header><div class="top">
 <button data-go="menu" class="menu" aria-label="Меню"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M1 7H25M1 15H25"/></svg><span>Меню</span></button>
@@ -167,4 +196,4 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 </template><div id="shell"><header id="bar"></header><main id="stage"></main></div>
 <dialog id="finder"><div class="line"><h2>Поиск в справочнике</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><input id="seek" placeholder="Команда, место, эффект или занятие" aria-label="Что найти" type="search"><div id="matches"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=4701"></script><script src="chapters.js?v=4701"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=argent02"></script></body></html>
+<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=4701"></script><script src="chapters.js?v=4701"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=argent03"></script></body></html>
