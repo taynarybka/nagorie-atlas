@@ -52,7 +52,7 @@ const menu=[
 const around=[['Хогвартс в 3D','Комнаты, этажи и маршруты','castle.html'],['Замок на карте','','atlas.html#0/8250/-2500/1.3/0'],['Камины','','atlas.html#fire'],['Зал распределения','','atlas.html#slice/hall'],['Материки','','fate.html'],['Башня фамильяров','','animals.html#tower']];
 const extra=[['Команды','','#commands'],['Хроника','','fate.html#diary'],['Обновления','','#new'],['Мои отметки','','#check']];
 const atlas=['Атлас мира','Открыть карту','atlas.html'];
-const sections=[["Как установить Нагорье","Установка и подключение","#new/setup"],atlas,["История мира","От битвы за Хогвартс до первого сентября 2027 года","#world"],...menu,...around,...extra];
+const sections=[["Как установить Нагорье","Установка и подключение","#new/setup"],atlas,["История мира · Ежедневный пророк","От битвы за Хогвартс до первого сентября 2027 года","#world"],...menu,...around,...extra];
 
 function openContents(){
  dialog.classList.add('toc');
@@ -85,6 +85,46 @@ function openTrailer(){
  video.src=video.dataset.src;
  video.play().catch(()=>{if(player.open)video.focus()});
 }
+function newspaper(shadow){
+ const toggle=shadow.querySelector('.press-toggle');
+ const photos=[...shadow.querySelectorAll('video[data-film]')];
+ if(!toggle||!photos.length)return ()=>{};
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const light=!!navigator.connection?.saveData;
+ let paused=motion.matches||light;
+ const visible=new Set();
+ const update=()=>{
+  const playing=!paused&&!document.hidden&&!shadow.querySelector('.cinema').open;
+  for(const video of photos){
+   if(!playing||!visible.has(video)){video.pause();continue}
+   if(!video.hasAttribute('src'))video.src='media/prophet/'+video.dataset.film+'.mp4';
+   video.muted=true;
+   video.play().catch(e=>{if(e.name==='NotAllowedError'&&!paused){paused=true;update()}});
+  }
+  toggle.querySelector('span').textContent=paused?'Оживить фото':'Остановить фото';
+  toggle.querySelector('path').setAttribute('d',paused?'M3 1L15 8L3 15Z':'M3 2h3v12H3zm7 0h3v12h-3z');
+ };
+ const watcher=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target);
+  update();
+ });
+ for(const v of photos)watcher.observe(v);
+ const cinema=new MutationObserver(update);
+ cinema.observe(shadow.querySelector('.cinema'),{attributes:true,attributeFilter:['open']});
+ const preference=()=>{paused=motion.matches||light;update()};
+ motion.addEventListener('change',preference);
+ document.addEventListener('visibilitychange',update);
+ toggle.onclick=()=>{paused=!paused;update()};
+ toggle.hidden=false;
+ update();
+ return ()=>{
+  watcher.disconnect();cinema.disconnect();
+  document.removeEventListener('visibilitychange',update);
+  motion.removeEventListener('change',preference);
+  visible.clear();update();
+ };
+}
+let stopPaper;
 function home(){
  document.title='Нагорье · Полевой справочник';
  bar.replaceChildren();delete bar.parentElement.dataset.chapter;
@@ -120,6 +160,7 @@ function link(row,cls='',brief=false){
  shadow.querySelectorAll('[data-go="search"]').forEach(el=>el.onclick=openSearch);
  $('.menu').onclick=openContents;
  $('.trailer').onclick=openTrailer;
+ stopPaper=newspaper(shadow);
  window.scrollTo(0,0);
 }
 function nav(group){
@@ -282,7 +323,7 @@ function find(){
  const mapLink=!q.trim()||['атлас мира','карта мира','интерактивная карта','этажи','срезы'].some(v=>v.includes(norm(q.trim())))?'<a href="atlas.html">'+icon('map')+'<span>Атлас мира<small>Четыре материка · Маршруты и срезы</small></span></a>':'';
  const query=norm(q.trim());
  const actors=query?castIndex.filter(([name,group])=>norm(name+' '+group).includes(query)).map(([name,group,id])=>'<a href="love.html#hero-'+id+'">'+icon('book')+'<span>'+esc(name)+'<small>'+esc(group)+'</small></span></a>').join(''):'';
- const linksOut=[['История мира','#world','первое сентября 2027 год 1998 битва за хогвартс невилл лонгботтом пролог'],['Календарь','calendar.html','курсы лето осень весна зима'],['Личные истории','love.html','свидания подарки отношения'],['Материки','fate.html','летопись хроника']].filter(([n,h,k])=>!query||norm(n+' '+k).includes(query)).map(([n,h])=>'<a href="'+h+'">'+icon('book')+'<span>'+n+'</span></a>').join('');
+ const linksOut=[['История мира · Ежедневный пророк','#world','газета теплица ириска первое сентября 2027 год 1998 битва за хогвартс невилл лонгботтом пролог'],['Календарь','calendar.html','курсы лето осень весна зима'],['Личные истории','love.html','свидания подарки отношения'],['Материки','fate.html','летопись хроника']].filter(([n,h,k])=>!query||norm(n+' '+k).includes(query)).map(([n,h])=>'<a href="'+h+'">'+icon('book')+'<span>'+n+'</span></a>').join('');
  $('#matches').innerHTML=(actors+linksOut+(!q.trim()||'бестиарий звери биомы животные болота клювокрыл дракон инкубатор яйцо разведение змея василиск метла полёт доверие питомцы рыбы природа'.includes(norm(q.trim()))?'<a href="animals.html">'+icon('book')+'<span>Звери и биомы<small>Портреты, разведение и полёты</small></span></a>':'')+((!q.trim()||'спорт игры правила квиддич кольца метла тренировка кубок балет лилий диск ледяное кольцо силовой круг след зверя танец тайфуна трасса молний гонки школы'.includes(norm(q.trim()))?'<a href="sports.html">'+icon('star')+'<span>Спорт шести школ<small>Площадки, правила и управление</small></span></a>':'')+ledgerLink(q)+commandShortcut(q)+castleLink+mapLink+inBook+(links?'<h3>На картах · '+onMap.length+'</h3>'+links:'')))||'<p>Совпадений нет. Попробуй другое слово.</p>';
  $('#matches').scrollTop=0;
 }
@@ -298,6 +339,7 @@ function showHistory(){
  if(section){section.focus({preventScroll:true});section.scrollIntoView({block:'start'})}
 }
 function route(){
+ stopPaper?.();stopPaper=null;
  clearInterval(timerId);if(dialog.open)dialog.close();
  let [k,id]=location.hash.slice(1).split('/');if(k==='map'||k==='atlas'){location.replace('atlas.html');return}
  if(k==='economy'){tab=k;cur=null;reset();document.body.className='inner usingLedger';nav(k);openLedger(id);return}

@@ -159,27 +159,90 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 @media(max-width:360px){[data-skin="2"] .chapter{grid-template-columns:46px 1fr 19px;column-gap:9px}[data-skin="2"] .chapter:before{width:46px}[data-skin="2"] .chapter span{font-size:20px}}
 
 
-.history{background:linear-gradient(180deg,#180f11,#140e10);border-bottom:1px solid var(--rule);outline:0}
-.chronicle{max-width:1280px;width:calc(100% - var(--pad) * 2);margin:auto;padding:clamp(26px,2.4vw,44px) 0 clamp(20px,1.9vw,34px)}
-.history h2{display:flex;align-items:center;gap:26px;font:550 clamp(31px,2.65vw,44px)/1.15 var(--serif);letter-spacing:-.02em}
-.history h2:before,.history h2:after{content:"";flex:1;height:1px;background:var(--rule)}
-.years{display:grid;grid-template-columns:1fr 1fr;gap:6.5%;margin:1.3vw 0 .85vw}
-.years h3{display:flex;align-items:center;gap:18px;margin:0 0 7px;font:500 clamp(17px,1.4vw,23px)/1.2 var(--serif);color:var(--ink)}
-.years time{color:var(--gold);font:400 clamp(27px,2.35vw,41px)/1.25 Prata,serif;letter-spacing:-.03em}
-.years p{margin:0;color:#e0d4c8;line-height:1.62;font-size:clamp(15px,1.08vw,19px);text-wrap:pretty}
-.arrival{display:flex;width:fit-content;align-items:center;gap:12px;min-height:44px;margin:auto;color:var(--gold);font-size:clamp(14px,1.07vw,18px)}
-.arrival span{font:22px Georgia,serif;transition:transform .2s}
-.arrival:hover{color:#fff3dc}.arrival:hover span{transform:translateX(4px)}
-@media(max-width:900px){
- .years{gap:4%}.years h3{gap:10px;font-size:16px}.chronicle{width:calc(100% - 56px)}
+.history{outline:0;padding:clamp(20px,3.8vw,60px) var(--pad) 8px;--sheet:#f0e5ce;--red:#812721;--print:#251d16}
+.paper{position:relative;max-width:1220px;margin:auto;padding:0 clamp(22px,3vw,53px) 20px;color:var(--print);color-scheme:light;background:var(--grain),radial-gradient(ellipse at 38% 36%,#fff7e2aa,transparent 70%),linear-gradient(90deg,#0001,transparent 4%,transparent 49.4%,#6828000a 50%,#fff3 50.3%,transparent 51%,transparent 96%,#0001),var(--sheet);box-shadow:0 10px 24px #1702086b,inset 0 0 26px #79462826;container-type:inline-size}
+.paper a,.paper button{color:var(--red)}
+.paper :is(a,button):hover{color:#191008;text-decoration:underline;text-underline-offset:4px}
+.paper :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.strip,.dateline,.slug,.signed,.colophon,.press-toggle{font:650 clamp(11px,1.08cqw,14px)/1.3 Onest,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.strip,.dateline,.colophon{display:flex;align-items:center;justify-content:space-between}
+.strip{min-height:46px;border-bottom:1px solid;position:relative}
+.strip>span{position:absolute;left:50%;transform:translateX(-50%)}
+.press-toggle{display:flex;align-items:center;gap:7px;min-height:44px;letter-spacing:.035em;text-transform:none;font-size:max(13px,1.21cqw)}
+#history-heading{display:flex;gap:1.55%;align-items:center;margin:1.15% 0}
+.press-mark{width:12.1%}
+.press-name{width:86.2%;fill:currentColor;stroke-width:1.5px;letter-spacing:-3px;font:900 107px 'Times New Roman',serif}
+.dateline{border-block:4px double;padding:8px 0}
+.dateline span{min-width:6em}
+.dateline span:last-child{text-align:right}
+.columns{display:grid;grid-template-columns:2.24fr 1fr;gap:2.1cqw 0;padding:2.2cqw 0}
+.paper h3,.paper p,.paper figure{margin:0}
+.paper h3{font:700 clamp(25px,2.9cqw,36px)/1.04 'Times New Roman',serif;letter-spacing:-.043em;text-wrap:balance;margin:10px 0 14px}
+.scoop{text-align:center;padding-right:2.4cqw}
+.scoop h3{font-size:4.83cqw;line-height:1;margin:1.2cqw 0 1.65cqw}
+.slug{display:flex;align-items:center;justify-content:center;gap:1em;color:var(--red)}
+.slug:before,.slug:after{content:'';flex:1;height:1px;background:currentColor}
+.photo{position:relative;background:var(--sheet);border:1px solid var(--print);padding:3px;mix-blend-mode:multiply}
+.photo video{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.09) sepia(.17)}
+.photo:after{content:'';position:absolute;inset:3px;background:radial-gradient(#321b0d7a .5px,transparent 1px) 0 0/3px 3px;opacity:.44;pointer-events:none}
+.scoop .photo{aspect-ratio:1.84}
+.paper figcaption{font:500 clamp(12px,1.22cqw,15px)/1.42 Onest,sans-serif;text-align:left;padding:8px 0 10px;border-bottom:1px solid #291f1799}
+.paper p{font:400 clamp(16px,1.73cqw,21px)/1.37 Georgia,'Times New Roman',serif;text-wrap:pretty;hyphens:auto;text-align:left}
+.paper p+p{text-indent:1.2em;margin-top:.25em}
+.report{columns:2;column-gap:2.6cqw;column-rule:1px solid #48341f50;margin-top:1.3cqw}
+.report p:first-child:first-letter{float:left;color:var(--red);font:400 3.2em/.94 Prata,Georgia,serif;padding:.09em .1em 0 0}
+.wire{padding-left:2.4cqw;border-left:1px solid;text-align:center;display:flex;flex-direction:column;gap:2.2cqw;justify-content:space-between}
+.notice{border:4px double;padding:1.25cqw}
+.notice .photo{aspect-ratio:1.88;margin-bottom:1cqw}
+.notice .photo video{object-position:center 23%}
+.notice h3{font-size:3.36cqw}
+.paper .signed{text-align:right;font:700 12px Onest,sans-serif;margin:9px 0;text-indent:0}
+.paper a{display:inline-flex;align-items:center;min-height:40px;gap:.45em;font:650 clamp(14px,1.38cqw,18px)/1.27 Onest,sans-serif}
+.paper a span{font-size:1.35em}
+.dispatch{grid-column:1/-1;border-top:4px double;display:grid;grid-template-columns:30% 1fr;align-items:center;gap:3cqw;padding-top:2cqw}
+.dispatch .photo{aspect-ratio:1.55}
+.dispatch .slug:before{display:none}
+.dispatch h3{margin:1cqw 0;font-size:3.55cqw}
+.dispatch a{margin-top:5px}
+.colophon{border-top:1px solid;padding-top:14px;justify-content:center;gap:1.1em}
+.colophon b{color:var(--red)}
+@container (max-width:850px){
+ .columns{grid-template-columns:2fr 1fr}
+ .report{columns:1}
+ .notice .photo{aspect-ratio:1.3}
+ .slug{letter-spacing:.08em}
+ .scoop h3{font-size:6.35cqw}
+ .wire h3{font-size:3.4cqw}
+ .strip>span{display:none}
+ .notice{padding:1.55cqw}
 }
-@media(max-width:710px){
- .chronicle{width:calc(100% - 44px);max-width:490px;padding:24px 0 14px}
- .years{display:block;margin:20px auto 8px}.years>div+div{margin-top:19px}
- .history h2{gap:16px;font-size:30px}
- .years p{font-size:14px;line-height:1.54}
- .years h3{margin-bottom:5px;font-size:17px;gap:14px}
+@media(max-width:760px){.history{padding-inline:12px}.paper{padding:0 18px 16px}}
+@container (max-width:640px){
+ .columns,.wire{display:block;padding:18px 0;border:0}
+ .strip,.dateline,.slug,.colophon{font-size:10px;letter-spacing:.07em}
+ .strip{min-height:42px}
+ .press-toggle{min-height:42px;font-size:12px}
+ .dateline{padding:6px 0;letter-spacing:.02em}
+ .dateline span{min-width:0}
+ .scoop{padding:0}
+ .scoop .photo{aspect-ratio:1.57}
+ .scoop h3{font-size:9.6cqw;margin:12px 0}
+ .report{margin-top:14px}
+ .paper p{font-size:17px}
+ .wire{border-top:4px double;margin-top:18px}
+ .wire h3,.dispatch h3{font-size:clamp(25px,7.6cqw,36px)}
+ .notice{margin-top:22px;padding:14px}
+ .notice .photo{aspect-ratio:1.88;margin-bottom:10px}
+ .dispatch{display:flex;flex-direction:column;padding-top:18px;gap:15px}
+ .dispatch .photo{width:100%;aspect-ratio:1.9}
+ .dispatch h3{margin:12px 0}
+ .colophon{letter-spacing:.03em;gap:.6em}
+ #history-heading{margin:3% 0}
+ .press-mark{width:21%}
+ .press-name{display:none}
+ #history-heading:after{content:"Ежедневный\A пророк";white-space:pre;text-transform:uppercase;font:900 10.1cqw/.86 "Times New Roman",serif;letter-spacing:-.054em;text-align:center;flex:1}
 }
+@container (max-width:310px){.colophon{font-size:9px}.strip{letter-spacing:.01em}.press-toggle{letter-spacing:0}.dateline{font-size:9px}}
 .trailer{display:block;position:relative;isolation:isolate;width:calc(100% - var(--pad)*2);max-width:1280px;aspect-ratio:2.65;margin:clamp(22px,2.5vw,42px) auto 0;border:1px solid #d5ccc2;box-shadow:0 6px 22px #11060a80;background:#151216;overflow:hidden}
 .trailer img,.trailer:before,.trailer:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .trailer img{object-fit:cover;object-position:50% 20%;transition:transform .65s ease}
@@ -234,20 +297,78 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 </div>
 </div>
 </section>
-<section class="history" id="world" aria-labelledby="history-heading" tabindex="-1">
- <div class="chronicle">
-  <h2 id="history-heading">История мира</h2>
-  <div class="years">
-   <div>
-    <h3><time datetime="1998-05">1998</time>Хогвартс</h3>
-    <p>В&nbsp;разгар битвы за&nbsp;Хогвартс семикурсник Невилл Лонгботтом вытащил из&nbsp;Распределяющей шляпы меч Гриффиндора. В&nbsp;то утро закончилась война. Осенью в&nbsp;замок снова приехали первокурсники.</p>
-   </div>
-   <div>
-    <h3><time datetime="2027-09-01">2027</time>Двадцать девять лет спустя</h3>
-    <p>Невилл стал директором и&nbsp;перенёс рабочий стол в&nbsp;теплицу. А&nbsp;ты стоишь у&nbsp;колеса обозрения в&nbsp;Лондоне с&nbsp;письмом из&nbsp;Хогвартса. К&nbsp;вечеру та&nbsp;самая Шляпа назовёт твой факультет.</p>
-   </div>
+<section id="world" class="history" aria-labelledby="history-heading" tabindex="-1">
+ <div class="paper">
+  <div class="strip">
+   <strong>История мира</strong>
+   <span>Утренний выпуск</span>
+   <button type="button" class="press-toggle" hidden><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg><span>Остановить фото</span></button>
   </div>
-  <a class="arrival" href="#new/arrival">Как добраться до Хогвартса<span aria-hidden="true">→</span></a>
+  <h2 id="history-heading" aria-label="Ежедневный пророк">
+   <svg viewBox="0 0 116 100" class="press-mark" aria-hidden="true">
+    <defs>
+     <g id="plume">
+      <path d="M58 2a44 44 0 0 0-22 82M58 5a41 41 0 0 0-24 74M38 81Q-2 68 2 28Q5 49 27 59M8 54L1 50L14 64M9 46 3 35 18 47M10 40 8 28 20 42M18 29 15 18 23 32M23 22 22 10 29 17M33 15 32 6 42 13" fill="none"/>
+      <path fill="currentColor" d="M58 14Q50 11 43 14L24 9L29 24Q16 41 29 56L21 80L40 74L58 80Z"/>
+      <path fill="var(--sheet)" d="M58 34Q45 18 31 16L36 24Q22 28 36 45L51 54L58 49Z"/>
+      <path d="M58 19 51 24 48 19M55 16 49 19 44 16M51 24 55 27 57 25M42 61 48 65 54 62M34 58 39 61 42 58M56 59 51 61 45 57M26 73 32 60 30 72 38 63 36 69M28 52Q10 34 31 21" fill="none" stroke="var(--sheet)"/>
+      <circle cx="44.7" cy="35.6" r="9" fill="currentColor"/>
+      <circle cx="44.7" cy="35.6" r="7" stroke="var(--sheet)"/>
+      <circle cx="47" cy="33" r="2" fill="var(--sheet)" stroke="none"/>
+      <path d="M31 19 52 28 58 38M34 43 49 52M39 44 47 49M36 28 32 34M31 69 44 88 16 89 9 82 28 84 19 78 35 84" fill="none"/>
+     </g>
+    </defs>
+    <use href="#plume"/><use href="#plume" transform="translate(116) scale(-1 1)"/>
+    <path d="M58 34 53 42 58 54 63 42Z" fill="currentColor"/>
+    <path d="M32 68H84V96H32Z" fill="var(--sheet)" stroke-width="2.4"/>
+    <path d="M33 69 58 86 83 69M34 73 58 89 82 73M33 94 49 82M83 94 67 82"/>
+    <circle cx="58" cy="85" r="5" fill="var(--red)"/>
+    <path d="M6 4 7 11 12 13 7 14 6 22 5 14 0 13 5 11ZM110 4 111 11 116 13 111 14 110 22 109 14 104 13 109 11Z" fill="currentColor"/>
+   </svg>
+   <svg class="press-name" viewBox="0 0 1000 116" aria-hidden="true"><text x="0" y="95" textLength="997" lengthAdjust="spacingAndGlyphs">ЕЖЕДНЕВНЫЙ ПРОРОК</text></svg>
+  </h2>
+  <div class="dateline"><span>№ 01</span><time datetime="2027-09-01">Среда, 1 сентября 2027 года</time><span>Лондон</span></div>
+  <div class="columns">
+   <article class="scoop">
+    <div class="slug">Спецрепортаж из Хогвартса</div>
+    <h3>Директор переехал в&nbsp;теплицу</h3>
+    <figure>
+     <div class="photo"><video muted playsinline loop preload="none" poster="media/prophet/dawn.webp" data-film="dawn" aria-label="Утренний пролёт над башнями Хогвартса"></video></div>
+     <figcaption>Хогвартс на рассвете. До прибытия первого поезда ещё несколько часов.</figcaption>
+    </figure>
+    <div class="report">
+     <p>Письма директору Хогвартса теперь лучше отправлять в&nbsp;теплицу. Сегодня в&nbsp;шесть утра наш корреспондент застал там Невилла Лонгботтома за&nbsp;письменным столом. На&nbsp;столе стояли три горшка, две чашки чая и&nbsp;одна очень недовольная сова.</p>
+     <p>«К окну в&nbsp;башне она привыкла, — пояснил директор, снимая с&nbsp;её лапки конверт. — А&nbsp;тут третий раз садится в&nbsp;рассаду».</p>
+     <p>К вечеру профессор обещал вернуться в&nbsp;Большой зал. Сегодня он встречает новый курс.</p>
+    </div>
+   </article>
+   <aside class="wire">
+    <article>
+     <div class="slug">Из архива редакции</div>
+     <h3><time datetime="1998-05-02">2 мая 1998 года</time></h3>
+     <p>В разгар битвы за Хогвартс семикурсник Невилл Лонгботтом вытащил из&nbsp;Распределяющей шляпы меч Гриффиндора. В&nbsp;то утро закончилась война.</p>
+     <p>Осенью в&nbsp;замок снова приехали первокурсники. Прошло 29 лет. Сегодня та&nbsp;самая Шляпа назовёт и&nbsp;твой факультет.</p>
+    </article>
+    <article class="notice">
+     <div class="slug">Частное объявление</div>
+     <h3>Кошка сыта!</h3>
+     <div class="photo"><video muted playsinline loop preload="none" poster="media/prophet/cat.webp" data-film="cat" aria-label="Рыжая кошка Ириска у прилавка"></video></div>
+     <p>Что бы вам ни говорила Ириска у&nbsp;лавки мантий, сегодня она уже завтракала. Дважды.</p>
+     <p class="signed">Хозяин лавки</p>
+     <a href="#new/sorting">При чём здесь Шляпа? <span>↗</span></a>
+    </article>
+   </aside>
+   <article class="dispatch">
+    <div class="photo"><video muted playsinline loop preload="none" poster="media/prophet/london.webp" data-film="london" aria-label="Вид на колесо обозрения над Лондоном"></video></div>
+    <div>
+     <div class="slug">Лондонская хроника</div>
+     <h3>Письмо у колеса обозрения</h3>
+     <p>Совы разнесли последние письма. Одно из них у тебя. От&nbsp;колеса обозрения иди по золотым искрам к&nbsp;Биг-Бену. Под часами на секунду зажми Shift и&nbsp;прочти письмо.</p>
+     <a class="arrival" href="#new/arrival">Как добраться до Хогвартса <span>→</span></a>
+    </div>
+   </article>
+  </div>
+  <div class="colophon">Нагорье <b>✦</b> Первый школьный выпуск <b>✦</b> 2027</div>
  </div>
 </section>
 <button type="button" class="trailer" aria-label="Смотреть трейлер мира «Нагорье», 1 минута" aria-haspopup="dialog">
@@ -279,4 +400,4 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 </template><div id="shell"><header id="bar"></header><main id="stage"></main></div>
 <dialog id="finder"><div class="line"><h2>Поиск в справочнике</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><input id="seek" placeholder="Команда, место, эффект или занятие" aria-label="Что найти" type="search"><div id="matches"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=field31b"></script><script src="chapters.js?v=setup31"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=setup31"></script></body></html>
+<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=field31b"></script><script src="chapters.js?v=setup31"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=prophet01"></script></body></html>
