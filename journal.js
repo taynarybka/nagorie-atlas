@@ -13,10 +13,10 @@ function journalOpen(key='boats',n=key==='silk'?0:10){
  if(key==='tide')html+=prisonGuide();
  if(key==='silk')html+=silkGuide();
  if(key==='rivers'){
- html+='<div class="eg">'+rivers82.map(([label,x,z,w,k,details],i)=>'<article><img src="relief/'+(12+i)+'.webp?v=4701" alt="Вид сверху"><h3>'+safe(label)+'</h3><p>'+safe(details)+'</p><button data-river="'+i+'">На карту</button> <button data-terrain="'+(12+i)+'">3D</button></article>').join('')+'</div>';
+ html+='<div class="eg">'+rivers82.map(([label,x,z,w,k,details],i)=>'<article><img src="relief/'+(12+i)+'.webp?v=coast31" alt="Вид сверху"><h3>'+safe(label)+'</h3><p>'+safe(details)+'</p><button data-river="'+i+'">На карту</button> <button data-terrain="'+(12+i)+'">3D</button></article>').join('')+'</div>';
  }
  if(key==='ports'){
- html+='<p>Выбери «Морской путь» под картой острова. Золотая тропа ведёт к лодкам на материке, голубая линия показывает проход по воде. В гримуаре доступен портключ. Паромы между островами отправляются с южных причалов.</p><div class="eg">'+world8.slice(0,8).map((p,i)=>'<article><img src="relief/'+i+'.webp?v=4701" alt="Карта острова"><h3>'+safe(p.n)+'</h3><p>'+safe(p.t)+'</p><button data-sea8="'+i+'">Морской путь</button> <button data-point8="'+i+'">На карту</button> <button data-terrain="'+i+'">3D</button> <button data-pan8="'+i+'">Панорама</button></article>').join('')+'</div>';
+ html+='<p>Выбери «Морской путь» под картой острова. Золотая тропа ведёт к лодкам на материке, голубая линия показывает проход по воде. В гримуаре доступен портключ. Паромы между островами отправляются с южных причалов.</p><div class="eg">'+world8.slice(0,8).map((p,i)=>'<article><img src="relief/'+i+'.webp?v=coast31" alt="Карта острова"><h3>'+safe(p.n)+'</h3><p>'+safe(p.t)+'</p><button data-sea8="'+i+'">Морской путь</button> <button data-point8="'+i+'">На карту</button> <button data-terrain="'+i+'">3D</button> <button data-pan8="'+i+'">Панорама</button></article>').join('')+'</div>';
  }
  if(key==='track'){
  const p=profile8;
@@ -174,7 +174,7 @@ function chooseRoute(start,end){
 async function mesh8(n){
  const c=$('#elevation'),msg=$('#terrainMsg');
  try{
- const res=await fetch('relief/'+n+'.bin?v=4701');if(!res.ok)throw Error();const raw=await res.arrayBuffer();if(!c.isConnected)return;
+ const res=await fetch('relief/'+n+'.bin?v=coast31');if(!res.ok)throw Error();const raw=await res.arrayBuffer();if(!c.isConnected)return;
  const [w,h,step]=new Uint16Array(raw,0,3),length=w*h,alt=new Uint16Array(raw,6,length),rgb=new Uint8Array(raw,6+length*2),points=new Float32Array(length*6),faces=new Uint32Array((w-1)*(h-1)*6);
  let k=0;
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
@@ -202,7 +202,7 @@ async function mesh8(n){
  c.onpointermove=e=>{if(!ptr)return;yaw+=(e.clientX-ptr[0])*.009;pitch=clamp(pitch+(e.clientY-ptr[1])*.007,.13,1.55);ptr=[e.clientX,e.clientY];draw()};
  c.onlostpointercapture=()=>ptr=null;c.onwheel=e=>{e.preventDefault();resize(e.deltaY<0?1.1:1/1.1)};
  $('#plus8').onclick=()=>resize(1.3);$('#minus8').onclick=()=>resize(1/1.3);$('#reset8').onclick=reset;reset();
- }catch{if(c.isConnected){c.outerHTML='<img style="max-width:100%;max-height:52vh;display:block;margin:auto" alt="Вид сверху" src="relief/'+n+'.webp?v=4701">';msg.textContent='Рельеф показан сверху. Для вращения нужен WebGL 2.'}}
+ }catch{if(c.isConnected){c.outerHTML='<img style="max-width:100%;max-height:52vh;display:block;margin:auto" alt="Вид сверху" src="relief/'+n+'.webp?v=coast31">';msg.textContent='Рельеф показан сверху. Для вращения нужен WebGL 2.'}}
 }
 
 const silkStops=[

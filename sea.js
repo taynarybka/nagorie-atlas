@@ -12,16 +12,17 @@ function islandNumber(p){
 }
 function registerPorts(){
  passages.slice(0,10).forEach((s,i)=>{
+  const origin=s.originalPier||s;
   const flat=p=>({x:p[0],y:p[1],z:p[2]});
-  places.push({...flat(s.departure),n:'Пристань «'+s.dock+'»',k:'place',i:'boat',p:12,harbor:i,t:'Материк · '+s.fromRoad+'. Направление — '+s.name+'. У настила две лодки, в бочке под навесом ещё шесть.'});
+  places.push({...flat(origin.departure),n:'Пристань «'+origin.dock+'»',k:'place',i:'boat',p:12,harbor:s.originalPier?null:i,t:s.originalPier?'Старая восточная пристань. В Египет отплывай от Белой косы на западе Лондона.':'Материк · '+s.fromRoad+'. Направление — '+s.name+'. У настила две лодки, в бочке под навесом ещё шесть.'});
   const old=places.find(p=>p.n==='Причал Азкабана'&&i===8);
   if(old){Object.assign(old,{harbor:i,isLanding:true});}
   else places.push({...flat(s.arrival),n:s.name+' · причал',k:'place',p:7,i:'boat',harbor:i,isLanding:true,t:'Обратный путь к пристани «'+s.dock+'». У настила есть лодка и бочка с запасными.'});
-  for(const path of [s.path,s.returnPath].filter(Boolean)){
+  for(const path of [origin.path,s.returnPath].filter(Boolean)){
    let dirs='';
    path.slice(1).forEach(([x,z],k)=>{let [a,b]=path[k];dirs+=x>a?'E':x<a?'W':z>b?'S':'N'});
    traces.push([...path[0],dirs]);
-   places.push({x:path[0][0],z:path[0][1],k:'road',p:2,i:'road',grade:1,path,harbor:i,isLanding:path===s.returnPath,n:'К причалу · '+(path===s.path?s.name:'Верфь Дозора'),t:'Освещённая дорожка от развилки к лодкам. '+(path===s.path?s.fromRoad:'Скала надзирателей')+'.'});
+   places.push({x:path[0][0],z:path[0][1],k:'road',p:2,i:'road',grade:1,path,harbor:s.originalPier?null:i,isLanding:path===s.returnPath,n:'К причалу · '+(s.originalPier?origin.dock:path===s.path?s.name:'Верфь Дозора'),t:'Освещённая дорожка от развилки к лодкам. '+(path===origin.path?origin.fromRoad:'Скала надзирателей')+'.'});
   }
  });
 }
@@ -53,7 +54,7 @@ function openSea(n,direct=false,back=false,next=null){
  <div class="legend91"><span>${back?'От лодок':'До лодок'} · ${seaLength(s.path)} м</span><span>В лодке · ${seaLength(pierLine(s))} м</span></div>
  <div class="seaStops">${spots.map((q,i)=>`<div><button data-spot="${i}" data-letter="${seaLetter(i)}"><strong>${titles[i]}</strong><small>${q.join('   ')}</small></button><button data-coord="${i}" title="Копировать координаты · ${labels[i]}" aria-label="Копировать координаты · ${labels[i]}">${svg('copy')}</button></div>`).join('')}</div>
  ${base.via?'<div class="extras91"><button data-switch>'+(direct?'Через три арки':'Показать прямой фарватер')+'</button></div>':''}
- ${n===10?(back?'<p>От южного пирса обогни скалу с юга и плыви на восток к полосатому навесу. Держись линии огней.</p>':'<p>У полосатого навеса две лодки и бочка с шестью запасными. Плыви на запад по огням и причаль с юга. Наверху слева дом с камином № 73, справа маяк.</p>'):back?'<p>Старт у островного причала. '+(s.via?'По огням пройди под аметистовой, голубой и янтарной арками. ':'Следуй по голубой линии. ')+'Высадись у пристани «'+s.dock+'» и пройди по тропе к развилке.</p>':s.via?'<p>От Караульной держись золотых огней на северо-запад. Пройди под янтарной, голубой и аметистовой арками, затем поверни на юг к Азкабану.</p>':`<p>У настила две лодки. Под полосатым навесом бочка с шестью запасными. ${s.buoys.length?'Держись линии огней на воде.':'За узким проливом виден причал прямо по курсу.'}</p>`}
+ ${n===3?'<p>Маршрут по воде между Белой косой и Египтом. Обогни пустынный материк с юга. Сверяйся с голубой линией на карте, на воде нет цепочки огней.</p>':n===10?(back?'<p>От южного пирса обогни скалу с юга и плыви на восток к полосатому навесу. Держись линии огней.</p>':'<p>У полосатого навеса две лодки и бочка с шестью запасными. Плыви на запад по огням и причаль с юга. Наверху слева дом с камином № 73, справа маяк.</p>'):back?'<p>Старт у островного причала. '+(s.via?'По огням пройди под аметистовой, голубой и янтарной арками. ':'Следуй по голубой линии. ')+'Высадись у пристани «'+s.dock+'» и пройди по тропе к развилке.</p>':s.via?'<p>От Караульной держись золотых огней на северо-запад. Пройди под янтарной, голубой и аметистовой арками, затем поверни на юг к Азкабану.</p>':`<p>У настила две лодки. Под полосатым навесом бочка с шестью запасными. ${s.buoys.length?'Держись линии огней на воде.':'За узким проливом виден причал прямо по курсу.'}</p>`}
  <div class="extras91"><button data-overview>Весь маршрут</button><button data-copy>${svg('link')} Ссылка</button></div>`;
  card.querySelector('[data-reverse]').onclick=()=>openSea(n,direct,!back);
  if(second)card.querySelector('[data-next]').onclick=()=>openSea(next);
