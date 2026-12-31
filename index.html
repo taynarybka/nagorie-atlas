@@ -180,6 +180,27 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
  .years p{font-size:14px;line-height:1.54}
  .years h3{margin-bottom:5px;font-size:17px;gap:14px}
 }
+.trailer{display:block;position:relative;isolation:isolate;width:calc(100% - var(--pad)*2);max-width:1280px;aspect-ratio:2.65;margin:clamp(22px,2.5vw,42px) auto 0;border:1px solid #d5ccc2;box-shadow:0 6px 22px #11060a80;background:#151216;overflow:hidden}
+.trailer img,.trailer:before,.trailer:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.trailer img{object-fit:cover;object-position:50% 20%;transition:transform .65s ease}
+.trailer:before{content:"";z-index:0;background:linear-gradient(0deg,#0d0911ee,transparent 36%),radial-gradient(ellipse,#15111a10 40%,#14091961)}
+.trailer:after{content:"";z-index:0;inset:9px;width:auto;height:auto;pointer-events:none;border:1px solid #f6f1e4a6;clip-path:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px))}
+.trailer .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(58px,6vw,86px);aspect-ratio:1;border:1px solid white;border-radius:50%;outline:1px solid #fff9;outline-offset:5px;background:var(--grain),linear-gradient(140deg,#979599,#fffdf5 34%,#b4b1ac 65%,#fff);box-shadow:0 2px 20px #0f0813aa,inset 0 0 0 3px #efede5,inset 0 0 0 4px #817972}
+.play svg{width:37%;margin-left:6%;fill:#31151c;stroke:none}
+.trailer .caption{position:absolute;bottom:7%;left:0;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff7ec;text-shadow:0 1px 5px #000;font:500 clamp(20px,2vw,32px)/1.2 var(--serif)}
+.caption time{font:500 clamp(13px,1vw,16px)/1 Onest,sans-serif;letter-spacing:.08em}
+.caption:before{content:"";order:1;width:5px;height:5px;background:#dfd7ca;transform:rotate(45deg)}
+.caption time{order:2}
+.trailer .jewel{position:absolute;width:7px;height:7px;transform:rotate(45deg);background:#f7ecdb;box-shadow:0 0 0 2px #312028,0 0 0 3px #f7ecdb}
+.jewel:nth-of-type(1){top:11px;left:11px}.jewel:nth-of-type(2){top:11px;right:11px}
+.jewel:nth-of-type(3){bottom:11px;left:11px}.jewel:nth-of-type(4){bottom:11px;right:11px}
+@media(hover:hover){.trailer:hover img{transform:scale(1.035)}.trailer:hover .play{outline-color:white}}
+@media(max-width:710px){.trailer{aspect-ratio:1.62;width:calc(100% - 36px)}.trailer .caption{bottom:10%;font-size:19px}}
+.cinema{padding:0;border:0;background:transparent;overflow:visible;width:min(94vw,1440px,calc((100dvh - 112px)*16/9));max-width:none;max-height:none;color:white}
+.cinema::backdrop{background:rgba(8,4,8,.93)}
+.cinema video{width:100%;display:block;aspect-ratio:16/9;background:black;outline:1px solid #d1c4b799}
+.cinema button{position:absolute;right:0;bottom:100%;height:48px;display:flex;align-items:center;gap:9px}
+.cinema button svg{width:20px;height:20px}
 </style><div class="edition" data-skin="2">
 <header><div class="top">
 <button data-go="menu" class="menu" aria-label="Меню"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M1 7H25M1 15H25"/></svg><span>Меню</span></button>
@@ -216,6 +237,16 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
   <a class="arrival" href="#new/arrival">Как добраться до Хогвартса<span aria-hidden="true">→</span></a>
  </div>
 </section>
+<button type="button" class="trailer" aria-label="Смотреть трейлер мира «Нагорье», 1 минута" aria-haspopup="dialog">
+ <img src="media/nagorie-cover.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+ <i class="jewel"></i><i class="jewel"></i><i class="jewel"></i><i class="jewel"></i>
+ <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3Q4 1 6 2L22 11Q23 12 22 13L6 22Q4 23 4 21Z"/></svg></span>
+ <span class="caption">Трейлер мира<time datetime="PT1M">01:00</time></span>
+</button>
+<dialog class="cinema" aria-label="Трейлер мира «Нагорье»">
+ <button type="button" autofocus>Закрыть<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3L17 17M3 17L17 3"/></svg></button>
+ <video controls playsinline preload="none" aria-label="Нагорье · Другой берег" data-src="media/nagorie-60.mp4"></video>
+</dialog>
 <section class="index" aria-label="Разделы справочника">
 <div class="lead"><h2>Содержание</h2><a href="#check">Мои отметки <span>↗</span></a></div>
 <div class="shelf"></div><nav id="chapters"></nav>
@@ -235,4 +266,4 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 </template><div id="shell"><header id="bar"></header><main id="stage"></main></div>
 <dialog id="finder"><div class="line"><h2>Поиск в справочнике</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><input id="seek" placeholder="Команда, место, эффект или занятие" aria-label="Что найти" type="search"><div id="matches"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=field31b"></script><script src="chapters.js?v=field31b"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=field31b"></script></body></html>
+<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=field31b"></script><script src="chapters.js?v=field31b"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=trailer31"></script></body></html>

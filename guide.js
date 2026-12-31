@@ -63,6 +63,28 @@ function openContents(){
  }));
  dialog.showModal();matches.scrollTop=0
 }
+function openTrailer(){
+ const player=stage.firstElementChild.shadowRoot.querySelector('.cinema');
+ const video=player.querySelector('video');
+ const close=()=>player.close();
+ player.querySelector('button').onclick=close;
+ player.onclick=e=>{if(e.target===player)close()};
+ player.onclose=()=>{
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  document.documentElement.style.overflow=overflow;
+  window.removeEventListener('pagehide',close);
+  window.removeEventListener('hashchange',close);
+ };
+ const overflow=document.documentElement.style.overflow;
+ player.showModal();
+ document.documentElement.style.overflow='hidden';
+ window.addEventListener('pagehide',close);
+ window.addEventListener('hashchange',close);
+ video.src=video.dataset.src;
+ video.play().catch(()=>{if(player.open)video.focus()});
+}
 function home(){
  document.title='Нагорье · Полевой справочник';
  bar.replaceChildren();delete bar.parentElement.dataset.chapter;
@@ -97,6 +119,7 @@ function link(row,cls='',brief=false){
  $('.brand').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
  shadow.querySelectorAll('[data-go="search"]').forEach(el=>el.onclick=openSearch);
  $('.menu').onclick=openContents;
+ $('.trailer').onclick=openTrailer;
  window.scrollTo(0,0);
 }
 function nav(group){
@@ -305,7 +328,7 @@ document.addEventListener('click',async ev=>{
  case 'import':$('#upload').click();break;
  }
 });
-document.addEventListener('keydown',e=>{if(dialog.open)return;
+document.addEventListener('keydown',e=>{if(dialog.open||stage.firstElementChild?.shadowRoot?.querySelector('.cinema[open]'))return;
  if(tab==='commands'&&e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();$('#commandQuery').focus();return}
  if(tab==='commands'&&e.key==='Escape'&&e.target.id==='commandQuery'&&e.target.value){e.preventDefault();e.target.value='';e.target.dispatchEvent(new Event('input'));return}
  if(e.key==='Escape'){if(tab!=='home')location.hash='#home';return}if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();openSearch()}});
