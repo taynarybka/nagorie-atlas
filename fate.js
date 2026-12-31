@@ -75,9 +75,9 @@ function walkMenu(i,d){
   if(d.dataset.to===String(j))btn.click();
  }
 }
-let zoom=1,cx=7720,cz=3400,active=-1,tab='places',hits=[],player=null;
+let zoom=1,cx=7936,cz=3584,active=-1,tab='places',hits=[],player=null;
 const el=(tag,txt)=>{const a=document.createElement(tag);a.textContent=txt;return a},coord=([,x,y,z])=>'X '+x+(y==null?'':'  Y '+y)+'  Z '+z;
-const scale=()=>Math.min(world.clientWidth/15750,world.clientHeight/16800)*zoom;
+const scale=()=>Math.min(world.clientWidth/16900,world.clientHeight/18600)*zoom;
 function paint(){
  const s=scale(),w=world.clientWidth,h=world.clientHeight,x=w/2-s*cx,y=h/2-s*cz;
  drawHike(s,w,h,x,y);
@@ -116,7 +116,7 @@ function results(){
 function switchTab(key){
  tab=key;active=-1;$('q').value='';$('catalog').hidden=key==='diary';$('log').hidden=key!=='diary';$('details').hidden=true;
  for(let a of ['places','moons','diary'])$(a).setAttribute('aria-pressed',''+(a===key));
- if(key==='moons'){cx=2600;cz=9890;zoom=4.8}else if(key==='places'){zoom=1;cx=7720;cz=3400}
+ if(key==='moons'){cx=2600;cz=9890;zoom=4.8}else if(key==='places'){zoom=1;cx=7936;cz=3584}
  results()
 }
 for(const k of ['places','moons','diary'])$(k).onclick=()=>switchTab(k);

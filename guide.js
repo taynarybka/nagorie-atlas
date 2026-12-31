@@ -226,7 +226,9 @@ const castIndex=[["Кассиус Нотт", "Слизерин · Библиот
 function find(){
  let q=$('#seek').value;
  let matches=(q?all.filter(e=>searchText(e).includes(norm(q))):[entries[0],manual[0],...entries.filter(e=>e.group==='path')]);
- const onMap=q.trim()?mapLocations.filter(([n,k,url,x,z])=>norm(n+' '+k+' '+x+' '+z).includes(norm(q))):[];
+ const placeQuery=norm(q).replace(/−/g,'-').replace(/[,;№]/g,' ').replace(/\s+/g,' ').trim();
+ const address=placeQuery.match(/^камин *(\d+)$/);
+ const onMap=placeQuery?mapLocations.filter(([n,k,url,x,z])=>address?url==='atlas.html#fire/'+Number(address[1]):norm(n+' '+k+' '+x+' '+z).replace(/ № /g,' ').includes(placeQuery)):[];
  const inBook=matches.map(e=>`<a href="${hash(e.id)}">${icon(e.group)}<span>${e.label}<small>${e.region} · ${e.effect||chapter(e.group)}</small></span></a>`).join('');
  const links=onMap.map(([n,k,url,x,z])=>`<a href="${esc(url)}">${icon('pin')}<span>${esc(n)}<small>${esc(k)} · X ${x}　Z ${z}</small></span></a>`).join('');
  const castleLink=!q.trim()||['хогвартс в 3d','хогвартс 3д','объемная карта','карта замка','этажи','срезы','комнаты','лестницы'].some(v=>v.includes(norm(q.trim())))?'<a href="castle.html">'+icon('map')+'<span>Хогвартс в 3D<small>Комнаты, этажи и пути по замку</small></span></a>':'';
@@ -297,7 +299,7 @@ document.addEventListener('click',async ev=>{
  case 'report':{
  const problems=all.filter(e=>status(e.id)===2||info(e.id).note?.trim());
  if(!problems.length){say('Отметь проблему или добавь заметку к записи');break}
- const report='Нагорье 13.6.1 · Проверка мира\n'+problems.map((e,i)=>(i+1)+'. '+e.label+' · '+e.region+(e.xyz?' · '+e.xyz.join(' '):'')+' · '+states[status(e.id)]+'\n'+(info(e.id).note?.trim()||'')+'\n'+location.origin+location.pathname+hash(e.id)).join('\n\n');
+ const report='Нагорье · Проверка мира\n'+problems.map((e,i)=>(i+1)+'. '+e.label+' · '+e.region+(e.xyz?' · '+e.xyz.join(' '):'')+' · '+states[status(e.id)]+'\n'+(info(e.id).note?.trim()||'')+'\n'+location.origin+location.pathname+hash(e.id)).join('\n\n');
  try{await navigator.clipboard.writeText(report);say('Замечания скопированы · '+problems.length)}catch{const a=document.createElement('a');a.download='Замечания.txt';a.href=URL.createObjectURL(new Blob([report],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}break}
  case 'export':download();break;
  case 'import':$('#upload').click();break;

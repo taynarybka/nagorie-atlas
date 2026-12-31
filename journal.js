@@ -92,6 +92,7 @@ sheet8.onclick=e=>{
 $('#openBook').onclick=$('#journal').onclick=()=>journalOpen();
 $('#relief').onclick=()=>journalOpen('relief',region>=25?region-5:region===13?11:region>=16&&region<24?region-16:region===12?8:region===0?9:10);
 function chooseRoute(start,end){
+ if(start.metro!=null&&end.metro!=null&&start.id!==end.id){showMetro(start);return}
  const ar=areaAt(start),br=areaAt(end),leftPort=islandNumber(start),rightPort=islandNumber(end);
  const a=leftPort!=null&&leftPort<8?leftPort:-1,b=rightPort!=null&&rightPort<8?rightPort:-1;
  const prison=ar===13||br===13;
