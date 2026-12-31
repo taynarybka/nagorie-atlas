@@ -3,7 +3,7 @@
 <link rel="preload" href="silver.webp" as="image"><title>Нагорье · Полевой справочник</title>
 <meta name="description" content="1 сентября 2027 года. Прошло 29 лет с битвы за Хогвартс. Открой письмо из школы и начни путь от Лондона до Большого зала.">
 <link rel="icon" href="seal.svg"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="scroll.css?v=3303">
-<script>if(/^#(slice|walk|fire|sea|silk|boats|221b|\d+\/)/.test(location.hash))location.replace('atlas.html'+location.search+location.hash)</script><link rel="stylesheet" href="economy.css?v=3601"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="field.css?v=argent04"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=04"></head>
+<script>if(/^#(slice|walk|fire|sea|silk|boats|221b|\d+\/)/.test(location.hash))location.replace('atlas.html'+location.search+location.hash)</script><link rel="stylesheet" href="economy.css?v=3601"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="field.css?v=argent04"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=setup31"></head>
 <body><template id="cover"><style>*{box-sizing:border-box}
 
 :host{display:block;line-height:normal;color-scheme:dark;font:15px Onest,Arial,sans-serif}
@@ -201,6 +201,17 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 .cinema video{width:100%;display:block;aspect-ratio:16/9;background:black;outline:1px solid #d1c4b799}
 .cinema button{position:absolute;right:0;bottom:100%;height:48px;display:flex;align-items:center;gap:9px}
 .cinema button svg{width:20px;height:20px}
+[data-skin="2"] .actions{gap:clamp(12px,1.3vw,24px)}
+.install-link{display:inline-flex;align-items:center;justify-content:center;gap:.65em;padding:0 1.35em;min-height:3.4em;font-size:clamp(16px,1.23vw,22px);font-weight:540;white-space:nowrap;color:#fff4e6;background:linear-gradient(120deg,#371820f5,#201619f5);border:1px solid #e8ddcc;border-radius:8px;box-shadow:inset 0 0 0 3px #24161a,inset 0 0 0 4px #d6c6b559,0 5px 16px #0009}
+.install-link svg{width:1.55em;height:1.55em}
+.install-link:hover{background:#591a25;color:white}
+@media(max-width:900px){.install-link{min-height:46px;font-size:14px}}
+@media(max-width:470px){
+ [data-skin="2"] .actions{gap:9px}
+ .actions :is(.install-link,.ingot){font-size:clamp(13px,3.55vw,15px);gap:7px;min-height:48px;padding-inline:12px}
+ .actions svg{width:21px}
+}
+@media(max-width:355px){.actions :is(.install-link,.ingot){padding-inline:10px}.actions .install-link svg{display:none}}
 </style><div class="edition" data-skin="2">
 <header><div class="top">
 <button data-go="menu" class="menu" aria-label="Меню"><svg width="26" height="22" viewBox="0 0 26 22"><path d="M1 7H25M1 15H25"/></svg><span>Меню</span></button>
@@ -218,7 +229,9 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 <a class="art" href="atlas.html" aria-label="Открыть атлас мира"></a>
 <div class="title">
 <p><time datetime="2027-09-01">1 сентября 2027 года</time></p><h1>Нагорье</h1>
-<div class="actions"></div>
+<div class="actions">
+ <a class="install-link" href="#new/setup"><svg viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21M5 8L9 9M5 12L9 13M15 9L19 8M15 13L19 12"/></svg>Как установить</a>
+</div>
 </div>
 </section>
 <section class="history" id="world" aria-labelledby="history-heading" tabindex="-1">
@@ -266,4 +279,4 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 </template><div id="shell"><header id="bar"></header><main id="stage"></main></div>
 <dialog id="finder"><div class="line"><h2>Поиск в справочнике</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><input id="seek" placeholder="Команда, место, эффект или занятие" aria-label="Что найти" type="search"><div id="matches"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=field31b"></script><script src="chapters.js?v=field31b"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=trailer31"></script></body></html>
+<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=field31b"></script><script src="chapters.js?v=setup31"></script><script src="spells-index.js?v=4701"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=3601"></script><script src="economy.js?v=3601"></script><script src="guide.js?v=setup31"></script></body></html>

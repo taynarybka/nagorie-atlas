@@ -52,7 +52,7 @@ const menu=[
 const around=[['Хогвартс в 3D','Комнаты, этажи и маршруты','castle.html'],['Замок на карте','','atlas.html#0/8250/-2500/1.3/0'],['Камины','','atlas.html#fire'],['Зал распределения','','atlas.html#slice/hall'],['Материки','','fate.html'],['Башня фамильяров','','animals.html#tower']];
 const extra=[['Команды','','#commands'],['Хроника','','fate.html#diary'],['Обновления','','#new'],['Мои отметки','','#check']];
 const atlas=['Атлас мира','Открыть карту','atlas.html'];
-const sections=[atlas,["История мира","От битвы за Хогвартс до первого сентября 2027 года","#world"],...menu,...around,...extra];
+const sections=[["Как установить Нагорье","Установка и подключение","#new/setup"],atlas,["История мира","От битвы за Хогвартс до первого сентября 2027 года","#world"],...menu,...around,...extra];
 
 function openContents(){
  dialog.classList.add('toc');
@@ -104,7 +104,7 @@ function link(row,cls='',brief=false){
 
  const open=link(['Открыть атлас','','atlas.html'],'ingot argent');
  open.insertAdjacentHTML('afterbegin',compass);
- $('.actions').append(open);
+ $('.actions').prepend(open);
  const ranks=['I','II','III','IV','V','VI','VII','VIII','IX'];
  menu.forEach((row,n)=>{
   let a=link(row,'chapter');a.insertAdjacentHTML('afterbegin','<i>'+ranks[n]+'</i>');a.insertAdjacentHTML('beforeend',arrow);
@@ -134,7 +134,7 @@ function nav(group){
 }
 let sectionFilter='',tab='',cur=null,filter='',kind='all',mode='hand',pot='',favOnly=false,last='',timeEnd=0,timerId=null;
 const chapter=k=>chapters.find(i=>i[0]===k)?.[1]||'Атлас мира';
-const searchText=e=>norm([e.label,e.effect,e.region,e.where,e.ing?.join(' '),e.xyz?.join(' '),e.steps?.join(' '),e.expect,e.no].join(' '));
+const searchText=e=>norm([e.label,e.id==='setup'?'инструкция по установке как установить мод как установить игру установка мода как скачать как играть вдвоём как начать играть майнкрафт запуск windows macos linux папка сборки фабрик':'',e.effect,e.region,e.where,e.ing?.join(' '),e.xyz?.join(' '),e.steps?.join(' '),e.expect,e.no].join(' '));
 function filterSet(){
  let a=tab==='check'?all:tab==='brew'?recipes.filter(e=>mode==='hand'?e.pot:mode==='auto'?!e.pot&&!e.second:e.second):entries.filter(e=>e.group===tab);
  return a.filter(e=>(!sectionFilter||(sectionFilter==='world'?!e.color:!!e.color))&&(!filter||searchText(e).includes(norm(filter)))&&(!favOnly||info(e.id).fav)&&(!pot||e.pot===pot)&&(kind==='all'||(kind==='notes'?info(e.id).note:status(e.id)===+kind)))
@@ -171,7 +171,29 @@ function mount(){
  list();$('#list .active')?.scrollIntoView({block:'nearest'})
 }
 function coords(xyz){return xyz?`<button class="coords" data-xyz="${xyz.join(' ')}" title="Скопировать координаты">${icon('copy')} ${xyz.map((v,i)=>'XYZ'[i]+' '+v).join('　')}</button>`:''}
-function guide(e){return `<div class="lead">${e.pic?'<img src="'+e.pic+'" alt="'+(e.id==='arrival'?'Билет из Лондона в Хогвартс. Платформа 9¾':'Вид локации')+'" class="scene" style="object-fit:contain;max-height:340px">':''}<div class="where"><small>Где начать</small><p>${e.where}</p><div class="line links">${coords(e.xyz)}<a class="btn" href="${e.link}">${icon(e.link[0]==='#'?'brew':'pin')}${e.link[0]==='#'?'Формулы':e.link.includes('diary')?'Хроника':e.link.includes('?journal')?'Полевой журнал':'На карте'}</a>${['sorting','mana'].includes(e.id)?'<a class="btn" href="#new/houses">Дары факультетов</a>':''}${['sorting','houses'].includes(e.id)?'<a class="btn" href="#new/mana">Как работает мана</a>':''}${e.id==='arrival'||e.id==='sorting'?'<a class="btn" href="#new/brooms">Урок полётов</a>':''}${e.id==='arrival'?'<a class="btn" href="#new/sorting">Как выбирают факультет</a><a class="btn" href="atlas.html#walk/181/172">Путь за покупками</a><a class="btn" href="#commands/list">'+icon('commands')+' Команды вступления</a><a class="btn" href="atlas.html#slice/start">'+icon('map')+' Двор без крыши</a>':''}${e.id==='geo'?'<a class="btn" href="atlas.html?journal=pano#amethyst">Панорама 360°</a>':''}</div></div></div>
+function installation(e){
+ const folders=`<details><summary>Где папка игры?</summary>
+ <p>В Minecraft Launcher открой «Установки» и нажми значок папки у профиля Fabric. В другом лаунчере выбери папку конкретной сборки.</p>
+ <p>Если папку не меняли, на Windows нажми Win + R и введи <code>%appdata%&#92;.minecraft</code>. На Mac открой Finder, нажми ⌘ + Shift + G и вставь <code>~/Library/Application Support/minecraft</code>. На Linux открой <code>~/.minecraft</code>.</p></details>`;
+ const steps=e.steps.map((text,i)=>{
+  let line=esc(text).replace(/Nagorie-Lantern(?:-world\.zip|\.jar)?|level\.dat|\bmods\b|\bsaves\b/g,'<code>$&</code>');
+  if(i===0)line=line.replace('Скачай установщик Fabric','<a href="'+e.link+'" target="_blank" rel="noopener">Скачай установщик Fabric ↗</a>');
+  if(i===1)line+=folders;
+  if(i===3)line+='<br>Проверь путь <code>saves/Nagorie-Lantern/level.dat</code>.';
+  return '<li>'+line+'</li>';
+ }).join('');
+ return `<div class="setup">
+ <div class="result"><small>Что понадобится на компьютере</small><p>${esc(e.where)}</p>
+ <p>Возьми из комплекта два файла — мод <code>Nagorie-Lantern.jar</code> и мир <code>Nagorie-Lantern-world.zip</code>.</p></div>
+ <h3>Первый запуск</h3><ol>${steps}</ol>
+ <div class="result"><p>${esc(e.expect)}</p><a href="#new/arrival">Первое задание в Лондоне →</a></div>
+ <details><summary>Мир не появился в списке</summary><p>Проверь папку saves именно того профиля, который запускаешь. Открой в ней Nagorie-Lantern. Если внутри ещё одна папка с таким же именем, перенеси в saves только внутреннюю папку с level.dat. Сам ZIP в списке миров не появится.</p></details>
+ <details><summary>Как играть вдвоём</summary><p>Нужны две учётные записи. Каждый устанавливает ту же версию игры, Fabric и мод. Мир распаковывает только ведущий.</p>
+ <p><strong>В одной сети.</strong> Ведущий открывает мир, нажимает Esc → «Открыть для сети» и остаётся в игре. Второй игрок выбирает «Сетевая игра». Если мир не появился, в «Прямом подключении» укажи локальный адрес ведущего и порт из игрового чата через двоеточие.</p>
+ <p><strong>В разных сетях.</strong> Для закрытого сервера Fabric нужен тот же мод. Перенеси распакованный мир в папку сервера и задай <code>level-name=Nagorie-Lantern</code> в <code>server.properties</code>. Включи проверку учётных записей и белый список.</p></details>
+ </div>`;
+}
+function guide(e){if(e.id==='setup')return installation(e);return `<div class="lead">${e.pic?'<img src="'+e.pic+'" alt="'+(e.id==='arrival'?'Билет из Лондона в Хогвартс. Платформа 9¾':'Вид локации')+'" class="scene" style="object-fit:contain;max-height:340px">':''}<div class="where"><small>Где начать</small><p>${e.where}</p><div class="line links">${coords(e.xyz)}<a class="btn" href="${e.link}">${icon(e.link[0]==='#'?'brew':'pin')}${e.link[0]==='#'?'Формулы':e.link.includes('diary')?'Хроника':e.link.includes('?journal')?'Полевой журнал':'На карте'}</a>${['sorting','mana'].includes(e.id)?'<a class="btn" href="#new/houses">Дары факультетов</a>':''}${['sorting','houses'].includes(e.id)?'<a class="btn" href="#new/mana">Как работает мана</a>':''}${e.id==='arrival'||e.id==='sorting'?'<a class="btn" href="#new/brooms">Урок полётов</a>':''}${e.id==='arrival'?'<a class="btn" href="#new/sorting">Как выбирают факультет</a><a class="btn" href="atlas.html#walk/181/172">Путь за покупками</a><a class="btn" href="#commands/list">'+icon('commands')+' Команды вступления</a><a class="btn" href="atlas.html#slice/start">'+icon('map')+' Двор без крыши</a>':''}${e.id==='geo'?'<a class="btn" href="atlas.html?journal=pano#amethyst">Панорама 360°</a>':''}</div></div></div>
  ${e.id==='duo'?'<div class="line links"><a class="btn" href="#new/setup">Установка</a><a class="btn" href="#new/shared">Общие улики</a><a class="btn" href="#new/cup">Квиддич</a></div>':''}${e.pic?.startsWith('view13-')?'<small>Вид по блокам сохранения · материалы и свет упрощены</small>':''}<h3>Что сделать</h3><ol>${e.steps.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="result"><small>Ожидаемый результат</small><p>${e.expect}</p></div>`}
 function review(e){
  return `<section id="review"><div class="line"><h3>Моя проверка</h3><button data-act="next" class="plain">Дальше по списку</button></div>
@@ -252,6 +274,8 @@ function find(){
  const placeQuery=norm(q).replace(/−/g,'-').replace(/[,;№]/g,' ').replace(/\s+/g,' ').trim();
  const address=placeQuery.match(/^камин *(\d+)$/);
  const onMap=placeQuery?mapLocations.filter(([n,k,url,x,z])=>address?url==='atlas.html#fire/'+Number(address[1]):norm(n+' '+k+' '+x+' '+z).replace(/ № /g,' ').includes(placeQuery)):[];
+ const setup=byId.get('setup');
+ if(!q.trim()||matches.includes(setup))matches=[setup,...matches.filter(e=>e!==setup)];
  const inBook=matches.map(e=>`<a href="${hash(e.id)}">${icon(e.group)}<span>${e.label}<small>${e.region} · ${e.effect||chapter(e.group)}</small></span></a>`).join('');
  const links=onMap.map(([n,k,url,x,z])=>`<a href="${esc(url)}">${icon('pin')}<span>${esc(n)}<small>${esc(k)} · X ${x}　Z ${z}</small></span></a>`).join('');
  const castleLink=!q.trim()||['хогвартс в 3d','хогвартс 3д','объемная карта','карта замка','этажи','срезы','комнаты','лестницы'].some(v=>v.includes(norm(q.trim())))?'<a href="castle.html">'+icon('map')+'<span>Хогвартс в 3D<small>Комнаты, этажи и пути по замку</small></span></a>':'';
@@ -265,6 +289,7 @@ function find(){
 function openSearch(){dialog.classList.remove('toc');dialog.querySelector('h2').textContent='Поиск в справочнике';dialog.showModal();$('#seek').value='';find();$('#seek').focus()}
 $('#seek').oninput=find;
 $('#matches').onclick=ev=>{const target=ev.target.closest('a');if(target){
+ if(target.getAttribute('href')==='#new/setup'&&location.hash==='#new/setup'){ev.preventDefault();dialog.close();document.body.classList.remove('browsing');$('#paper').scrollTop=0;return}
  if(target.getAttribute('href')==='#world'&&location.hash==='#world'){ev.preventDefault();dialog.close();showHistory();return}
  filter='';pot='';kind='all';favOnly=false;dialog.close();document.body.classList.remove('browsing')}};
 function reset(){sectionFilter='';filter='';kind='all';pot='';favOnly=false}

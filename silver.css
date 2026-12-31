@@ -548,3 +548,14 @@ body:has(#finder[open]){overflow:hidden}
 [data-edition=love] .anchors a:hover{color:var(--brass);text-decoration:underline;text-underline-offset:5px}
 @media(max-width:760px){[data-edition=love] .anchors a{font:450 14px/1.35 var(--text)}}
 @media(max-width:420px){[data-edition=calendar] .inscription{gap:7px}}
+
+/* Установка Нагорья */
+#shell #paper .setup{overflow-wrap:anywhere;line-height:1.6}
+#shell #paper .setup code{font:500 .94em/1.5 var(--text);color:#f6d5a5}
+#shell #paper .setup summary{color:#f2d3ab;cursor:pointer;padding:10px 0;font-weight:550}
+#shell #paper .setup details{border-bottom:1px solid #d5b68f40}
+#shell #paper .setup details p{margin:0 0 12px}
+#shell #paper .setup li a,#shell #paper .setup .result a{color:#f6d5a5;text-decoration:underline;text-underline-offset:3px}
+#shell #paper .setup li details{border:0}
+#shell #paper .setup li summary{padding-bottom:0}
+#shell #paper .setup li details[open] summary{padding-bottom:10px}
