@@ -559,3 +559,9 @@ body:has(#finder[open]){overflow:hidden}
 #shell #paper .setup li details{border:0}
 #shell #paper .setup li summary{padding-bottom:0}
 #shell #paper .setup li details[open] summary{padding-bottom:10px}
+#shell #paper .setup .game-files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:12px;margin:20px 0 16px}
+#shell #paper .setup .game-files a{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;row-gap:2px;min-height:80px;padding:13px 20px;box-sizing:border-box;border:1px solid #faf8f1;border-radius:3px;background:linear-gradient(112deg,#b9b3ad,#f7f2eb 46%,#d1cbc5 82%,#bdb9b4);box-shadow:inset 0 0 0 3px #ffffff42,inset 0 0 0 4px #44363252,0 2px 0 #796e67;color:#281c20;text-decoration:none;font:600 17px/1.35 var(--text);text-align:left}
+#shell #paper .setup .game-files svg{grid-row:span 2;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#shell #paper .setup .game-files span:last-child{font-size:13px;font-weight:500;letter-spacing:.04em;color:#53484a}
+#shell #paper .setup .game-files a:hover{filter:brightness(1.07)}
+#shell #paper .setup .game-files a:focus-visible{outline:2px solid #f6d5a5;outline-offset:4px}
