@@ -50,7 +50,7 @@ const menu=[
 ['Торговля','Товары и цены','#economy'],
 ['Спорт','Площадки и правила игр','sports.html']];
 const around=[['Хогвартс в 3D','Комнаты, этажи и маршруты','castle.html'],['Замок на карте','','atlas.html#0/8250/-2500/1.3/0'],['Камины','','atlas.html#fire'],['Зал распределения','','atlas.html#slice/hall'],['Материки','','fate.html'],['Башня фамильяров','','animals.html#tower']];
-const extra=[['Команды','','#commands'],['Хроника','','fate.html#diary'],['Свободный полёт','Что изменилось','#new/paths'],['Мои отметки','','#check']];
+const extra=[['Команды','','#commands'],['Хроника','','fate.html#diary'],['Лётная практика','Что изменилось','#new/paths'],['Мои отметки','','#check']];
 const atlas=['Атлас мира','Открыть карту','atlas.html'];
 const sections=[["Как установить Нагорье","Установка и подключение","#new/setup"],atlas,["История мира · Ежедневный пророк","От битвы за Хогвартс до первого сентября 2027 года","#world"],...menu,...around,...extra];
 
@@ -217,27 +217,27 @@ function installation(e){
  <p>В Minecraft Launcher открой «Установки» и нажми значок папки у профиля Fabric. В другом лаунчере выбери папку конкретной сборки.</p>
  <p>Если папку не меняли, на Windows нажми Win + R и введи <code>%appdata%&#92;.minecraft</code>. На Mac открой Finder, нажми ⌘ + Shift + G и вставь <code>~/Library/Application Support/minecraft</code>. На Linux открой <code>~/.minecraft</code>.</p></details>`;
  const steps=e.steps.map((text,i)=>{
-  let line=esc(text).replace(/Nagorie-(?:Paths-26\.4\.1(?:\.zip)?|Paths\.jar)|level\.dat|\bmods\b|\bsaves\b/g,'<code>$&</code>');
+  let line=esc(text).replace(/Nagorie-(?:Pilot-26\.4\.1(?:\.zip)?|Pilot\.jar)|level\.dat|\bmods\b|\bsaves\b/g,'<code>$&</code>');
   if(i===0)line=line.replace('Скачай установщик Fabric','<a href="'+e.link+'" target="_blank" rel="noopener">Скачай установщик Fabric ↗</a>');
   if(i===1)line+=folders;
-  if(i===3)line+='<br>Проверь путь <code>saves/Nagorie-Harbor-26.4.1/level.dat</code>.';
+  if(i===3)line+='<br>Проверь путь <code>saves/Nagorie-Pilot-26.4.1/level.dat</code>.';
   return '<li>'+line+'</li>';
  }).join('');
  return `<div class="setup">
  <div class="result"><small>Что понадобится на компьютере</small><p>${esc(e.where)}</p>
  </div>
  <div class="game-files" role="group" aria-label="Скачать Нагорье">
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/harbor2-26.4.1/Nagorie-Harbor.jar" download="Nagorie-Harbor.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 22,7 МБ</span></a>
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/harbor2-26.4.1/Nagorie-Harbor-26.4.1.zip" download="Nagorie-Harbor-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 602 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot-26.4.1/Nagorie-Pilot.jar" download="Nagorie-Pilot.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 22,7 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot-26.4.1/Nagorie-Pilot-26.4.1.zip" download="Nagorie-Pilot-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
  </div>
- <p>Для новой игры скачай оба файла. Мир «Свободный полёт» начинается с первого задания в Лондоне. Если подключаешься к друзьям, тебе нужен только мод.</p><p><a href="#new/paths">Что изменилось в «Свободном полёте» →</a></p>
- <details><summary>Что изменилось и как сохранить прогресс?</summary><p>Обновлены полёты, расследования, личные встречи, станция Хогсмида и подсказки первого курса. Открой карточку знакомства и нажми «Вести к цели». В первом уроке доступны проходы между залами. В расследованиях ответы на загадки выбирают в журнале. Справочник открывается через K → Мои задания → Первые шаги и помощь.</p><p>Если играешь в прежнем мире, закрой игру и сделай копию своей папки сохранения. Замени только мод, оставь в mods один файл Нагорья. Замена мода сохранит прежний рельеф, постройки и команды мира. Для всех изменений карты начни отдельную игру из нового архива. Новый архив мира предназначен для старта с первого задания. Не распаковывай его поверх своего сохранения.</p><p>Для совместной игры обновите мод и на сервере, и у каждого участника.</p></details>
+ <p>Для новой игры скачай оба файла. Мир «Лётная практика» начинается с первого задания в Лондоне. Если уже играешь, сохрани копию своего мира и замени мод. Новые кровати в Верхнем Хогсфилде появятся только на новой карте. Если подключаешься к друзьям, тебе нужен только мод.</p><p><a href="#new/paths">Что изменилось в «Лётной практике» →</a></p><p><button class="issue-link69" type="button" data-report69>Сообщить об ошибке</button></p>
+ <details><summary>Что изменилось и как сохранить прогресс?</summary><p>Обновлены встречи с героями, условия учебных заданий, сохранение сумок и размещение жителей. В меню компании видны текущие занятия. Открой карточку знакомства и нажми «Вести к цели». В первом уроке доступны проходы между залами. В расследованиях ответы на загадки выбирают в журнале. Справочник открывается через K → Мои задания → Первые шаги и помощь.</p><p>Если играешь в прежнем мире, закрой игру и сделай копию своей папки сохранения. Замени только мод, оставь в mods один файл Нагорья. Замена мода сохранит прежний рельеф, постройки и команды мира. Для всех изменений карты начни отдельную игру из нового архива. Новый архив мира предназначен для старта с первого задания. Не распаковывай его поверх своего сохранения.</p><p>Для совместной игры обновите мод и на сервере, и у каждого участника.</p></details>
  <h3>Первый запуск</h3><ol>${steps}</ol>
  <div class="result"><p>${esc(e.expect)}</p><a href="#new/arrival">Первое задание в Лондоне →</a></div>
- <details><summary>Мир не появился в списке</summary><p>Проверь папку saves именно того профиля, который запускаешь. Открой в ней Nagorie-Harbor-26.4.1. Если внутри ещё одна папка с таким же именем, перенеси в saves только внутреннюю папку с level.dat. Сам ZIP в списке миров не появится.</p></details>
+ <details><summary>Мир не появился в списке</summary><p>Проверь папку saves именно того профиля, который запускаешь. Открой в ней Nagorie-Pilot-26.4.1. Если внутри ещё одна папка с таким же именем, перенеси в saves только внутреннюю папку с level.dat. Сам ZIP в списке миров не появится.</p></details>
  <details><summary>Как играть с друзьями</summary><p>У каждого игрока своя учётная запись. Установите одинаковые версии игры, Fabric и мода. Мир распаковывает только ведущий или администратор сервера. После входа <a href="#new/duo">соберите компанию до восьми человек</a>.</p>
  <p><strong>В одной сети.</strong> Ведущий открывает мир, нажимает Esc → «Открыть для сети» и остаётся в игре. Гость выбирает «Сетевая игра». Если мир не появился, в «Прямом подключении» укажи локальный адрес ведущего и порт из игрового чата через двоеточие.</p>
- <p><strong>В разных сетях.</strong> Для закрытого сервера Fabric нужен тот же мод. Перенеси распакованный мир в папку сервера и задай <code>level-name=Nagorie-Harbor-26.4.1</code> в <code>server.properties</code>. Включи проверку учётных записей и белый список.</p></details>
+ <p><strong>В разных сетях.</strong> Для закрытого сервера Fabric нужен тот же мод. Перенеси распакованный мир в папку сервера и задай <code>level-name=Nagorie-Pilot-26.4.1</code> в <code>server.properties</code>. Включи проверку учётных записей и белый список.</p></details>
  </div>`;
 }
 function related61(e){
