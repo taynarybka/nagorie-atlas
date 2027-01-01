@@ -217,26 +217,27 @@ function installation(e){
  <p>В Minecraft Launcher открой «Установки» и нажми значок папки у профиля Fabric. В другом лаунчере выбери папку конкретной сборки.</p>
  <p>Если папку не меняли, на Windows нажми Win + R и введи <code>%appdata%&#92;.minecraft</code>. На Mac открой Finder, нажми ⌘ + Shift + G и вставь <code>~/Library/Application Support/minecraft</code>. На Linux открой <code>~/.minecraft</code>.</p></details>`;
  const steps=e.steps.map((text,i)=>{
-  let line=esc(text).replace(/Nagorie-(?:Terrain-26\.4\.1(?:\.zip)?|Company\.jar)|level\.dat|\bmods\b|\bsaves\b/g,'<code>$&</code>');
+  let line=esc(text).replace(/Nagorie-(?:Paths-26\.4\.1(?:\.zip)?|Paths\.jar)|level\.dat|\bmods\b|\bsaves\b/g,'<code>$&</code>');
   if(i===0)line=line.replace('Скачай установщик Fabric','<a href="'+e.link+'" target="_blank" rel="noopener">Скачай установщик Fabric ↗</a>');
   if(i===1)line+=folders;
-  if(i===3)line+='<br>Проверь путь <code>saves/Nagorie-Terrain-26.4.1/level.dat</code>.';
+  if(i===3)line+='<br>Проверь путь <code>saves/Nagorie-Paths-26.4.1/level.dat</code>.';
   return '<li>'+line+'</li>';
  }).join('');
  return `<div class="setup">
  <div class="result"><small>Что понадобится на компьютере</small><p>${esc(e.where)}</p>
  </div>
  <div class="game-files" role="group" aria-label="Скачать Нагорье">
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/terrain-26.4.1/Nagorie-Company.jar" download="Nagorie-Company.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 22,8 МБ</span></a>
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/terrain-26.4.1/Nagorie-Terrain-26.4.1.zip" download="Nagorie-Terrain-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/paths-26.4.1/Nagorie-Paths.jar" download="Nagorie-Paths.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 22,8 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/paths-26.4.1/Nagorie-Paths-26.4.1.zip" download="Nagorie-Paths-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
  </div>
- <p>Для новой игры скачай оба файла. Мир «Чистые тропы» начинается с первого задания в Лондоне. Если подключаешься к друзьям, тебе нужен только мод.</p>
+ <p>Для новой игры скачай оба файла. Мир «Дороги и встречи» начинается с первого задания в Лондоне. Если подключаешься к друзьям, тебе нужен только мод.</p>
+ <details><summary>Что изменилось и как сохранить прогресс?</summary><p>В «Дорогах и встречах» у героев появились собственные адреса. Открой карточку знакомства и нажми «Вести к цели». В первом уроке доступны проходы между залами. В расследованиях ответы на загадки выбирают в журнале. Справочник открывается через K → Мои задания → Первые шаги и помощь.</p><p>Если играешь в прежнем мире, закрой игру и сделай копию своей папки сохранения. Замени только мод, оставь в mods один файл Нагорья. Старый мир сохранит прежние подсказки в чате по расследованиям, поэтому сверяйся с журналом. Новый архив мира предназначен для старта с первого задания. Не распаковывай его поверх своего сохранения.</p><p>Для совместной игры обновите мод и на сервере, и у каждого участника.</p></details>
  <h3>Первый запуск</h3><ol>${steps}</ol>
  <div class="result"><p>${esc(e.expect)}</p><a href="#new/arrival">Первое задание в Лондоне →</a></div>
- <details><summary>Мир не появился в списке</summary><p>Проверь папку saves именно того профиля, который запускаешь. Открой в ней Nagorie-Terrain-26.4.1. Если внутри ещё одна папка с таким же именем, перенеси в saves только внутреннюю папку с level.dat. Сам ZIP в списке миров не появится.</p></details>
+ <details><summary>Мир не появился в списке</summary><p>Проверь папку saves именно того профиля, который запускаешь. Открой в ней Nagorie-Paths-26.4.1. Если внутри ещё одна папка с таким же именем, перенеси в saves только внутреннюю папку с level.dat. Сам ZIP в списке миров не появится.</p></details>
  <details><summary>Как играть вдвоём</summary><p>Нужны две учётные записи. Каждый устанавливает ту же версию игры, Fabric и мод. Мир распаковывает только ведущий.</p>
  <p><strong>В одной сети.</strong> Ведущий открывает мир, нажимает Esc → «Открыть для сети» и остаётся в игре. Второй игрок выбирает «Сетевая игра». Если мир не появился, в «Прямом подключении» укажи локальный адрес ведущего и порт из игрового чата через двоеточие.</p>
- <p><strong>В разных сетях.</strong> Для закрытого сервера Fabric нужен тот же мод. Перенеси распакованный мир в папку сервера и задай <code>level-name=Nagorie-Terrain-26.4.1</code> в <code>server.properties</code>. Включи проверку учётных записей и белый список.</p></details>
+ <p><strong>В разных сетях.</strong> Для закрытого сервера Fabric нужен тот же мод. Перенеси распакованный мир в папку сервера и задай <code>level-name=Nagorie-Paths-26.4.1</code> в <code>server.properties</code>. Включи проверку учётных записей и белый список.</p></details>
  </div>`;
 }
 function guide(e){if(e.id==='setup')return installation(e);return `<div class="lead">${e.pic?'<img src="'+e.pic+'" alt="'+(e.id==='arrival'?'Билет из Лондона в Хогвартс. Платформа 9¾':'Вид локации')+'" class="scene" style="object-fit:contain;max-height:340px">':''}<div class="where"><small>Где начать</small><p>${e.where}</p><div class="line links">${coords(e.xyz)}<a class="btn" href="${e.link}">${icon(e.link[0]==='#'?'brew':'pin')}${e.link[0]==='#'?'Формулы':e.link.includes('diary')?'Хроника':e.link.includes('?journal')?'Полевой журнал':'На карте'}</a>${['sorting','mana'].includes(e.id)?'<a class="btn" href="#new/houses">Дары факультетов</a>':''}${['sorting','houses'].includes(e.id)?'<a class="btn" href="#new/mana">Как работает мана</a>':''}${e.id==='arrival'||e.id==='sorting'?'<a class="btn" href="#new/brooms">Урок полётов</a>':''}${e.id==='arrival'?'<a class="btn" href="#new/sorting">Как выбирают факультет</a><a class="btn" href="atlas.html#walk/181/172">Путь за покупками</a><a class="btn" href="#commands/list">'+icon('commands')+' Команды вступления</a><a class="btn" href="atlas.html#slice/start">'+icon('map')+' Двор без крыши</a>':''}${e.id==='geo'?'<a class="btn" href="atlas.html?journal=pano#amethyst">Панорама 360°</a>':''}</div></div></div>
