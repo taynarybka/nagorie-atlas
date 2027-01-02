@@ -50,7 +50,7 @@ const menu=[
 ['Торговля','Товары и цены','#economy'],
 ['Спорт','Площадки и правила игр','sports.html']];
 const around=[['Хогвартс в 3D','Комнаты, этажи и маршруты','castle.html'],['Замок на карте','','atlas.html#0/8250/-2500/1.3/0'],['Камины','','atlas.html#fire'],['Зал распределения','','atlas.html#slice/hall'],['Материки','','fate.html'],['Башня фамильяров','','animals.html#tower']];
-const extra=[['Команды','','#commands'],['Хроника','','fate.html#diary'],['Лётная практика','Что изменилось','#new/paths'],['Мои отметки','','#check']];
+const extra=[['Команды','','#commands'],['Как работает мана','Расход и восстановление','#new/mana'],['Хроника','','fate.html#diary'],['Лётная практика','Что изменилось','#new/paths'],['Мои отметки','','#check']];
 const atlas=['Атлас мира','Открыть карту','atlas.html'];
 const sections=[["Как установить Нагорье","Установка и подключение","#new/setup"],atlas,["История мира · Ежедневный пророк","От битвы за Хогвартс до первого сентября 2027 года","#world"],...menu,...around,...extra];
 
@@ -175,7 +175,7 @@ function nav(group){
 }
 let sectionFilter='',tab='',cur=null,filter='',kind='all',mode='hand',pot='',favOnly=false,last='',timeEnd=0,timerId=null;
 const chapter=k=>chapters.find(i=>i[0]===k)?.[1]||'Атлас мира';
-const searchText=e=>norm([e.label,(routes61[e.id]||[]).flat().join(' '),e.id==='duo'?'как играть вдвоём компания напарник дуэль':e.id==='paths'?'новая версия обновление дороги и встречи что нового':'',e.id==='setup'?'инструкция по установке как установить мод как установить игру установка мода как скачать как играть вдвоём как начать играть майнкрафт запуск windows macos linux папка сборки фабрик':'',e.effect,e.region,e.where,e.ing?.join(' '),e.xyz?.join(' '),e.steps?.join(' '),e.expect,e.no].join(' '));
+const searchText=e=>norm([e.label,(routes61[e.id]||[]).flat().join(' '),e.id==='mana'?'мана маны ману энергия магия нет маны кончилась восстановление восполнить пополнить запас как колдовать почему не работает палочка':e.id==='duo'?'как играть вдвоём компания напарник дуэль':e.id==='paths'?'новая версия обновление дороги и встречи что нового':'',e.id==='setup'?'инструкция по установке как установить мод как установить игру установка мода как скачать как играть вдвоём как начать играть майнкрафт запуск windows macos linux папка сборки фабрик':'',e.effect,e.region,e.where,e.ing?.join(' '),e.xyz?.join(' '),e.steps?.join(' '),e.expect,e.no].join(' '));
 function filterSet(){
  let a=tab==='check'?all:tab==='brew'?recipes.filter(e=>mode==='hand'?e.pot:mode==='auto'?!e.pot&&!e.second:e.second):entries.filter(e=>e.group===tab);
  return a.filter(e=>(!sectionFilter||(sectionFilter==='world'?!e.color:!!e.color))&&(!filter||searchText(e).includes(norm(filter)))&&(!favOnly||info(e.id).fav)&&(!pot||e.pot===pot)&&(kind==='all'||(kind==='notes'?info(e.id).note:status(e.id)===+kind)))
@@ -256,7 +256,47 @@ function directory61(e){
  const list=routes61[e.id];if(!list)return '';
  return '<div class="setup routes61"><h3>'+(e.id==='keepers'?'Что взять с собой':'Где искать бочку')+'</h3>'+list.map(([name,href,tip])=>'<details><summary>'+esc(name)+'</summary><p>'+esc(tip)+'</p><p><a href="'+href+'">Открыть этапы на карте →</a></p></details>').join('')+'</div>';
 }
-function guide(e){if(e.id==='setup')return installation(e);return `<div class="lead">${e.pic?'<img src="'+e.pic+'" alt="'+(e.id==='arrival'?'Билет из Лондона в Хогвартс. Платформа 9¾':'Вид локации')+'" class="scene" style="object-fit:contain;max-height:340px">':''}<div class="where"><small>${e.id==='paths'?'Версия игры':'Где начать'}</small><p>${e.where}</p><div class="line links">${coords(e.xyz)}<a class="btn" href="${e.link}">${icon(['paths','deductions','keepers','cup','careers'].includes(e.id)?'book':e.link[0]==='#'?'brew':'pin')}${e.id==='careers'?'Учебный календарь':e.id==='paths'?'Скачать мир и мод':e.id==='keepers'?'Расследования':e.id==='deductions'?'Общие улики':e.id==='cup'?'Правила матча':e.link[0]==='#'?'Формулы':e.link.includes('diary')?'Хроника':e.link.includes('?journal')?'Полевой журнал':'На карте'}</a>${['sorting','mana'].includes(e.id)?'<a class="btn" href="#new/houses">Дары факультетов</a>':''}${['sorting','houses'].includes(e.id)?'<a class="btn" href="#new/mana">Как работает мана</a>':''}${e.id==='arrival'||e.id==='sorting'?'<a class="btn" href="#new/brooms">Урок полётов</a>':''}${e.id==='arrival'?'<a class="btn" href="#new/sorting">Как выбирают факультет</a><a class="btn" href="atlas.html#walk/181/172">Путь за покупками</a><a class="btn" href="#commands/list">'+icon('commands')+' Команды вступления</a><a class="btn" href="atlas.html#slice/start">'+icon('map')+' Двор без крыши</a>':''}${e.id==='geo'?'<a class="btn" href="atlas.html?journal=pano#amethyst">Панорама 360°</a>':''}</div></div></div>
+function manaArticle(e){
+ const p=i=>'<p>'+e.steps[i].replace('«+4/с»','<span style="white-space:nowrap">«+4/с»</span>')+'</p>';
+ return `<section class="mp71">
+ <p class="mp-intro">${e.where}</p>
+ <h3>Где посмотреть запас</h3>${p(0)}${p(1)}
+ <figure class="mp-example">
+ <figcaption>Пример · одно заклинание за 16 маны</figcaption>
+ <div class="mp-places" role="group" aria-label="Где ты колдуешь"><button type="button" data-place="school" aria-pressed="true">У Хогвартса</button><button type="button" data-place="london" aria-pressed="false">В Лондоне</button></div>
+ <div class="mp-read"><strong data-mp>84/100</strong><span data-rate>+4/с</span></div>
+ <meter min="0" max="100" value="84" aria-label="Остаток маны в примере"></meter>
+ <label for="elapsed71">После заклинания прошло <b data-time>0 с</b></label>
+ <input id="elapsed71" type="range" min="0" max="4" step="1" value="0">
+ <output for="elapsed71" aria-live="polite"></output>
+ </figure>
+ <h3>Сколько стоят чары</h3>${p(2)}${p(3)}${p(4)}
+ <h3>Как пополнить запас</h3>${p(5)}${p(6)}${p(7)}
+ <a class="btn" href="atlas.html#1/8670/-3610/2.4/234">«Три окна» на карте</a>
+ <h3>Как увеличить запас или тратить меньше</h3>${p(8)}${p(9)}${p(10)}
+ <a class="btn" href="${e.link}">Лавка палочек на карте</a>
+ <h3>Почему не получается колдовать</h3><p>${e.expect}</p>
+ <div class="line links"><a class="btn" href="calendar.html#practice">Где выучить чары</a><a class="btn" href="#new/houses">Дары факультетов</a></div>
+ </section>`;
+}
+function manaExample(root){
+ const area=root.querySelector('.mp-example'),slider=area.querySelector('input'),options=area.querySelectorAll('[data-place]');
+ let school=true;
+ function update(){
+  const time=Number(slider.value),left=84+(school?4*time:0);
+  area.querySelector('[data-mp]').textContent=left+'/100';
+  area.querySelector('[data-rate]').textContent=school?'+4/с':'без притока';
+  area.querySelector('meter').value=left;
+  area.querySelector('[data-time]').textContent=time+' с';
+  slider.setAttribute('aria-valuetext',time+' с');
+  area.querySelector('output').textContent=school
+   ? (time===4?'Запас снова полный. В Лондоне за то же время осталось бы 84 единицы.':time===0?'Было 100, на чары ушло 16. Передвинь ползунок и посмотри, как возвращается мана за четыре секунды.':'Вернулось '+time*4+' из 16. До полного запаса ещё '+(4-time)+' с.')
+   : 'В Лондоне мана сама не возвращается. Даже через четыре секунды останется 84/100.';
+ }
+ options.forEach(b=>b.onclick=()=>{school=b.dataset.place==='school';options.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));update()});
+ slider.oninput=update;update();
+}
+function guide(e){if(e.id==='mana')return manaArticle(e);if(e.id==='setup')return installation(e);return `<div class="lead">${e.pic?'<img src="'+e.pic+'" alt="'+(e.id==='arrival'?'Билет из Лондона в Хогвартс. Платформа 9¾':'Вид локации')+'" class="scene" style="object-fit:contain;max-height:340px">':''}<div class="where"><small>${e.id==='paths'?'Версия игры':'Где начать'}</small><p>${e.where}</p><div class="line links">${coords(e.xyz)}<a class="btn" href="${e.link}">${icon(['paths','deductions','keepers','cup','careers'].includes(e.id)?'book':e.link[0]==='#'?'brew':'pin')}${e.id==='careers'?'Учебный календарь':e.id==='paths'?'Скачать мир и мод':e.id==='keepers'?'Расследования':e.id==='deductions'?'Общие улики':e.id==='cup'?'Правила матча':e.link[0]==='#'?'Формулы':e.link.includes('diary')?'Хроника':e.link.includes('?journal')?'Полевой журнал':'На карте'}</a>${['sorting','mana'].includes(e.id)?'<a class="btn" href="#new/houses">Дары факультетов</a>':''}${['arrival','sorting','houses','firstmark','brooms','paths'].includes(e.id)?'<a class="btn" href="#new/mana">Как работает мана</a>':''}${e.id==='arrival'||e.id==='sorting'?'<a class="btn" href="#new/brooms">Урок полётов</a>':''}${e.id==='arrival'?'<a class="btn" href="#new/sorting">Как выбирают факультет</a><a class="btn" href="atlas.html#walk/181/172">Путь за покупками</a><a class="btn" href="#commands/list">'+icon('commands')+' Команды вступления</a><a class="btn" href="atlas.html#slice/start">'+icon('map')+' Двор без крыши</a>':''}${e.id==='geo'?'<a class="btn" href="atlas.html?journal=pano#amethyst">Панорама 360°</a>':''}</div></div></div>
  ${e.id==='paths'?'<div class="line links"><a class="btn" href="calendar.html#practice">21 учебное задание</a><a class="btn" href="#new/duo">Игра с друзьями</a><a class="btn" href="#life/careers">Работа и призвание</a></div>':''}${related61(e)}${e.id==='duo'?'<div class="line links"><a class="btn" href="#new/setup">Установка</a><a class="btn" href="#new/shared">Общие улики</a><a class="btn" href="#new/cup">Квиддич</a></div>':''}${e.pic?.startsWith('view13-')?'<small>Вид по блокам сохранения · материалы и свет упрощены</small>':''}<h3>${e.id==='paths'?'Что изменилось':'Что сделать'}</h3><ol>${e.steps.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="result"><small>${e.id==='paths'?'Где искать подсказки':e.id==='keepers'?'Семь осколков':'Ожидаемый результат'}</small><p>${e.expect}</p></div>${directory61(e)}`}
 function review(e){
  return `<section id="review"><div class="line"><h3>Моя проверка</h3><button data-act="next" class="plain">Дальше по списку</button></div>
@@ -272,7 +312,7 @@ function detail(){
  <button class="fav" data-act="fav" aria-label="Добавить в избранное" aria-pressed="${!!info(e.id).fav}" title="Избранное">★</button></div>
  ${e.pot?brew(e):e.color?automatic(e):guide(e)}${review(e)}`;
  p.scrollTop=0;$('#note').oninput=ev=>store(e.id,{note:ev.target.value});
- if(e.second)setupPair(e);if(e.pot)timerDraw()
+ if(e.id==='mana')manaExample(p);if(e.second)setupPair(e);if(e.pot)timerDraw()
 }
 
 const material=ingredientArt;
@@ -380,6 +420,10 @@ function route(){
  if(!same){nav(k);mount()}else{
  $$('.row.active').forEach(n=>n.classList.remove('active'));
  let el=$('[data-key="'+id+'"]');el?.classList.add('active');el?.scrollIntoView({block:'nearest'});detail()}
+ if(id&&cur?.id===id){
+   const start=()=>{if(cur?.id!==id||tab!==k)return;window.scrollTo({top:0,behavior:'instant'});$('#paper').scrollTop=0;};
+   start();requestAnimationFrame(start);
+ }
  if(!id&&matchMedia('(max-width:760px)').matches&&k!=='brew')document.body.classList.add('browsing')
 }
 function resetList(){reset();cur=null;mount();history.replaceState(null,'','#'+tab+'/'+cur.id)}

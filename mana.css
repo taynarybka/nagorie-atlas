@@ -1,0 +1,21 @@
+#paper .mp71{max-width:70ch;line-height:1.6}
+#paper .mp71 p{margin:0 0 .92em;line-height:1.62;text-wrap:pretty}
+#paper .mp71 .mp-intro{font-size:1.09em;color:var(--ivory)}
+#shell #paper .mp71 h3{margin:1.25em 0 .45em;line-height:1.22}
+#paper .mp71 code{font:500 .94em/1.5 Onest,sans-serif;color:var(--brass);overflow-wrap:anywhere;user-select:all}
+#paper .mp-example{margin:1.3em 0;padding:clamp(14px,2.1vw,26px);border-block:1px solid var(--hair);background:linear-gradient(115deg,#c8cbce0d,#090b1122);font-variant-numeric:tabular-nums}
+#paper .mp-example figcaption{font-size:.92em;line-height:1.45;color:var(--ash);margin-bottom:13px}
+#paper .mp-places{display:flex;flex-wrap:wrap;gap:6px 22px}
+#shell #paper .mp-places button{cursor:pointer;color:var(--ash);background:none;box-shadow:none;padding:.35em 0;letter-spacing:normal;font:500 .96em/1.5 Onest,sans-serif;border:0;border-bottom:1px solid transparent}
+#shell #paper .mp-places button[aria-pressed=true]{color:var(--ivory);border-color:var(--brass)}
+#paper .mp-example :focus-visible{outline:2px solid #fff;outline-offset:3px}
+#paper .mp-read{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:15px 0 5px}
+#paper .mp-read strong{font:400 clamp(24px,3vw,34px)/1.3 Prata,Georgia,serif;color:#f5ece1}
+#paper .mp-read span{color:#bbdcd9}
+#paper .mp-example meter{display:block;width:100%;height:13px;margin:0 0 21px;border:0;background:#ffffff1a;appearance:none}
+#paper .mp-example meter::-webkit-meter-bar{background:transparent;border:none;height:100%;border-radius:0}
+#paper .mp-example meter::-webkit-meter-optimum-value{background:linear-gradient(95deg,#528e90,#addbd4)}
+#paper .mp-example meter::-moz-meter-bar{background:#addbd4}
+#paper .mp-example label{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;font-size:.95em}
+#paper .mp-example input[type=range]{appearance:auto;display:block;width:100%;accent-color:#c4d9d7;cursor:pointer;margin:0;height:36px;padding:0;background:transparent;box-shadow:none;border:0}
+#paper .mp-example output{display:block;min-height:3em;font-size:.94em;line-height:1.5;color:var(--ash)}
