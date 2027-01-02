@@ -34,7 +34,7 @@ function drawBudget(){
  <div class="math"><div><small>На старте</small><b>80</b></div><span>−</span><div><small>На школу</small><b>${total}</b></div><span>=</span><div><small>Свободно</small><b>35</b></div></div>
  <details><summary>Что входит в школьный список</summary>${school.map(([n,v])=>'<div class="costRow"><span>'+n+'</span><b>'+coins(v)+'</b></div>').join('')}<a href="#new/arrival">Маршрут по Лондону</a></details>
  <p class="fine">Если потратишь больше, школа покроет нехватку при покупке по списку. Возвращать деньги не придётся.</p>
- <div class="readCash"><span>Проверить баланс в игре</span>${commandCopy('/trigger wallet')}</div></section>
+ <p>Сколько крон осталось, видно только в личном инвентаре. По умолчанию нажми <kbd>E</kbd> (У). Сумма появится над ячейками и исчезнет, когда закроешь инвентарь.</p></section>
  <section class="notebook"><small>ПЛАН ПОКУПОК</small><h2>На что хватит?</h2>
  <p>Отметь, что хочется купить. Калькулятор не меняет баланс в игре.</p>
  <div id="extras">${[['Набор «Попутный ветер»',3],['Три книги',6],['Мандрагора',7],['Рюкзак странника',18],['Улучшение палочки',12]].map(([n,v])=>'<label><input type="checkbox" value="'+v+'"><span>'+n+'</span><strong>'+coins(v)+'</strong></label>').join('')}</div>
@@ -83,7 +83,7 @@ function drawBank(){
  <section class="notebook"><small>ГРИНГОТТС</small><h2>Сейф и кошелёк</h2>
  <p>Покупки оплачиваются из кошелька. В сейф можно отложить деньги на будущее. Вносить и снимать их можно по 10 крон без комиссии.</p>
  <p>Например, из 35 крон отложи 10. У тебя останется 25 на покупки. Чтобы снова потратить все 35, сначала забери вклад.</p>
- <div class="readCash"><span>Кошелёк</span>${commandCopy('/trigger wallet')}</div><div class="readCash"><span>Меню банка</span>${commandCopy('/trigger fifth set 5')}</div>
+ <div class="readCash"><span>Сколько в сейфе</span>${commandCopy('/trigger wallet')}</div><div class="readCash"><span>Меню банка</span>${commandCopy('/trigger fifth set 5')}</div>
  <p>Нажми на команду, затем вставь её в чат игры. Сейфом можно пользоваться и через гримуар в разделе «Банк и профессии».</p>
  <a href="#story/bank">Путеводитель по банку</a></section></div>
  <section class="ledgerTips"><h2>Что ещё встречается в игре</h2><p>Монеты мастерской и кроны в кошельке — один баланс. Баллы факультета идут в зачёт школы. Изумруды остаются драгоценными камнями. Для покупок у жителей они не нужны.</p></section>`;
