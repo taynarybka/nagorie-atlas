@@ -1,7 +1,7 @@
 <!doctype html><html data-edition="castle" lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Хогвартс в 3D · Нагорье</title>
-<link rel="icon" href="seal.svg"><link rel="stylesheet" href="castle.css?v=2"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=roads76"></head>
+<link rel="icon" href="seal.svg"><link rel="stylesheet" href="castle.css?v=2"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=roads76"><link rel="stylesheet" href="grounds.css?v=pilot6g81"></head>
 <body>
 <header><a href="atlas.html" class="back">← <span>Атлас мира</span></a><h1>Хогвартс <small>3D</small></h1>
 <div><button id="help" aria-label="Как пользоваться картой">?</button><button id="share" aria-label="Скопировать ссылку на маршрут"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M10 14l4-4M7 11l-2 2a4.25 4.25 0 006 6l3-3M17 13l2-2a4.25 4.25 0 00-6-6l-3 3"/></svg><span>Поделиться</span></button></div></header>
@@ -15,16 +15,19 @@
 <div class="progress"><div id="stephead"><span id="stepcount"></span><button id="prev" title="Предыдущий участок" aria-label="Предыдущий участок">←</button><button id="next" title="Следующий участок" aria-label="Следующий участок">→</button></div>
 <div id="steps"></div></div>
 <div id="more"><a id="flat">В атласе ↗</a><button id="coords" title="Скопировать координаты"></button></div>
-</aside>
+<div id="landPanel"><div id="landHead"><h2 id="landName">Окрестности</h2>
+<select id="landChoice" aria-label="Место в окрестностях"><option value="-1">Все окрестности</option></select>
+<p id="landInfo"></p><div class="actions"><button id="landWalk" hidden>Путь из двора</button><button id="landCenter" hidden>К месту</button><button id="landAll" hidden>Обзор</button></div></div>
+<div id="landList"></div><div id="landFooter"><a id="landFlat" href="atlas.html">В атласе ↗</a><button id="landXYZ" title="Скопировать координаты" hidden></button></div></div></aside>
 <section id="scene" aria-label="Объёмная карта замка">
 <canvas id="model" tabindex="0" aria-label="Модель Хогвартса. Стрелки поворачивают, плюс и минус меняют масштаб."></canvas>
 <canvas id="lines"></canvas><div id="labels"></div>
-<div id="tools"><button id="castle">Весь замок</button><button id="above">Сверху</button><button id="tags">Подписи</button></div>
+<div id="tools"><button id="castle">Весь замок</button><button id="grounds" aria-pressed="false">Окрестности</button><button id="above">Сверху</button><button id="tags">Подписи</button></div>
 <div id="controls"><button id="north" aria-label="Север вверху" title="Север вверху"><svg viewBox="-25 -25 50 50"><text y="-12" text-anchor="middle" fill="#ffdfaa" font-size="12">С</text><path d="M0 -9L8 16 0 11 -8 16Z" fill="#ecd7ad"/><path d="M0 -9L0 11 -8 16Z" fill="#b28351"/></svg></button>
 <button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button>
 <button id="turn" title="Повернуть на четверть оборота" aria-label="Повернуть">↻</button>
 <button id="pan" title="Переключить между перемещением и вращением" aria-label="Перемещать карту" aria-pressed="false">✥</button></div>
-<div id="height"><label for="cut">Срез <b id="level"></b></label><button id="down" aria-label="Уровень ниже">−</button><input id="cut" type="range" min="-24" max="193" aria-label="Высота среза, Y"><button id="up" aria-label="Уровень выше">+</button></div>
+<div id="landStatus" role="status" hidden></div><div id="landMeter" hidden><button id="landStep" aria-label="Показать шаг крупно">По шагам</button><button id="landPrev" aria-label="Шаг назад">−</button><input id="landRange" type="range" min="0" max="1" value="0" aria-label="Шаг пути из двора"><button id="landNext" aria-label="Шаг вперёд">+</button></div><div id="height"><label for="cut">Срез <b id="level"></b></label><button id="down" aria-label="Уровень ниже">−</button><input id="cut" type="range" min="-24" max="193" aria-label="Высота среза, Y"><button id="up" aria-label="Уровень выше">+</button></div>
 <p id="tip">Тяни для поворота · Shift для сдвига · Колесо для масштаба</p>
 <div id="loading" role="status">Собираю замок…</div>
 </section>
@@ -34,9 +37,10 @@
 <dialog id="about"><div class="cap"><h2>Как найти комнату</h2><button aria-label="Закрыть" data-close>×</button></div>
 <p>Выбери начало пути и комнату. «Весь путь» показывает весь переход, «К комнате» открывает ближайший срез над полом. Нажми на участок в списке, чтобы увидеть его крупнее.</p>
 <p>Золотая линия ведёт по выбранной высоте. Пунктир показывает продолжение на других уровнях. Стрелки рядом с описанием пути переключают участки пути. Y обозначает высоту ног персонажа в блоках.</p>
+<p>В «Окрестностях» выбери место в списке или нажми на подпись. «Путь из двора» показывает дорогу от Парадного двора. Пунктиром отмечены участки под крышей или кронами. Передвигай ползунок внизу, чтобы пройти по маршруту и посмотреть координаты каждого шага. «Весь замок» вернёт к комнатам.</p>
 <p>Тяни карту, чтобы повернуть её. Для сдвига включи ✥ или удерживай Shift. Колесо мыши и два пальца меняют масштаб. Кнопка «С» возвращает север наверх.</p>
 <p class="rescue79">Если не получается добраться до комнаты пешком, встань на изумрудную плиту у камина. В <a href="index.html#commands/floo%201">свитке команд</a> скопируй команду для каминной сети. Нажми T в игре, вставь команду и нажми Enter. Для поездки нужен открытый камин.</p>
 <p>Модель построена по сохранению «Нагорья» 13.8.0+pilot.6. На срезах скрыты грунт и растительность. Срез показывает пол и два блока над ним. В «Атласе мира» доступны исходные плоские планы.</p>
 <p>Путь рассчитан по блокам карты. Для отдельных подземных зон выбери точку внутри нужной зоны. Доступ к каминам и закрытым комнатам зависит от твоего прогресса.</p></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="castle-model.js?v=pilot6m80"></script><script src="castle.js?v=pilot6m80"></script></body></html>
+<script src="castle-model.js?v=pilot6m80"></script><script src="grounds.js?v=pilot6g81"></script><script src="castle.js?v=pilot6g81"></script></body></html>

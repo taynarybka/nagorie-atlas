@@ -1,0 +1,50 @@
+#landPanel,#landMeter,#landStatus{display:none}
+.outdoors #landPanel{display:flex;min-height:0;flex-direction:column;flex:1}
+.outdoors :is(#plan,.progress,#height,#more,#tip){display:none}
+.outdoors #landMeter:not([hidden]){display:flex}
+.outdoors #landStatus:not([hidden]){display:block;bottom:15%;left:50%;transform:translateX(-50%);background:var(--bar);color:var(--gold);padding:10px;border-radius:4px;pointer-events:none}
+#landHead{padding:22px 19px 16px;background:var(--silk);border-bottom:1px solid var(--line)}
+#landName{font-size:23px;margin-bottom:15px}
+#landChoice{width:100%;background:#211b1e;color:var(--ink);border:1px solid var(--line);border-radius:5px;font:inherit;padding:9px}
+#landInfo{font-size:13px;color:var(--muted);margin:12px 0;line-height:1.45}
+#landPanel .actions{gap:6px}
+#landPanel .actions button{font-size:13px;flex:auto;padding:5px}
+#landWalk{background:linear-gradient(170deg,#faf5ec,#bfb7ac);color:#271e20;border-color:#e9e1d8}
+#landList{overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+#landList button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:45px;padding:8px 19px;border-bottom:1px solid var(--line);font-size:14px}
+#landList button:hover,#landList button[aria-pressed=true]{background:#602331}
+#landList small{color:var(--gold);white-space:nowrap;margin-left:6px}
+#landFooter{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:12px;gap:6px;padding:14px}
+#landMeter{position:absolute;align-items:center;bottom:15px;left:50%;transform:translateX(-50%);gap:6px;padding:5px 9px;width:min(535px,95%);background:var(--bar);border:1px solid var(--line);border-radius:7px}
+#landStep{font-size:13px;min-width:84px;white-space:nowrap;color:var(--gold)}
+#landRange{min-width:0;flex:1;accent-color:#e6cfaa}
+#landMeter button{min-height:34px;min-width:34px}
+#landMeter button:not(#landStep){font-size:20px}
+#landPanel button[hidden]{display:none}
+@media(max-width:780px){
+ #landName,#landList{display:none}
+ #landHead{padding:10px 12px}
+ #landChoice{font-size:14px;padding:8px}
+ #landInfo{margin:7px 0;font-size:12px}
+ #landPanel .actions button{min-height:34px}
+ #landFooter{padding:9px 12px calc(9px + env(safe-area-inset-bottom));font-size:11px}
+ #landMeter{bottom:8px;gap:2px}
+ #tools button{padding:0 6px}
+}
+@media(max-width:375px),(min-width:540px) and (max-width:780px) and (max-height:575px),(min-width:781px) and (max-width:880px){
+ #tools button{font-size:11px;padding:0 5px}
+ #castle{font-size:0!important}
+ #castle:after{font-size:11px;content:'Замок'}
+ #tags{font-size:0!important}
+ #tags:after{font-size:11px;content:'Метки'}
+}
+@media(min-width:540px) and (max-width:780px) and (max-height:575px){
+ #landList{display:block}
+ #tools{left:4px}#tools button{padding:0 4px}
+ #landPanel .actions{flex-wrap:wrap}
+}
+
+#landPanel #landChoice{color-scheme:dark;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#landHead{flex-shrink:0}
+@media(min-width:781px) and (max-height:520px){#landName{display:none}#landHead{padding:10px 12px}#landInfo{margin:6px 0}}
+@media(max-width:780px){#landPanel .actions{min-height:0}#landMeter button{padding-inline:6px}}

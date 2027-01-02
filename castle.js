@@ -6,7 +6,7 @@ const zones={0:'Замок и дворы',35:'Зал карт и подземе�
 let W,H,D,frame=0,toast,mode='castle',height=253,pose={x:8260,y:131,z:-2550,s:1},yaw=.51,angle=.62;
 let tags=true,pan=false,rooms,nodes,edges,points,track=[],steps=[],start=0,goal=1001,part=0,selected=null;
 let normalView,outerView,cap=new Int16Array(N),blocks,offsets=new Uint32Array(N+1),indices=new Int32Array(N),tops=new Int16Array(N),low,high,dirty=true;
-const palette=['000000','cbb7a1','efdfc5','776b6c','43565d','7ca2ab','cea176','508984','ad4146','61805b','506d9d','d6a649','86578f','aa774f','bc9068','75462e','ffe095','d3ac74','429978','967f75','df9a43','60585a','556453','395162'];
+const palette=['000000','cbb7a1','efdfc5','776b6c','43565d','7ca2ab','cea176','508984','ad4146','61805b','506d9d','d6a649','86578f','aa774f','bc9068','75462e','ffe095','d3ac74','429978','967f75','df9a43','60585a','556453','365b74','51734b','325947','8da45e','f4efe5','e4c08e','b3a78e','816448','c5a161','d38e97'];
 const colors=palette.map(hex=>Array.from({length:156},(_,j)=>{
  const rgb=parseInt(hex,16),ch=shift=>limit(Math.round(((rgb>>shift)&255)*j/100),0,255);
  return (0xff000000|ch(0)<<16|ch(8)<<8|ch(16))>>>0
@@ -31,7 +31,7 @@ async function init(){
  const d=JSON.parse(new TextDecoder().decode(nav));
  rooms=d.rooms;nodes=d.nodes;edges=nodes.map(()=>[]);points=new Map(nodes.map((p,i)=>[p.join(),i]));
  for(let [i,j] of d.edges){edges[i].push(j);edges[j].push(i)}
- resize();readLink();$('loading').hidden=true;
+ bind81();resize();readLink();$('loading').hidden=true;
  new ResizeObserver(resize).observe($('scene'));window.addEventListener('hashchange',readLink)
 }
 function resize(){
@@ -39,9 +39,16 @@ function resize(){
  D=Math.min(devicePixelRatio||1,2,Math.sqrt(2350000/(W*H)));
  for(let c of [canvas,lines]){c.width=Math.round(W*D);c.height=Math.round(H*D)}
  if(!track.length)return;
+ if(outdoor()){fitGround(false);return}
  if(mode==='castle')overview();else if(mode==='route')whole();else if(mode==='room')roomView();else if(mode==='step')focus(part);else request()
 }
 function bbox(){
+ if(outdoor()){
+  const portrait=W<H,wide=W>450;
+  const x=portrait?8:wide?18:6,right=portrait?12:wide?58:36;
+  const top=wide?77:56,bot=view81==='walk'||view81==='step'?73:18;
+  return [x,top,W-right,H-bot]
+ }
  const x=mobile()?20:25,right=mobile()?44:62,y=mobile()?55:75,bottom=mobile()?64:102;
  return [x,y,W-right,H-bottom]
 }
@@ -57,7 +64,7 @@ function fit(path,margin,maxScale){
   l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v)
  }
  let [left,top,right,bot]=bbox(),y=path[Math.floor(path.length/2)][1];
- const scale=limit(Math.min((right-left)/(r-l+margin),(bot-top)/(b-t+margin)),.18,maxScale);
+ const scale=limit(Math.min((right-left)/(r-l+margin),(bot-top)/(b-t+margin)),outdoor()?.046:.18,maxScale);
  const u=(l+r)/2+(W-left-right)/2/scale,v=((t+b)/2+y*cs+(H-top-bot)/2/scale)/sn;
  pose={x:c*u+s*v,y,z:c*v-s*u,s:scale};request()
 }
@@ -93,7 +100,7 @@ function rebuild(){
  }
  dirty=false
 }
-function request(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!W||!H||!track.length)return;paint();overlay()})}
+function request(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!W||!H||!track.length)return;if(outdoor())groundPaint();else{paint();overlay()}})}
 function paint(){
  if(dirty)rebuild();
  const w=canvas.width,h=canvas.height,buf=ctx.createImageData(w,h),pixels=new Uint32Array(buf.data.buffer);
@@ -205,7 +212,7 @@ function stepUI(i){
  }
 }
 function setMode(m){
- mode=m;
+ mode=m;groundUI(outdoor());
  for(const [btn,key] of [['castle','castle'],['room','room'],['route','route']])$(btn).setAttribute('aria-pressed',mode===key);
  $('above').setAttribute('aria-pressed',angle>1.56);$('tags').setAttribute('aria-pressed',tags)
 }
@@ -240,6 +247,7 @@ function slice(y){
 }
 function readLink(){
  const [a,b,m,p]=location.hash.slice(1).split('/');
+ if(a==='grounds'){if(!track.length)refresh();open81(b==='all'?-1:Number(b),m,Number(p));return}
  if(rooms[a]&&rooms[b]&&rooms[a][4]===rooms[b][4]&&a!==b){start=+a;goal=+b}else{start=0;goal=1001}
  refresh();
  if(m==='room')roomView();else if(m==='route')whole();else if(m==='step'&&steps[Number(p)])focus(Number(p));else if(m==='cut'&&Number.isInteger(+p)){roomView();slice(+p)}else overview()
@@ -347,7 +355,7 @@ function overlay(){
  }
 }
 function zoom(factor,x=W/2,y=H/2){
- const n=limit(pose.s*factor,.18,58),u=(x-W/2)*(1/pose.s-1/n),v=(y-H/2)*(1/pose.s-1/n)/Math.sin(angle);
+ const n=limit(pose.s*factor,outdoor()?.046:.18,outdoor()?16:58),u=(x-W/2)*(1/pose.s-1/n),v=(y-H/2)*(1/pose.s-1/n)/Math.sin(angle);
  pose.x+=u*Math.cos(yaw)+v*Math.sin(yaw);pose.z+=v*Math.cos(yaw)-u*Math.sin(yaw);pose.s=n;request()
 }
 function rotate(dx,dy){
@@ -386,7 +394,7 @@ $('plus').onclick=()=>zoom(1.36);$('minus').onclick=()=>zoom(1/1.36);
 $('tags').onclick=()=>{tags=!tags;setMode(mode);request()};
 $('above').onclick=()=>{
  angle=angle>1.56?.76:Math.PI/2;yaw=0;setMode(mode);
- if(mode==='route')fit(track,34,13);else if(mode==='step'){const t=steps[part];fit(track.slice(t.a,t.b+1),25,18)}
+ if(outdoor())fitGround(false);else if(mode==='route')fit(track,34,13);else if(mode==='step'){const t=steps[part];fit(track.slice(t.a,t.b+1),25,18)}
  else if(mode==='castle')fit([[7985,132,-2770],[8525,132,-2330]],32,4);else request()
 };
 $('room').onclick=roomView;$('route').onclick=whole;$('castle').onclick=overview;
