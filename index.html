@@ -58,7 +58,7 @@ h2{font:400 clamp(29px,2.4vw,55px)/1.2 var(--serif);letter-spacing:-.024em}
 .under{padding:1vw 0 2.8vw}
 .folio{border-top:1px solid var(--rule);padding:1.4vw 0}
 .folio h2{font:550 clamp(25px,2vw,40px) Cormorant}
-.folio nav,footer{display:flex;gap:2vw;flex-wrap:wrap}
+.folio nav a small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:3px}.folio nav,footer{display:flex;gap:2vw;flex-wrap:wrap}
 footer{padding:2.5vw 0;border-top:1px solid var(--rule)}
 footer span{font:22px Prata;color:var(--gold)}
 [data-skin="2"]{--serif:Cormorant,serif;--ink:#faf3e6;--base:#140f10;--muted:#d0bfbb;--gold:#e0c596}
@@ -389,7 +389,9 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 <section class="under">
 <div class="folio"><h2>На карте</h2><nav id="around"></nav></div>
 <div class="folio"><h2>Записи</h2><nav id="extra"></nav></div>
-<details class="archive"><summary>Лётная практика · 13.8.0+pilot.5</summary>
+<div class="folio rescue79"><h2>Если что-то не получается</h2><nav aria-label="Помощь в игре"><a href="#commands">Открыть свиток команд ↗</a><a href="#commands/list%201">Подсказка в Лондоне</a><a href="#commands/term%2015">Вернуть палочку</a></nav></div>
+<details class="archive"><summary>Лётная практика · 13.8.0+pilot.6</summary>
+ <p>В башне директора расширили пять поворотов и поставили перила. Закрыли обрыв в сиреневой галерее. На старых картах новый мод помогает остановиться у края лестницы.</p>
  <p>Занятие по травологии проходит в оранжерее. Листва и снег меняются вместе с учебным календарём. У путника появилась подсказка, как передать вещь. Из читального зала можно спуститься на кухни.</p>
  <p>За окном экспресса. В первую поездку теперь видны поля, деревни и побережье. Золотой след в Косом переулке огибает фонари. Подсказки по пути к школе и таймер поезда подняты над чатом.</p>
  <p>Дороги и уроки. Исправили дороги в Карпатах, спуски у Шармбатона и расстановку мебели. Из спальни можно вернуться к первому уроку. Обновили подсказки для заклинаний и поездок, исправили приглашения на свидания и подсчёт очков Кубка. <a href="#new/paths">Все изменения</a></p>
@@ -409,4 +411,4 @@ footer{gap:22px;justify-content:flex-start}footer span{flex-basis:100%}
 </template><div id="shell"><header id="bar"></header><main id="stage"></main></div>
 <dialog id="finder"><div class="line"><h2>Поиск в справочнике</h2><button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button></div><input id="seek" placeholder="Команда, место, эффект или занятие" aria-label="Что найти" type="search"><div id="matches"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=field31b"></script><script src="chapters.js?v=orchard78"></script><script src="spells-index.js?v=pocket73"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=pilot69a"></script><script src="economy.js?v=roads76"></script><script src="guide.js?v=orchard78"></script><script src="report.js?v=orchard78"></script></body></html>
+<script src="formulas.js"></script><script src="materials.js"></script><script src="locations.js?v=field31b"></script><script src="chapters.js?v=stairs79"></script><script src="spells-index.js?v=stairs79"></script><script src="scroll.js?v=3601"></script><script src="prices.js?v=pilot69a"></script><script src="economy.js?v=roads76"></script><script src="guide.js?v=stairs79"></script><script src="report.js?v=stairs79"></script></body></html>
