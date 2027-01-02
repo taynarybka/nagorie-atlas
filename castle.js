@@ -178,6 +178,14 @@ function directions(path){
   }
   list.push({...r})
  }
+ for(let i=0;i<list.length-1;){
+  const a=list[i],b=list[i+1],c=list[i+2];
+  if(a.up&&c&&a.up===c.up&&!b.up&&b.b-b.a<=3&&![a.d,c.d].includes('по лестнице')){
+   a.b=c.b;a.d='по ступеням';list.splice(i+1,2);continue;
+  }
+  if(!a.up&&!b.up&&b.b-a.a<=5){a.b=b.b;a.d='по золотой линии';list.splice(i+1,1);continue}
+  i++;
+ }
  for(const s of list){
   const a=path[s.a],b=path[s.b];
   s.text=s.up?(s.up>0?'Подъём ':'Спуск ')+s.d+' до Y '+b[1]:(s.b-s.a)+' бл. '+s.d;
@@ -220,10 +228,11 @@ function remember(){
  const h='#'+start+'/'+goal+'/'+mode+(mode==='step'?'/'+part:mode==='cut'?'/'+height:'');
  if(h!==location.hash)history.replaceState(null,'',h)
 }
+function fitCastle(){ fit([[7989,82,-2430],[8100,190,-2758],[8488,181,-2740],[8500,220,-2550],[8500,60,-2350],[8260,94,-2340],[8060,190,-2550]],mobile()?26:66,3.8);}
 function overview(){
  yaw=.49;angle=.60;setMode('castle');cut(253);
  document.title='Хогвартс в 3D — комнаты, этажи и окрестности | Нагорье';
- fit([[7989,82,-2430],[8100,190,-2758],[8488,181,-2740],[8500,220,-2550],[8500,60,-2350],[8260,94,-2340],[8060,190,-2550]],mobile()?26:66,3.8);
+ fitCastle();
  stepUI(0);remember()
 }
 function whole(){
@@ -306,7 +315,7 @@ function overlay(){
   pen.stroke()
  }
  if(!full){
-  pen.setLineDash([5,6]);draw('#211419c4',5,false);draw('#fff6dcc9',2,false);pen.setLineDash([]);
+  pen.globalAlpha=isStep?.25:1;pen.setLineDash([5,6]);draw('#211419c4',5,false);draw('#fff6dcc9',2,false);pen.setLineDash([]);pen.globalAlpha=1;
   draw('#461807f0',8,true);draw('#ed8f22',5,true);draw('#ffe89a',2,true)
  }
  const reserved=[],small=mobile(),left=4,right=W-(small?48:64),top=small?50:70,bottom=H-(small?56:98);
@@ -390,7 +399,10 @@ for(const el of document.querySelectorAll('#stairs84 [data-path]'))el.onclick=()
 $('swap').onclick=()=>{[start,goal]=[goal,start];refresh();whole()};
 $('filter').oninput=optionFilter;
 $('filter').onkeydown=e=>{if(e.key==='Enter')$('choices').querySelector('button')?.click()};
-$('turn').onclick=()=>rotate(Math.PI/.018,0);
+$('turn').onclick=()=>{
+ rotate(Math.PI/.018,0);
+ if(outdoor())fitGround(false);else if(mode==='castle')fitCastle();else if(mode==='route')fit(track,34,13);else if(mode==='step'){const t=steps[part];fit(track.slice(t.a,t.b+1),25,18)}
+};
 $('pan').onclick=()=>{pan=!pan;$('pan').setAttribute('aria-pressed',pan);inform(pan?'Тяни, чтобы сдвинуть карту':'Тяни, чтобы повернуть замок')};
 $('north').onclick=()=>{yaw=0;request()};
 $('plus').onclick=()=>zoom(1.36);$('minus').onclick=()=>zoom(1/1.36);
