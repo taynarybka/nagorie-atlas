@@ -2,7 +2,7 @@
 const $=q=>document.getElementById(q),canvas=$('model'),ctx=canvas.getContext('2d'),lines=$('lines'),pen=lines.getContext('2d');
 const NX=608,NZ=528,N=NX*NZ,OX=7968,OZ=-2816;
 const limit=(v,a,b)=>Math.max(a,Math.min(v,b)),mobile=()=>innerWidth<=780;
-const zones={0:'Замок и дворы',35:'Зал карт и подземелья',60:'Клубы под школой',201:'Западные залы'};
+const zones={0:'Весь замок'};
 let W,H,D,frame=0,toast,mode='castle',height=253,pose={x:8260,y:131,z:-2550,s:1},yaw=.51,angle=.62;
 let tags=true,pan=false,rooms,nodes,edges,points,track=[],steps=[],start=0,goal=1001,part=0,selected=null;
 let normalView,outerView,cap=new Int16Array(N),blocks,offsets=new Uint32Array(N+1),indices=new Int32Array(N),tops=new Int16Array(N),low,high,dirty=true;
@@ -253,15 +253,11 @@ function readLink(){
  if(m==='room')roomView();else if(m==='route')whole();else if(m==='step'&&steps[Number(p)])focus(Number(p));else if(m==='cut'&&Number.isInteger(+p)){roomView();slice(+p)}else overview()
 }
 function choose(id,from=false){
- const r=rooms[id],group=r[4];
+
  if(from){
   if(id===goal){[start,goal]=[goal,start]}else start=id
  }else{
-  if(group!==rooms[start][4]){
-   start={0:0,35:35,60:361,201:213}[group];
-   if(id===start)start={0:39,35:119,60:60,201:275}[group];
-   inform('Отдельная зона · путь от точки «'+rooms[start][0]+'»')
-  }else if(id===start){start=goal}
+  if(id===start){start=goal}
   goal=id
  }
  refresh();whole()
@@ -270,7 +266,7 @@ function optionFilter(){
  const norm=s=>s.toLowerCase().replaceAll('ё','е').trim();
  const q=norm($('filter').value),container=$('choices'),source=selected==='from';container.replaceChildren();
  const current=rooms[goal][4];
- const alias={1004:'огород ростки посадка урожай теплица',1005:'мост стекло переход',96:'совятня',1002:'совятня почтмейстер заказ доставка',1001:'распределение шляпа',76:'зелья зельеварение',128:'невилл',95:'больничное крыло',74:'заклинания',0:'вход',86:'библиотека',35:'карта',13:'пристань'};
+ const alias={1400:'клубы центральный зал',1401:'клубы зал под школой',1402:'башня фамильяров',1403:'западные залы склеп',1404:'слизерин подземелья',1405:'зал карт выручай-комната',1004:'огород ростки посадка урожай теплица',1005:'мост стекло переход',96:'совятня',1002:'совятня почтмейстер заказ доставка',1001:'распределение шляпа',76:'зелья зельеварение',128:'невилл',95:'больничное крыло',74:'заклинания',0:'вход',86:'библиотека',35:'карта',13:'пристань'};
  for(let group of [current,...Object.keys(zones).map(Number).filter(x=>x!==current)]){
   if(source&&group!==current)continue;
   const ids=Object.keys(rooms).map(Number).filter(id=>{
@@ -285,7 +281,7 @@ function optionFilter(){
    el.onclick=()=>{$('picker').close();choose(i,source)};container.append(el)
   }
  }
- if(!container.children.length)container.textContent='Такой точки в этой зоне нет. Попробуй другое название.';
+ if(!container.children.length)container.textContent='Точка не найдена. Попробуй другое название.';
  container.scrollTop=0
 }
 function picker(k){
@@ -384,6 +380,12 @@ canvas.onkeydown=e=>{
  let action={ArrowUp:()=>rotate(0,15),ArrowDown:()=>rotate(0,-15),ArrowRight:()=>rotate(14,0),ArrowLeft:()=>rotate(-14,0),'+':()=>zoom(1.3),'=':()=>zoom(1.3),'-':()=>zoom(1/1.3)}[e.key];if(action){e.preventDefault();action()}
 };
 $('from').onclick=()=>picker('from');$('to').onclick=()=>picker('to');
+$('passages').onclick=()=>$('stairs84').showModal();
+for(const el of document.querySelectorAll('#stairs84 [data-path]'))el.onclick=()=>{
+ $('stairs84').close();
+ [start,goal]=el.dataset.path.split('/').map(Number);
+ refresh();whole()
+};
 $('swap').onclick=()=>{[start,goal]=[goal,start];refresh();whole()};
 $('filter').oninput=optionFilter;
 $('filter').onkeydown=e=>{if(e.key==='Enter')$('choices').querySelector('button')?.click()};

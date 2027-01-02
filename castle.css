@@ -105,3 +105,16 @@ aside{flex:none;border:0;border-top:1px solid var(--line)}
 
 #tip{width:fit-content;max-width:95%;left:50%;transform:translateX(-50%);background:#191518de;color:#f7ecdb;padding:3px 8px;border-radius:4px;bottom:8px}
 @media(min-width:781px) and (max-height:505px){:root{--head:46px}h1{font-size:20px}#tip{display:none}#height{bottom:8px}#controls{top:12px}#controls button{height:35px}#plan{padding:7px 12px}.points{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center}#from,#to{min-width:0;background:none;border:0;padding:2px;min-height:44px;font-size:14px}#to{padding-left:9px}.points span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#swap{position:static;width:30px;height:30px;transform:rotate(90deg)}.actions button{min-height:34px;font-size:14px}#stephead{padding:1px 14px}#more{padding:5px 10px}#steps button{padding:6px 12px}}
+#passages{font:inherit;padding:0 6px}
+#stairs84{width:min(490px,94vw);max-height:88dvh;overflow:auto}
+#stairs84 p{font-size:14px;line-height:1.55;color:var(--muted);margin:14px 0}
+#stairs84 [data-path]{width:100%;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;text-align:left;white-space:normal;padding:16px 12px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+#stairs84 [data-path]:is(:focus-visible,:hover){background:#b3c9e914}
+#stairs84 [data-path] b{font:17px Prata,serif;color:#e3b18d}
+#stairs84 [data-path="1003/258"] b{color:#d1b9ec}
+#stairs84 [data-path="93/35"] b{color:#9ed7d0}
+#stairs84 [data-path] span{grid-row:2;grid-column:1/-1;font:14px/1.5 Onest,sans-serif}
+#stairs84 small{color:var(--muted);font-size:12px}
+@media(max-width:550px){header .back span,h1 small{display:none}header{padding:0 9px}#passages{font-size:13px}#stairs84 [data-path]{padding:12px 4px}#stairs84 [data-path] b{font-size:15px}}
+@media(max-width:370px){#stairs84 small{display:none}}
+@media(max-width:550px){header h1{position:static;transform:none;margin-right:auto;margin-left:10px;font-size:18px}#stairs84 a{text-decoration:underline;text-underline-offset:3px}}

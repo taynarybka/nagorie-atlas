@@ -1,10 +1,10 @@
 <!doctype html><html data-edition="castle" lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Хогвартс в 3D · Нагорье</title>
-<link rel="icon" href="seal.svg"><link rel="stylesheet" href="castle.css?v=2"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=roads76"><link rel="stylesheet" href="grounds.css?v=pilot6g81"></head>
+<link rel="icon" href="seal.svg"><link rel="stylesheet" href="castle.css?v=passes84"><meta name="theme-color" content="#140f10"><link rel="stylesheet" href="silver.css?v=roads76"><link rel="stylesheet" href="grounds.css?v=pilot6g81"></head>
 <body>
 <header><a href="atlas.html" class="back">← <span>Атлас мира</span></a><h1>Хогвартс <small>3D</small></h1>
-<div><button id="help" aria-label="Как пользоваться картой">?</button><button id="share" aria-label="Скопировать ссылку на маршрут"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M10 14l4-4M7 11l-2 2a4.25 4.25 0 006 6l3-3M17 13l2-2a4.25 4.25 0 00-6-6l-3 3"/></svg><span>Поделиться</span></button></div></header>
+<div><button id="passages" aria-haspopup="dialog">Проходы</button><button id="help" aria-label="Как пользоваться картой">?</button><button id="share" aria-label="Скопировать ссылку на маршрут"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M10 14l4-4M7 11l-2 2a4.25 4.25 0 006 6l3-3M17 13l2-2a4.25 4.25 0 00-6-6l-3 3"/></svg><span>Поделиться</span></button></div></header>
 <main><aside>
 <div id="plan"><h2>Путь по замку</h2>
 <div class="points"><button id="from" aria-haspopup="dialog"><small>Откуда</small><span>Парадный двор</span></button>
@@ -34,6 +34,12 @@
 </main>
 <dialog id="picker"><div class="cap"><h2 id="picktitle">Куда идти</h2><button aria-label="Закрыть" data-close>×</button></div>
 <input id="filter" type="search" placeholder="Название, факультет или номер камина" aria-label="Поиск комнаты" autocomplete="off"><div id="choices"></div></dialog>
+<dialog id="stairs84" aria-labelledby="passTitle"><div class="cap"><h2 id="passTitle">Проходы под замком</h2><button aria-label="Закрыть" data-close>×</button></div>
+<p>Выбери путь вниз. Для подъёма нажми ⇅ между названиями комнат.</p>
+<button data-path="39/361"><b>Медная лестница</b><span>Центральный зал → Зал под школой и клубы</span><small>Y 113 → 16</small></button>
+<button data-path="1003/258"><b>Аметистовая лестница</b><span>Башня фамильяров → Склеп основателей и западные залы</span><small>Y 82 → 23</small></button>
+<button data-path="93/35"><b>Бирюзовая лестница</b><span>Слизерин → Выручай-комната → Зал карт</span><small>Y 29 → −24</small></button>
+<p>Лестницы есть в мире «Три прохода». <a href="index.html#new/setup">Как установить</a></p></dialog>
 <dialog id="about"><div class="cap"><h2>Как найти комнату</h2><button aria-label="Закрыть" data-close>×</button></div>
 <p>Выбери начало пути и комнату. «Весь путь» показывает весь переход, «К комнате» открывает ближайший срез над полом. Нажми на участок в списке, чтобы увидеть его крупнее.</p>
 <p>Золотая линия ведёт по выбранной высоте. Пунктир показывает продолжение на других уровнях. Стрелки рядом с описанием пути переключают участки пути. Y обозначает высоту ног персонажа в блоках.</p>
@@ -41,6 +47,6 @@
 <p>Тяни карту, чтобы повернуть её. Для сдвига включи ✥ или удерживай Shift. Колесо мыши и два пальца меняют масштаб. Кнопка «С» возвращает север наверх.</p>
 <p class="rescue79">Если не получается добраться до комнаты пешком, встань на изумрудную плиту у камина. В <a href="index.html#commands/floo%201">свитке команд</a> скопируй команду для каминной сети. Нажми T в игре, вставь команду и нажми Enter. Для поездки нужен открытый камин.</p>
 <p>Модель построена по сохранению «Нагорья» 13.8.0+pilot.7. На срезах скрыты грунт и растительность. Срез показывает пол и два блока над ним. В «Атласе мира» доступны исходные плоские планы.</p>
-<p>Путь рассчитан по блокам карты. Для отдельных подземных зон выбери точку внутри нужной зоны. Доступ к каминам и закрытым комнатам зависит от твоего прогресса.</p></dialog>
+<p>Путь рассчитан по блокам карты. Выбери «Проходы», чтобы найти лестницы под замком. Доступ к каминам и закрытым комнатам зависит от твоего прогресса.</p></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="castle-model.js?v=dorm83"></script><script src="grounds.js?v=pilot6g81"></script><script src="castle.js?v=pilot6g81"></script></body></html>
+<script src="castle-model.js?v=passes84"></script><script src="grounds.js?v=pilot6g81"></script><script src="castle.js?v=passes84"></script></body></html>
