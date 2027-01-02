@@ -125,8 +125,17 @@ function newspaper(shadow){
  };
 }
 let stopPaper;
+// Keep the initial HTML readable before JS, and reuse it in the interactive edition.
+{
+ const frontPage=document.getElementById('frontPage');
+ const coverTemplate=document.getElementById('cover').content;
+ if(frontPage){
+  coverTemplate.querySelector('[data-press-slot]').replaceWith(frontPage.querySelector('#world').cloneNode(true));
+  coverTemplate.querySelector('[data-about-slot]').replaceWith(frontPage.querySelector('.firstLetter').cloneNode(true));
+ }
+}
 function home(){
- document.title='Нагорье · Полевой справочник';
+ document.title='Нагорье — карта и мод Хогвартса для Minecraft | Ежедневный пророк';
  bar.replaceChildren();delete bar.parentElement.dataset.chapter;
  const cover=document.createElement('div');
  stage.replaceChildren(cover);

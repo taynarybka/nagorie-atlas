@@ -198,7 +198,7 @@ function refresh(){
   b.children[1].textContent=s.text;b.children[2].textContent=xyz(track[s.a]);
   b.title='Показать участок '+(i+1)+' из '+steps.length;b.onclick=()=>focus(i);stepsUI.append(b);
  });
- stepUI(0);stepsUI.scrollTop=0;document.title=name+' · Хогвартс в 3D'
+ stepUI(0);stepsUI.scrollTop=0;document.title=name+' · Хогвартс в 3D | Нагорье'
 }
 function stepUI(i){
  part=i;$('prev').disabled=i===0&&mode==='step';$('next').disabled=i===steps.length-1;
@@ -222,6 +222,7 @@ function remember(){
 }
 function overview(){
  yaw=.49;angle=.60;setMode('castle');cut(253);
+ document.title='Хогвартс в 3D — комнаты, этажи и окрестности | Нагорье';
  fit([[7989,82,-2430],[8100,190,-2758],[8488,181,-2740],[8500,220,-2550],[8500,60,-2350],[8260,94,-2340],[8060,190,-2550]],mobile()?26:66,3.8);
  stepUI(0);remember()
 }
