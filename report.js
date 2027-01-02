@@ -3,7 +3,7 @@
  d.id='issue69';
  d.setAttribute('aria-labelledby','issue-title');
  d.innerHTML=`<form>
- <div><small>НАГОРЬЕ · 13.8.0+pilot.8</small><button type="button" aria-label="Закрыть" data-close>×</button></div>
+ <div><small>НАГОРЬЕ · 13.8.0+pilot.8.1</small><button type="button" aria-label="Закрыть" data-close>×</button></div>
  <h2 id="issue-title">Сообщить об ошибке</h2>
  <label>Место или координаты <input name="where" maxlength="160" placeholder="Например, Большой зал, у камина"></label>
  <label>Что произошло? <textarea required name="what" maxlength="2600" rows="4" placeholder="Что ты делала, чего ожидала и что увидела в игре?"></textarea></label>
@@ -26,7 +26,7 @@
  const form=d.querySelector('form'),out=form.querySelector('output'),picture=form.elements.picture;
  document.addEventListener('click',ev=>{if(ev.composedPath().some(x=>x.dataset?.report69!==undefined)){ev.preventDefault();out.textContent='';d.showModal();}});
  d.querySelector('[data-close]').onclick=()=>d.close();
- const summary=()=>['Нагорье · 13.8.0+pilot.8','Minecraft Java 26.4.1',form.elements.where.value.trim(),form.elements.what.value.trim()].filter(Boolean).join('\n\n');
+ const summary=()=>['Нагорье · 13.8.0+pilot.8.1','Minecraft Java 26.4.1',form.elements.where.value.trim(),form.elements.what.value.trim()].filter(Boolean).join('\n\n');
  form.elements.what.oninput=()=>form.elements.what.setCustomValidity('');
  function valid(){
   if(!form.elements.what.value.trim())form.elements.what.setCustomValidity('Опиши, что произошло.');

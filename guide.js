@@ -263,12 +263,13 @@ function installation(e){
  <p>Убедись, что на компьютере установлена Java Edition. На телефоне и в Bedrock Edition «Нагорье» не запустится.</p>
  <p>Чтобы начать с первого задания, скачай <strong>оба файла</strong>. Мод добавляет магию, персонажей и задания. Мир — готовая карта с началом истории в Лондоне.</p>
  <div class="game-files" role="group" aria-label="Скачать Нагорье">
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot8-live-26.4.1/Nagorie-Pilot.jar" download="Nagorie-Pilot.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 22,8 МБ</span></a>
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot8-live-26.4.1/Nagorie-Pilot-26.4.1.zip" download="Nagorie-Pilot-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot8-1-live-26.4.1/Nagorie-Pilot.jar" download="Nagorie-Pilot.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 22,8 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot8-1-live-26.4.1/Nagorie-Pilot-26.4.1.zip" download="Nagorie-Pilot-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
  </div>
  <details><summary>Уже играю и хочу сохранить прогресс</summary>
  <p>Закрой игру. В папке <code>saves</code> найди свой мир и скопируй всю его папку в безопасное место, например в «Документы».</p>
  <p>Скачай мод. Перенеси старый файл «Нагорья» из <code>mods</code> в другую папку и положи в <code>mods</code> новый <code>Nagorie-Pilot.jar</code>. Оставь только одну версию мода.</p>
+ <p><strong>Уже установлен «Живой мир» (pilot.8)?</strong> Достаточно заменить мод. Сохранение и карта останутся прежними.</p>
  <p><strong>У тебя выпуск «Три прохода» (pilot.7)?</strong> Если хочешь сохранить дом, вещи и задания, открой <a href="update.html">перенос сохранения в «Живой мир»</a> в Chrome или Edge на компьютере. Для переноса достаточно нового мода. Большой архив мира скачивать не нужно.</p>
  <p>Выбери папку своего мира и рядом с ней пустую папку для результата. Перенос обновит задания и только те участки карты, которые совпадают с исходными. Иногда даже посещённый участок уже отличается. В новой копии проверь дом и инвентарь, прежде чем продолжать игру.</p>
  <p><strong>Версия старше или неизвестна?</strong> Автоматический перенос рассчитан на pilot.7. Сохрани старую сборку вместе с её модом. Чтобы начать заново со всеми изменениями карты, установи новую версию в отдельной папке игры по инструкции ниже.</p>

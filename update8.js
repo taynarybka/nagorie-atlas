@@ -96,7 +96,7 @@ if(typeof document!=='undefined'){
    if(await src.requestPermission({mode:'read'})!=='granted'||await dest.requestPermission({mode:'readwrite'})!=='granted')throw Error('Нет доступа к папкам.');
    const response=await fetch('pilot8.json');if(!response.ok)throw Error('Не удалось скачать обновление.');
    const stats=await updateWorld(src,dest,await response.json(),c=>show('Скопировано '+Math.round(c.bytes/1048576)+' МБ. Проверено файлов — '+c.files+'. Не закрывай страницу.'));
-   show('Готово. Новая папка «'+dest.name+'». Обновлено участков — '+stats.patched+'. Оставлено без изменений — '+stats.kept+'. Установи мод pilot.8. В списке миров выбери копию по имени папки под названием игры.');
+   show('Готово. Новая папка «'+dest.name+'». Обновлено участков — '+stats.patched+'. Оставлено без изменений — '+stats.kept+'. Установи мод pilot.8.1. В списке миров выбери копию по имени папки под названием игры.');
   }catch(e){show('Обновление остановлено. '+(e.name==='NotFoundError'?'В выбранной папке нет нужных файлов «Нагорья».':e.message)+' Исходное сохранение не изменено. Для повтора выбери новую пустую папку.');el('control').disabled=false}
   finally{busy=false}
  };
