@@ -212,7 +212,7 @@ if(typeof document!=='undefined'){
    show('Загружаю список изменений…');
    if(!doc){const response=await fetch('merge94.json?v=94');require94(response.ok,'Не удалось получить обновление.');doc=await response.json()}
    info=await inspect94(source,doc,show);
-   if(info.profile.map===-1){show('В этом мире уже установлены задания «Живого мира». Для pilot.8 и pilot.8.1 достаточно установить мод pilot.8.2.');return}
+   if(info.profile.map===-1){show('В этом мире уже установлены задания «Живого мира». Для pilot.8, pilot.8.1 и pilot.8.2 достаточно установить мод pilot.8.3.');return}
    el('summary').hidden=false;el('summary').textContent=info.profile.name+' · размер '+mb94(info.size)+'. Для двух копий оставь на диске не менее '+Math.ceil(info.size*2.15/1073741824+.25)+' ГБ.';
    el('to').disabled=false;show('Выпуск определён. Теперь выбери папку на один уровень выше.')
   }catch(e){fail(e)}finally{lock(false)}
