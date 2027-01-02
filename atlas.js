@@ -383,7 +383,7 @@ function draw(){
   
   let [x,y]=project(i*512,j*512),[a,b]=project(i*512+512,j*512+512);if(x>W||y>H||a<0||b<0)continue;
   let key=i+'_'+j,img=imgs.get(key);visibleTiles.add(key);
-  if(!img){img=new Image();img.onload=render;img.src='tiles/'+key+'.webp?v=live92';imgs.set(key,img);}
+  if(!img){img=new Image();img.onload=render;img.src='tiles/'+key+'.webp?v=stairs99';imgs.set(key,img);}
   if(img.complete&&img.naturalWidth){let u=Math.round(x*dpr)/dpr,v=Math.round(y*dpr)/dpr;ctx.drawImage(img,u,v,Math.round(a*dpr)/dpr-u,Math.round(b*dpr)/dpr-v)}
  }
  if(imgs.size>180)for(const key of imgs.keys()){
@@ -627,7 +627,7 @@ function cutAt(i,mode=''){
  for(const b of view29.querySelectorAll('[data-mode29]'))b.setAttribute('aria-pressed',String(b.dataset.mode29===mode));
  region=areaAt({id:a.id,x:a.x+a.w/2,z:a.z+a.h/2});$('#areas span').textContent=areas[region][0];
  const img=new Image();cutImg=img;img.onload=render;img.onerror=()=>notice('Не удалось загрузить срез. Открой его ещё раз.');
- img.src='floors/'+a.slug+mode+'.png?v=live92';
+ img.src='floors/'+a.slug+mode+'.png?v=stairs99';
  history.replaceState(null,'','#slice/'+a.slug);placeCut()
 }
 function showCut(){
