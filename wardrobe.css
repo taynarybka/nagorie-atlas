@@ -3,6 +3,10 @@
 #shell #paper .wardrobe h3{margin:8px 0 12px;outline:none}
 #shell #paper .outfit-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 2.4%;margin:24px 0 14px}
 #shell #paper .wardrobe figure{display:flex;flex-direction:column;align-items:stretch;min-width:0;margin:0;padding:0;text-align:center}
+.outfit-elara{--light:#356557}
+.outfit-rowan{--light:#802f3c}
+.outfit-vesper{--light:#554883}
+.outfit-hazel{--light:#774c33}
 .outfit-astra{--light:#535271}
 .outfit-pilot{--light:#795038}
 .outfit-melissa{--light:#3a6056}
