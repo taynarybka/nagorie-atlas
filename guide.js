@@ -212,6 +212,33 @@ function mount(){
  list();$('#list .active')?.scrollIntoView({block:'nearest'})
 }
 function coords(xyz){return xyz?`<button class="coords" data-xyz="${xyz.join(' ')}" title="Скопировать координаты">${icon('copy')} ${xyz.map((v,i)=>'XYZ'[i]+' '+v).join('　')}</button>`:''}
+function playerSkins(){
+ const styles=[
+  ['astra','Астрономка','Серебряная коса, синяя мантия и звезда на рукаве'],
+  ['pilot','Пилот','Медные очки, красный шарф и кожаная куртка с крыльями на спине'],
+  ['melissa','Травница','Ромашка в волосах, зелёный сарафан и поясная сумка'],
+  ['raven','Чародей','Тёмная чёлка, винный сюртук и серебряная вышивка на спине']
+ ];
+ return `<section class="wardrobe" aria-labelledby="outfits">
+ <h3 id="outfits" tabindex="-1">Скины для игрока</h3>
+ <p>Можно оставить свой скин или скачать любой из четырёх. Нажми на фигурку, чтобы увидеть её со спины.</p>
+ <div class="outfit-row">${styles.map(([id,name,desc])=>`
+  <figure class="outfit-${id}">
+   <button type="button" class="outfit-turn" aria-label="${name}. Показать со спины" aria-pressed="false" title="Повернуть">
+    <img src="skins/${id}-front.png" width="240" height="368" alt="${desc}">
+    <img src="skins/${id}-back.png" width="240" height="368" alt="${name} со спины">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5a8 8 0 1 1-3.8 9M3 3v6h6M3.3 8a9 9 0 0 1 6-4"/></svg>
+   </button>
+   <figcaption>${name}</figcaption>
+   <a class="outfit-dl" download="Nagorie-${id}.png" href="skins/${id}.png" aria-label="${name}. Скачать скин PNG"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Скачать</a>
+  </figure>`).join('')}</div>
+ <p class="outfit-spec">PNG · 64 × 64 · Классическая модель с широкими руками</p>
+ <details><summary>Как надеть скин</summary>
+ <p>Скачай PNG под выбранной фигуркой. Файл выглядит как развёртка персонажа. Так и должно быть.</p>
+ <p>В Minecraft Launcher открой Java Edition → «Скины» → «Новый скин». Выбери скачанный PNG и модель Classic (широкие руки). Нажми «Сохранить и использовать».</p>
+ <p>Если используешь другой лаунчер, загрузи PNG в разделе скинов своего профиля. Оставь включёнными второй слой головы, куртку, рукава и штанины, чтобы видеть все детали.</p></details>
+ </section>`;
+}
 function installation(e){
  const folders=`<details><summary>Где папка игры?</summary>
  <p>В Minecraft Launcher открой «Установки» и нажми значок папки у профиля Fabric. В другом лаунчере выбери папку конкретной сборки.</p>
@@ -230,6 +257,7 @@ function installation(e){
   <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot2-26.4.1/Nagorie-Pilot.jar" download="Nagorie-Pilot.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 22,7 МБ</span></a>
   <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot2-26.4.1/Nagorie-Pilot-26.4.1.zip" download="Nagorie-Pilot-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
  </div>
+ <button type="button" class="outfit-link" data-act="outfits">Выбрать скин для игрока ↓</button>
  <p>Версия мода <code>13.8.0+pilot.2</code>. Для новой игры скачай оба файла. Мир «Лётная практика» начинается с первого задания в Лондоне. Если уже играешь в «Лётную практику», сохрани копию мира и замени только файл мода в папке <code>mods</code>. Карта осталась прежней. Если подключаешься к друзьям, тебе нужен только мод.</p><p>Баланс кошелька виден только в личном инвентаре. По умолчанию он открывается клавишей E (У).</p><p><a href="#new/paths">Что изменилось в «Лётной практике» →</a></p><p><button class="issue-link69" type="button" data-report69>Сообщить об ошибке</button></p>
  <details><summary>Что изменилось и как сохранить прогресс?</summary><p>Обновлены встречи с героями, условия учебных заданий, сохранение сумок и размещение жителей. В меню компании видны текущие занятия. Открой карточку знакомства и нажми «Вести к цели». В первом уроке доступны проходы между залами. В расследованиях ответы на загадки выбирают в журнале. Справочник открывается через K → Мои задания → Первые шаги и помощь.</p><p>Если играешь в прежнем мире, закрой игру и сделай копию своей папки сохранения. Замени только мод, оставь в mods один файл Нагорья. Замена мода сохранит прежний рельеф, постройки и команды мира. Для всех изменений карты начни отдельную игру из нового архива. Новый архив мира предназначен для старта с первого задания. Не распаковывай его поверх своего сохранения.</p><p>Для совместной игры обновите мод и на сервере, и у каждого участника.</p></details>
  <h3>Первый запуск</h3><ol>${steps}</ol>
@@ -238,6 +266,7 @@ function installation(e){
  <details><summary>Как играть с друзьями</summary><p>У каждого игрока своя учётная запись. Установите одинаковые версии игры, Fabric и мода. Мир распаковывает только ведущий или администратор сервера. После входа <a href="#new/duo">соберите компанию до восьми человек</a>.</p>
  <p><strong>В одной сети.</strong> Ведущий открывает мир, нажимает Esc → «Открыть для сети» и остаётся в игре. Гость выбирает «Сетевая игра». Если мир не появился, в «Прямом подключении» укажи локальный адрес ведущего и порт из игрового чата через двоеточие.</p>
  <p><strong>В разных сетях.</strong> Для закрытого сервера Fabric нужен тот же мод. Перенеси распакованный мир в папку сервера и задай <code>level-name=Nagorie-Pilot-26.4.1</code> в <code>server.properties</code>. Включи проверку учётных записей и белый список.</p></details>
+ ${playerSkins()}
  </div>`;
 }
 function related61(e){
@@ -442,7 +471,15 @@ document.addEventListener('click',async ev=>{
  if(d.mode){reset();mode=d.mode;cur=null;mount();history.replaceState(null,'','#brew/'+cur.id);return}
  if(d.xyz){try{await navigator.clipboard.writeText(d.xyz);say(d.xyz.startsWith('/')?'Команда скопирована':'Координаты скопированы')}catch{say(d.xyz)}return}
  if(d.status!==undefined){changeMark(+d.status);return}
+ if(b.classList.contains('outfit-turn')){
+  b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));return
+ }
  switch(d.act){
+ case 'outfits':{
+  const header=document.getElementById('outfits');
+  if(header){header.focus({preventScroll:true});header.closest('.wardrobe').scrollIntoView({block:'start'})}
+  break;
+ }
  case 'search':openSearch();break;
  case 'browse':document.body.classList.add('browsing');break;
  case 'clock':timeEnd=Date.now()+cur.time*1000;clearInterval(timerId);timerId=setInterval(timerDraw,200);timerDraw();break;
