@@ -1,10 +1,40 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><title>Обновление сохранения · Нагорье</title>
-<style>@font-face{font-family:Prata;src:url('Prata-Regular.ttf')}@font-face{font-family:Onest;src:url('Onest.ttf')}body{background:#151012;color:#eee5df;font:17px/1.6 Onest,sans-serif;margin:0 auto;padding:5vh 6vw;max-width:680px}a,small,code{color:#eccb9c}h1{font:400 clamp(27px,4vw,40px)/1.3 Prata,serif}fieldset{border:0;padding:0;margin:1.6rem 0}button{font:inherit;text-align:left;display:block;width:100%;margin-top:14px;padding:12px 16px;color:#271a19;background:linear-gradient(110deg,#ede9e2,#beb7b1);border:1px solid #fff9;border-radius:3px;cursor:pointer}button:disabled,fieldset:disabled{opacity:.62;cursor:default}#go{background:#692731;color:#fff4e7;text-align:center}output{color:#f1ce95}span{overflow-wrap:anywhere;display:block;color:#533941;font-size:14px}</style></head>
-<body><a href="./#new/setup">← Как установить «Нагорье»</a><h1>Обновить свою карту</h1>
-<small>«Три прохода» → «Живой мир» · Java Edition 26.4.1</small>
-<p>Закрой игру. В <code>saves</code> создай рядом со своим миром пустую папку, например <code>Nagorie-Live</code>. Оставь на диске место для второй копии мира.</p>
-<p>Браузер создаст копию на твоём компьютере. Исходный мир останется на месте. Постройки, сундуки, вещи и прогресс игрока копируются вместе с миром.</p>
-<p>Новая карта применяется только к участкам 16 × 16 блоков, которые полностью совпадают с исходными. Игра меняет данные даже при посещении, поэтому часть правок карты может пропуститься. У таких мест используй «Действия рядом» в гримуаре.</p>
-<fieldset id="control"><button id="from">1. Выбрать папку своего мира<span id="fromName">В ней должен лежать level.dat</span></button><button id="to">2. Выбрать пустую папку для копии<span id="toName">Понадобится разрешение на запись в эту папку</span></button><button id="go" disabled>Обновить копию</button></fieldset>
-<output id="status" aria-live="polite">Сохранение остаётся на компьютере. Для копирования используй Chrome или Edge.</output>
-<script src="update8.js?v=live93"></script></body></html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><title>Как обновить мир и сохранить дом · Нагорье</title>
+<style>
+@font-face{font-family:Prata;src:url('Prata-Regular.ttf')}@font-face{font-family:Onest;src:url('Onest.ttf')}
+*{box-sizing:border-box}body{margin:0;color:#e5e2e0;background:radial-gradient(ellipse at 75% 4%,#30262b,transparent 34rem),#121215;font:16px/1.58 Onest,sans-serif}
+main{width:min(100% - 44px,820px);margin:0 auto 6rem}nav,header,details{border-bottom:1px solid #494349}nav{padding:24px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}nav span,small{color:#d5c6ad;font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+a{color:#f3dcc3;text-underline-offset:4px}h1,h2{font:400 clamp(29px,5.4vw,47px)/1.22 Prata,serif;color:#f5f2ee;letter-spacing:-.02em;margin:.4em 0}h2{font-size:25px}header{padding:38px 0 18px}p{max-width:70ch}code,pre,output{overflow-wrap:anywhere;white-space:pre-wrap}code{color:#e9ceb5;font-size:.94em}
+fieldset{border:0;min-width:0;margin:0;padding:16px 0 0}button,input{font:inherit}button{background:linear-gradient(112deg,#9e9c9b,#e6e2d9 22%,#bbb9ba 74%,#e0dcd7);border:1px solid #f8f6f1a8;border-radius:3px;box-shadow:inset 0 0 0 3px #35313424;color:#201d22;display:block;width:100%;text-align:left;padding:14px 20px;cursor:pointer;margin:12px 0;font-weight:600}button span{display:block;font-size:.87em;font-weight:400;overflow-wrap:anywhere}button:disabled,fieldset:disabled{opacity:.55;cursor:default}
+#go{background:#662832;color:#fff4e8;border-color:#a27272;text-align:center;margin:24px 0 0}button:enabled:hover{filter:brightness(1.09)}:focus-visible{outline:2px solid #efc791;outline-offset:3px}input{max-width:100%;min-width:0;background:#211e23;color:inherit;padding:.45rem;border:1px solid #626068}input[type=checkbox]{accent-color:#b09977}label{cursor:pointer}#summary{border-left:2px solid #c5ab95;padding:5px 16px}
+#bounds div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#bounds input{display:block;width:100%}output{color:#f2d3ac;display:block;padding:18px 0}output[aria-busy=true]{cursor:progress}summary{cursor:pointer;padding:18px 0;color:#e5ddd6}details:first-of-type{border-top:1px solid #494349}pre{font:14px/1.5 Onest,sans-serif}#result{border-left:2px solid #c5ab95;padding-left:1rem;margin-bottom:28px}#result code{display:block}li{margin:10px 0}button[hidden],[hidden]{display:none}
+@media(max-width:540px){main{width:calc(100% - 32px)}nav span{display:none}header{padding:22px 0 12px}small{font-size:10px}#bounds div{grid-template-columns:1fr}}
+</style></head>
+<body><main><nav><a href="./#new/setup">← Как установить «Нагорье»</a><span>Атлас Нагорья</span></nav>
+<header><small>Живой мир · pilot.8.1 · Java 26.4.1</small>
+<h1>Обновить мир и сохранить дом</h1>
+<p>Программа сравнит твой мир с двумя авторскими картами — прежней и новой. Если правка совпадёт с твоей постройкой, останется постройка. Задания, инвентарь и обстановка дома переносятся вместе с сохранением.</p>
+<p>Открой эту страницу на компьютере в Chrome или Edge. Полностью закрой Minecraft. Все файлы мира останутся на компьютере.</p></header>
+<fieldset id="control">
+<button id="from">1. Найти свой мир<span id="fromName">Выбери папку с файлом level.dat внутри saves</span></button>
+<p id="summary" hidden></p>
+<button id="to" disabled>2. Выбрать папку saves<span id="toName">На один уровень выше выбранного мира</span></button>
+<p>Разреши запись в эту папку. Рядом с твоим миром появятся две новые папки — резервная копия и обновлённый мир. Исходная папка останется без изменений.</p>
+<label><input id="area" type="checkbox"> Дополнительно защитить участок вокруг дома</label>
+<div id="bounds" hidden><p>Встань у дома, запиши координаты X и Z с экрана F3 и закрой игру. Весь квадрат от подземелий до неба останется без изменений. Радиус 32 защитит по 32 блока в каждую сторону от центра.</p>
+<div><label>X<input required type="number" min="-29999984" max="29999984" id="x"></label><label>Z<input required type="number" min="-29999984" max="29999984" id="z"></label><label>Радиус<input required type="number" min="1" max="4096" id="r" value="32"></label></div></div>
+<button id="go" disabled>Создать резервную копию и обновить мир</button></fieldset>
+<output id="status" role="status" aria-live="polite">Пока идёт перенос, оставь вкладку открытой и не запускай игру.</output>
+<section id="result" hidden><h2>Как продолжить игру</h2>
+<p>Положи <a href="./#new/setup">новый мод</a> в <code>mods</code>, старый сохрани отдельно. Запусти игру и открой «Одиночная игра». Под названием мира ищи имя новой папки <code id="copy"></code></p>
+<p>Проверь дом, сундуки и журнал. Резервную копию найдёшь в <code>saves</code> в папке <code id="backup"></code></p>
+<details><summary>Посмотреть отчёт и координаты</summary><pre id="report"></pre></details></section>
+<details><summary>Где найти своё сохранение?</summary><p>В Minecraft открой «Одиночная игра». Выдели мир и нажми «Настроить» → «Открыть папку мира». Скопируй путь из проводника. Закрой игру и вернись к первому шагу.</p><p>В Windows стандартная папка — <code>%appdata%\.minecraft\saves</code>. У отдельной сборки лаунчера путь может отличаться.</p></details>
+<details><summary>Какие версии подходят?</summary><p>Поддерживаются выпуски «Дороги и уроки», «За окном экспресса», «Оранжерея и сезоны», «Лестницы замка», «Моя спальня» и «Три прохода». Версия определяется по файлам заданий и карте. Если у тебя уже «Живой мир» pilot.8, замени только мод.</p><p>При неизвестной версии или изменённых файлах заданий программа остановится. Не подменяй их перед переносом. Для совместной игры обновление выполняет владелец остановленного сервера на локальной копии мира.</p></details>
+<details><summary>Какие изменения могут пропуститься?</summary><p>Программа сравнивает блоки. Если новая лестница задевает твою комнату, вся связанная часть лестницы останется прежней. Соседние независимые правки применятся. Программа также учитывает ближайшие опоры, сундуки и сущности. Рост деревьев и другие изменения самой игры могут считаться конфликтом.</p><p>Для большой базы, фермы или механизма лучше защитить всю территорию с запасом. Отчёт <code>Nagorie-update-….txt</code> в новой папке покажет координаты конфликтов. Сохранение прогресса не означает, что выполненные этапы начнутся заново.</p></details>
+<details><summary>Как вернуться к прежнему миру?</summary><p>Закрой игру, убери новый мод и верни старый. Открой исходный мир. Если понадобится резервная копия, открой папку <code>Nagorie-Backup-…</code>, скопируй из неё папку <code>World</code> в <code>saves</code> под новым именем и выбери её в игре. Не объединяй папки и не заменяй совпадающие файлы.</p></details>
+<noscript>Для переноса нужен JavaScript. Исходный мир не изменён.</noscript>
+</main><script src="blocks94.js?v=94"></script><script src="transfer94.js?v=94"></script></body></html>
