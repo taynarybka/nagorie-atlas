@@ -30,7 +30,7 @@ function journalOpen(key='boats',n=key==='silk'?0:10){
  }else html+='<p>Финал · '+['','Открытый архив','Тихая гавань','Распущенная клятва'][p.ending]+'</p>';
  html+='<p>Исследовано '+p.seen.length+' из 15</p><div class="econtrols">'+world8.slice(0,15).map((a,i)=>'<button data-point8="'+i+'">'+(p.seen.includes(i)?'◆ ':'○ ')+a.n+'</button>').join('')+'</div>';
  }
- html+='<p>В игре нажми K → Живой мир → Экспорт в атлас. Выбери файл Nagorie8.json из папки screenshots. Данные читаются в этой вкладке. Для перехода на другой компьютер перенеси только этот файл.</p><input type="file" id="file8" accept=".json,application/json"><p id="fileMsg8" role="status"></p>';
+ html+='<p>Нажми K → Помощь и настройки → Экспорт для сайта → Сохранить для атласа. Имя файла появится в чате. Выбери его в папке screenshots внутри папки игры. В одиночной игре это Nagorie8.json. В совместной игре файлы находятся у ведущего. Попроси его передать тебе твой файл Nagorie8-…json с идентификатором игрока. Данные читаются в этой вкладке. Для перехода на другой компьютер перенеси только этот файл.</p><input type="file" id="file8" accept=".json,application/json"><p id="fileMsg8" role="status"></p>';
  }
  if(key==='animals')html+='<p><a class="fateLink" href="animals.html">Все звери и биомы ↗</a>　<a class="fateLink" href="animals.html#hatch">Как вывести дракона ↗</a></p><h3>Спутники</h3><div class="eg">'+expedition.beasts.map(([n,w,f,t],i)=>'<article><a href="animals.html#pet'+i+'"><img style="width:100%;height:144px;object-fit:contain;background:radial-gradient(ellipse,#63333b,transparent 71%)" src="fauna/'+["pet0", "land0", "pet2", "pet3", "pet4", "pet5", "pet6", "pet7", "pet8"][i]+'.webp" alt="'+safe(n)+'"></a><h3>'+safe(n)+'</h3><p>'+safe(w)+' · '+safe(f)+'</p>'+safe(t)+'<p><a class="fateLink" href="animals.html#pet'+i+'">Уход и разведение ↗</a></p></article>').join('')+'</div><h3>Травология</h3>'+expedition.herbs.map(([n,t])=>'<details><summary>'+safe(n)+'</summary><p>'+safe(t)+'</p></details>').join('');
  if(key==='relief'){
@@ -59,7 +59,7 @@ function journalOpen(key='boats',n=key==='silk'?0:10){
    if(!f)return;if(f.size>100000)throw Error();let p=JSON.parse(await f.text());
    if(p.v!==8||!Array.isArray(p.xyz)||p.xyz.length!==3||!p.xyz.every(Number.isSafeInteger)||!Array.isArray(p.seen)||p.seen.length>15||!p.seen.every(i=>Number.isInteger(i)&&i>=0&&i<15)||![p.day,p.story,p.known,p.duels,p.ending].every(Number.isSafeInteger)||p.story<0||p.story>38||p.ending<0||p.ending>3)throw Error();
    profile8=p;window.userMark=p.xyz;render();if(!auto)journalOpen('track');
-  }catch{if($('#fileMsg8'))$('#fileMsg8').textContent='Выбери файл Nagorie8.json, экспортированный через гримуар Нагорья 8.'}};
+  }catch{if($('#fileMsg8'))$('#fileMsg8').textContent='Выбери JSON из раздела «Экспорт для сайта».'}};
 
   $('#file8').onchange=e=>{clearInterval(timer8);file8=null;import8(e.target.files[0])};
   if(window.showOpenFilePicker){
@@ -67,12 +67,12 @@ function journalOpen(key='boats',n=key==='silk'?0:10){
    b.onclick=async()=>{if(file8){clearInterval(timer8);file8=null;journalOpen('track');return}
    try{
     const [handle]=await window.showOpenFilePicker({multiple:false,types:[{description:'Данные персонажа',accept:{'application/json':['.json']}}]});
-    if(handle.name!=='Nagorie8.json')throw Error();
+    if(!/^Nagorie8(?:-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})?\.json$/i.test(handle.name))throw Error();
     file8=handle;
     await import8(await handle.getFile());
     timer8=setInterval(async()=>{if(!file8)return;try{await import8(await file8.getFile(),true)}catch{clearInterval(timer8);file8=null;notice('Обновление остановлено. Выбери файл заново.')}},5000);
-   }catch(e){if(e.name!=='AbortError')notice('Выбери Nagorie8.json вручную.')}}
-   $('#fileMsg8').textContent=file8?'Отметка на карте обновляется каждые пять секунд. Для нового отчёта открой эту вкладку заново.':'Для обновления метки включи в гримуаре запись каждые 5 секунд и разреши чтение выбранного файла. Данные не отправляются на сервер.';
+   }catch(e){if(e.name!=='AbortError')notice('Выбери свой файл Nagorie8 вручную.')}}
+   $('#fileMsg8').textContent=file8?'Отметка на карте обновляется каждые пять секунд. Для нового отчёта открой эту вкладку заново.':'Для обновления метки включи в разделе «Экспорт для сайта» пункт «Обновлять файл каждые 5 секунд» и разреши чтение выбранного файла. Если ведущий передал тебе копию файла, для обновления получи свежую копию. Данные не отправляются на сервер.';
   }
   if(profile8){$('#findMe8').onclick=()=>{modal8.close();if(mobile())togglebar(false);closeCard();cx=profile8.xyz[0];cz=profile8.xyz[2];zoom=1.3;limit();render()};$('#forget8').onclick=()=>{clearInterval(timer8);file8=null;profile8=null;window.userMark=null;render();journalOpen('track')}}
  }

@@ -1,11 +1,11 @@
 'use strict';
 function ledgerLink(query){
  const q=norm(query);
- if(q&&!'экономика деньги монеты кошелек кроны крона крон магазин цены бюджет торговля банк сейф кошелька баланс зарплата заработок покупки прилавки рынок торговцы валюта wallet'.includes(q)){
+ if(q&&!'сколько денег сколько крон сколько осталось где деньги экономика деньги монеты кошелек кроны крона крон магазин цены бюджет торговля банк сейф кошелька баланс зарплата заработок покупки прилавки рынок торговцы валюта wallet'.includes(q)){
   if(q.length<3||!stalls.some(s=>norm(JSON.stringify(s)).includes(q)))return '';
   return '<a href="#economy/market/'+encodeURIComponent(q)+'">'+icon('economy')+'<span>Поиск по прилавкам<small>Товары, цены и координаты</small></span></a>';
  }
- return '<a href="#economy">'+icon('economy')+'<span>Экономика<small>Кошелёк, торговля и банк</small></span></a>';
+ return '<a href="#economy">'+icon('economy')+'<span>Деньги и торговля<small>Кошелёк, торговля и банк</small></span></a>';
 }
 function krona(n){
  n=Math.abs(n);
@@ -18,8 +18,8 @@ function commandCopy(cmd){
 function openLedger(page){
  const topics=[['','Кошелёк'],['market','Цены и торговцы'],['bank','Заработок и банк']];
  if(!topics.some(a=>a[0]===page))page='';
- document.title='Экономика · Нагорье';
- stage.innerHTML='<article id="ledger"><div class="ledgerHead"><h1>'+icon('economy')+'Экономика</h1><div class="ledgerTabs">'+topics.map(([id,n])=>'<a '+(id===page?'aria-current="page"':'')+' href="#economy'+(id?'/'+id:'')+'">'+n+'</a>').join('')+'</div></div><div id="folio"></div></article>';
+ document.title='Деньги и торговля · Нагорье';
+ stage.innerHTML='<article id="ledger"><div class="ledgerHead"><h1>'+icon('economy')+'Деньги и торговля</h1><div class="ledgerTabs">'+topics.map(([id,n])=>'<a '+(id===page?'aria-current="page"':'')+' href="#economy'+(id?'/'+id:'')+'">'+n+'</a>').join('')+'</div></div><div id="folio"></div></article>';
  stage.scrollTop=0;
  if(page==='market')drawMarket();
  else if(page==='bank')drawBank();
@@ -84,7 +84,7 @@ function drawBank(){
  <p>Покупки оплачиваются из кошелька. В сейф можно отложить деньги на будущее. Вносить и снимать их можно по 10 крон без комиссии.</p>
  <p>Например, из 35 крон отложи 10. У тебя останется 25 на покупки. Чтобы снова потратить все 35, сначала забери вклад.</p>
  <div class="readCash"><span>Сколько в сейфе</span>${commandCopy('/trigger wallet')}</div><div class="readCash"><span>Меню банка</span>${commandCopy('/trigger fifth set 5')}</div>
- <p>Нажми на команду, затем вставь её в чат игры. Сейфом можно пользоваться и через гримуар в разделе «Банк и профессии».</p>
+ <p>Нажми на команду, затем вставь её в чат игры. Сейфом можно пользоваться и через K → Кошелёк.</p>
  <a href="#story/bank">Путеводитель по банку</a></section></div>
  <section class="ledgerTips"><h2>Что ещё встречается в игре</h2><p>Монеты мастерской и кроны в кошельке — один баланс. Баллы факультета идут в зачёт школы. Изумруды остаются драгоценными камнями. Для покупок у жителей они не нужны.</p></section>`;
  $('#folio a[href="#story/bank"]').href=hash('bank');

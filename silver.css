@@ -2,7 +2,7 @@
 @font-face{font-display:swap;font-family:Onest;src:url('Onest.ttf');font-weight:100 900}
 @font-face{font-display:swap;font-family:Cormorant;src:url('CormorantGaramond.ttf');font-weight:300 700}
 
-:root{--grain:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 70' width='140' height='70' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='x'%3E%3CfeTurbulence baseFrequency='.32 .95' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' opacity='.22' filter='url%28%23x%29' d='M0 0h140v70H0z'/%3E%3C/svg%3E");}
+:root{--grain:url("silver-grain.svg");}
 /* Серебро · общие материалы */
 :root[data-edition]{
  color-scheme:dark;--night:#140f10;--shell:#1c1618;--sheet:#211b1c;--ruby:#54131c;--claret:#361119;
@@ -565,3 +565,17 @@ body:has(#finder[open]){overflow:hidden}
 #shell #paper .setup .game-files span:last-child{font-size:13px;font-weight:500;letter-spacing:.04em;color:#53484a}
 #shell #paper .setup .game-files a:hover{filter:brightness(1.07)}
 #shell #paper .setup .game-files a:focus-visible{outline:2px solid #f6d5a5;outline-offset:4px}
+
+[data-edition=calendar] :is(.month,.steps,#all) button[aria-pressed=true]:is(:hover,:focus,:active){background:var(--relief);color:#281d1b;border-radius:3px}
+[data-edition=calendar] .steps button:focus-visible{outline:2px solid #e8ceb8;outline-offset:2px}
+@media(max-width:600px){
+ [data-edition=castle] a.back{display:inline-flex;align-items:center;min-height:44px}
+ [data-edition=castle] :is(#from,#to) span{display:block;white-space:normal;line-height:1.13;font-size:13px;overflow-wrap:anywhere}
+ [data-edition=atlas] #areas{min-height:42px;padding-inline:5px;gap:3px}
+ [data-edition=atlas] #areas span{white-space:normal;font-size:13px;line-height:1.1;overflow-wrap:anywhere}
+ [data-edition=fate] #pins button:before{content:"";position:absolute;inset:-9px -5px}
+}
+@media(max-width:370px){
+ [data-edition=love] #filter label:has(#group){grid-column:1/-1}
+ [data-edition=love] #group{width:100%;font-size:14px}
+}

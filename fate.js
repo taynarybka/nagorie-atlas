@@ -99,7 +99,7 @@ function choose(i,to){
  trail=null;
  if(to==null)history.replaceState(null,'','#place/'+i);
  active=i;let pt=data[i],d=$('details');d.hidden=false;d.replaceChildren();
- const close=el('button','×');close.className='dismiss';close.setAttribute('aria-label','Закрыть');close.onclick=()=>{d.hidden=true;active=-1;results()};d.append(close,el('h2',pt[0]));
+ const close=el('button','×');close.className='dismiss';close.setAttribute('aria-label','Закрыть');close.onclick=()=>{d.hidden=true;active=-1;history.replaceState(null,'','#'+tab);results()};d.append(close,el('h2',pt[0]));
  if(pt[6]!=null){let img=el('img','');img.src='fate'+pt[6]+'.jpg';img.alt='Вид по блокам сохранения';d.append(img)}
  if(pt[5])d.append(el('p',pt[5]));
  const copy=el('button',coord(pt));copy.title='Копировать координаты';copy.onclick=async()=>{try{await navigator.clipboard.writeText(pt.slice(1,4).filter(t=>t!==null).join(' '));copy.textContent='Скопировано'}catch{copy.textContent=coord(pt)}};d.append(copy);
@@ -113,14 +113,15 @@ function results(){
  for(const i of hits){const p=data[i],b=el('button','');b.append(el('i',p[7]||'◇'),document.createTextNode(p[0]),el('span',p[4]));b.onclick=()=>choose(i);if(active===i)b.className='active';list.append(b)}
  paint()
 }
-function switchTab(key){
+function switchTab(key,write=true){
+ if(write)history.replaceState(null,'','#'+key);
  tab=key;active=-1;$('q').value='';$('catalog').hidden=key==='diary';$('log').hidden=key!=='diary';$('details').hidden=true;
  for(let a of ['places','moons','diary'])$(a).setAttribute('aria-pressed',''+(a===key));
  if(key==='moons'){cx=2600;cz=9890;zoom=4.8}else if(key==='places'){zoom=1;cx=7936;cz=3584}
  results()
 }
 for(const k of ['places','moons','diary'])$(k).onclick=()=>switchTab(k);
-$('q').oninput=()=>{active=-1;$('details').hidden=true;results()};$('reset').onclick=()=>switchTab('places');
+$('q').oninput=()=>{history.replaceState(null,'','#'+tab);active=-1;$('details').hidden=true;results()};$('reset').onclick=()=>switchTab('places');
 function magnify(mult,x=0,y=0){let s=scale();zoom=Math.max(1,Math.min(96,zoom*mult));cx+=x*(1/s-1/scale());cz+=y*(1/s-1/scale());paint()}
 $('plus').onclick=()=>magnify(1.7);$('minus').onclick=()=>magnify(1/1.7);
 world.onwheel=e=>{e.preventDefault();const r=world.getBoundingClientRect();magnify(Math.exp(-e.deltaY*.0019),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)};
@@ -134,7 +135,7 @@ $('profile').onchange=async e=>{
  for(let s of entries)out.append(el('p',s));
  }catch{out.append(el('p','Не удалось прочитать файл. Выбери экспорт Nagorie8.json.'))}
 };
-window.addEventListener('resize',paint);switchTab('places');
+window.addEventListener('resize',paint);switchTab('places',false);
 
 function jump(){
  const request=location.hash.slice(1).split('/');

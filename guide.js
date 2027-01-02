@@ -43,14 +43,14 @@ const menu=[
 ['Учебный календарь','Сроки и задания семи курсов','calendar.html'],
 ['Личные истории','Знакомства, свидания и подарки','love.html'],
 ['Задания','С чего начать и к кому идти','#story'],
-['Жизнь в школе','Учёба, заклинания и быт','#life'],
+['Жизнь в мире','Учёба, заклинания и быт','#life'],
 ['Зельеварение','Рецепты и ингредиенты','#brew'],
 ['Путешествия','Поезда, лодки и камины','#path'],
 ['Звери и биомы','Где искать и как приручать','animals.html'],
-['Торговля','Товары и цены','#economy'],
+['Деньги и торговля','Товары и цены','#economy'],
 ['Спорт','Площадки и правила игр','sports.html']];
 const around=[['Хогвартс в 3D','Комнаты, этажи и маршруты','castle.html'],['Замок на карте','','atlas.html#0/8250/-2500/1.3/0'],['Камины','','atlas.html#fire'],['Зал распределения','','atlas.html#slice/hall'],['Материки','','fate.html'],['Башня фамильяров','','animals.html#tower']];
-const extra=[['Команды','','#commands'],['Как работает мана','Расход и восстановление','#new/mana'],['Хроника','','fate.html#diary'],['Лётная практика','Что изменилось','#new/paths'],['Мои отметки','','#check']];
+const extra=[['Команды','','#commands'],['Как работает мана','Расход и восстановление','#new/mana'],['Личная хроника','','fate.html#diary'],['Лётная практика','Что изменилось','#new/paths'],['Мои отметки','','#check']];
 const atlas=['Атлас мира','Открыть карту','atlas.html'];
 const sections=[["Как установить Нагорье","Установка и подключение","#new/setup"],atlas,["История мира · Ежедневный пророк","От битвы за Хогвартс до первого сентября 2027 года","#world"],...menu,...around,...extra];
 
@@ -175,7 +175,8 @@ function nav(group){
 }
 let sectionFilter='',tab='',cur=null,filter='',kind='all',mode='hand',pot='',favOnly=false,last='',timeEnd=0,timerId=null;
 const chapter=k=>chapters.find(i=>i[0]===k)?.[1]||'Атлас мира';
-const searchText=e=>norm([e.label,(routes61[e.id]||[]).flat().join(' '),e.id==='mana'?'мана маны ману энергия магия нет маны кончилась восстановление восполнить пополнить запас как колдовать почему не работает палочка':e.id==='duo'?'как играть вдвоём компания напарник дуэль':e.id==='paths'?'новая версия обновление дороги и встречи что нового':'',e.id==='setup'?'инструкция по установке как установить мод как установить игру установка мода как скачать как играть вдвоём как начать играть майнкрафт запуск windows macos linux папка сборки фабрик':'',e.effect,e.region,e.where,e.ing?.join(' '),e.xyz?.join(' '),e.steps?.join(' '),e.expect,e.no].join(' '));
+const hints76={brooms:'как летать летать на метле взлететь полеты полёт полёты',arrival:'где купить палочку где я первое задание первый квест первый вход начало игры с чего начать биг бен',firstmark:'первый урок первое занятие первый почерк после распределения очаг камин 15 читальный зал скрипторий',setup:'внешность переодеться скины скин для игрока скачать скин скачать карту скачать мир скачать мод установка',mana:'не хватает маны почему не работает магия как восстановить ману мана',duo:'друзья вдвоём подключиться мультиплеер кооператив как играть с друзьями'};
+const searchText=e=>norm([e.label,hints76[e.id]||'',(routes61[e.id]||[]).flat().join(' '),e.id==='mana'?'мана маны ману энергия магия нет маны кончилась восстановление восполнить пополнить запас как колдовать почему не работает палочка':e.id==='duo'?'как играть вдвоём компания напарник дуэль':e.id==='paths'?'новая версия обновление дороги и встречи что нового':'',e.id==='setup'?'инструкция по установке как установить мод как установить игру установка мода как скачать как играть вдвоём как начать играть майнкрафт запуск windows macos linux папка сборки фабрик':'',e.effect,e.region,e.where,e.ing?.join(' '),e.xyz?.join(' '),e.steps?.join(' '),e.expect,e.no].join(' '));
 function filterSet(){
  let a=tab==='check'?all:tab==='brew'?recipes.filter(e=>mode==='hand'?e.pot:mode==='auto'?!e.pot&&!e.second:e.second):entries.filter(e=>e.group===tab);
  return a.filter(e=>(!sectionFilter||(sectionFilter==='world'?!e.color:!!e.color))&&(!filter||searchText(e).includes(norm(filter)))&&(!favOnly||info(e.id).fav)&&(!pot||e.pot===pot)&&(kind==='all'||(kind==='notes'?info(e.id).note:status(e.id)===+kind)))
@@ -195,7 +196,7 @@ function list(reset=false){
  detail()
 }
 function mount(){
- stage.innerHTML=`<div class="workspace"><aside id="shelf"><div class="chapterHead"><div class="engraving" aria-hidden="true"></div><span class="signature">${({story:"Глава III",life:"Глава IV",brew:"Глава V",path:"Глава VI",check:"Дневник",new:"Хроника"})[tab]||"Нагорье"}</span><h1>${chapter(tab)} <sup id="count"></sup></h1></div>
+ stage.innerHTML=`<div class="workspace"><aside id="shelf"><div class="chapterHead"><div class="engraving" aria-hidden="true"></div><span class="signature">${({story:"Глава III",life:"Глава IV",brew:"Глава V",path:"Глава VI",check:"Дневник",new:"Обновления"})[tab]||"Нагорье"}</span><h1>${chapter(tab)} <sup id="count"></sup></h1></div>
  ${tab==='check'?'<div id="summary"></div>':''}
  ${tab==='brew'?`<div class="switch">${[['hand','Вручную'],['auto','Автокотёл'],['mix','Пары']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${n}</button>`).join('')}</div>`:''}
  <div class="field">${icon('search')}<input type="search" id="filter" value="${esc(filter)}" placeholder="${tab==='brew'?'Название, состав…':'Найти в разделе'}" aria-label="Поиск по разделу"><button data-act="favOnly" aria-label="Только избранное" title="Только избранное" aria-pressed="${favOnly}">★</button></div>
@@ -254,12 +255,12 @@ function installation(e){
  <div class="result"><small>Что понадобится на компьютере</small><p>${esc(e.where)}</p>
  </div>
  <div class="game-files" role="group" aria-label="Скачать Нагорье">
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot2-26.4.1/Nagorie-Pilot.jar" download="Nagorie-Pilot.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 22,7 МБ</span></a>
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot2-26.4.1/Nagorie-Pilot-26.4.1.zip" download="Nagorie-Pilot-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot3-26.4.1/Nagorie-Pilot.jar" download="Nagorie-Pilot.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 22,7 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot3-26.4.1/Nagorie-Pilot-26.4.1.zip" download="Nagorie-Pilot-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
  </div>
  <button type="button" class="outfit-link" data-act="outfits">Выбрать скин для игрока ↓</button>
- <p>Версия мода <code>13.8.0+pilot.2</code>. Для новой игры скачай оба файла. Мир «Лётная практика» начинается с первого задания в Лондоне. Если уже играешь в «Лётную практику», сохрани копию мира и замени только файл мода в папке <code>mods</code>. Карта осталась прежней. Если подключаешься к друзьям, тебе нужен только мод.</p><p>Баланс кошелька виден только в личном инвентаре. По умолчанию он открывается клавишей E (У).</p><p><a href="#new/paths">Что изменилось в «Лётной практике» →</a></p><p><button class="issue-link69" type="button" data-report69>Сообщить об ошибке</button></p>
- <details><summary>Что изменилось и как сохранить прогресс?</summary><p>Обновлены встречи с героями, условия учебных заданий, сохранение сумок и размещение жителей. В меню компании видны текущие занятия. Открой карточку знакомства и нажми «Вести к цели». В первом уроке доступны проходы между залами. В расследованиях ответы на загадки выбирают в журнале. Справочник открывается через K → Мои задания → Первые шаги и помощь.</p><p>Если играешь в прежнем мире, закрой игру и сделай копию своей папки сохранения. Замени только мод, оставь в mods один файл Нагорья. Замена мода сохранит прежний рельеф, постройки и команды мира. Для всех изменений карты начни отдельную игру из нового архива. Новый архив мира предназначен для старта с первого задания. Не распаковывай его поверх своего сохранения.</p><p>Для совместной игры обновите мод и на сервере, и у каждого участника.</p></details>
+ <p>Версия мода <code>13.8.0+pilot.3</code>. Для новой игры скачай оба файла. Мир «Лётная практика» начинается с первого задания в Лондоне. Уже играешь? Сначала сделай копию своего сохранения. Для продолжения оставь свой мир и замени JAR в папке <code>mods</code>. Исправленные дороги, мебель и новые функции карты есть в новом мире. Распакуй его отдельно. Если подключаешься к друзьям, тебе нужен только мод.</p><p>Баланс кошелька виден только в личном инвентаре. По умолчанию он открывается клавишей E (У).</p><p><a href="#new/paths">Что изменилось в «Лётной практике» →</a></p><p><button class="issue-link69" type="button" data-report69>Сообщить об ошибке</button></p>
+ <details><summary>Что изменилось и как сохранить прогресс?</summary><p>На трёх карпатских дорогах заделаны провалы. У Шармбатона появились спуски. Кровати в Верхнем Хогсфилде больше не перегораживают путь жителям. Из «Первого почерка» можно вернуться к началу урока. Исправлены приглашения на свидание и подсчёт очков Кубка. В меню компании видны текущие занятия. Открой карточку знакомства и нажми «Вести к цели». В первом уроке доступны проходы между залами. В расследованиях ответы на загадки выбирают в журнале. Справочник открывается через K → Мои задания → Первые шаги и помощь.</p><p>Если играешь в прежнем мире, закрой игру и сделай копию своей папки сохранения. Замени только мод, оставь в mods один файл Нагорья. Замена мода сохранит прежний рельеф, постройки и команды мира. Для всех изменений карты начни отдельную игру из нового архива. Новый архив мира предназначен для старта с первого задания. Не распаковывай его поверх своего сохранения.</p><p>Для совместной игры обновите мод и на сервере, и у каждого участника.</p></details>
  <h3>Первый запуск</h3><ol>${steps}</ol>
  <div class="result"><p>${esc(e.expect)}</p><a href="#new/arrival">Первое задание в Лондоне →</a></div>
  <details><summary>Мир не появился в списке</summary><p>Проверь папку saves именно того профиля, который запускаешь. Открой в ней Nagorie-Pilot-26.4.1. Если внутри ещё одна папка с таким же именем, перенеси в saves только внутреннюю папку с level.dat. Сам ZIP в списке миров не появится.</p></details>
@@ -272,7 +273,7 @@ function installation(e){
 function related61(e){
  const links={
  paths:[['#story/firstmark','Первый почерк'],['love.html','Места встреч'],['#story/deductions','20 расследований'],['#story/keepers','13 хранителей'],['#new/duo','Компания и напарник']],
- firstmark:[['calendar.html','Учебный календарь'],['#story/years','Школьная история']],
+ firstmark:[['atlas.html#fire/57','Скрипторий · № 57'],['atlas.html#fire/15','Большой зал · шаги 5–6'],['calendar.html','Учебный календарь'],['#story/years','Школьная история']],
  arrival:[['#story/firstmark','Куда идти после распределения']],
  sorting:[['#story/firstmark','Первый почерк']],
  shared:[['#story/deductions','Все расследования'],['#new/duo','Как собрать компанию']],
@@ -328,7 +329,7 @@ function manaExample(root){
 function guide(e){if(e.id==='mana')return manaArticle(e);if(e.id==='setup')return installation(e);return `<div class="lead">${e.pic?'<img src="'+e.pic+'" alt="'+(e.id==='arrival'?'Билет из Лондона в Хогвартс. Платформа 9¾':'Вид локации')+'" class="scene" style="object-fit:contain;max-height:340px">':''}<div class="where"><small>${e.id==='paths'?'Версия игры':'Где начать'}</small><p>${e.where}</p><div class="line links">${coords(e.xyz)}<a class="btn" href="${e.link}">${icon(['paths','deductions','keepers','cup','careers'].includes(e.id)?'book':e.link[0]==='#'?'brew':'pin')}${e.id==='careers'?'Учебный календарь':e.id==='paths'?'Скачать мир и мод':e.id==='keepers'?'Расследования':e.id==='deductions'?'Общие улики':e.id==='cup'?'Правила матча':e.link[0]==='#'?'Формулы':e.link.includes('diary')?'Хроника':e.link.includes('?journal')?'Полевой журнал':'На карте'}</a>${['sorting','mana'].includes(e.id)?'<a class="btn" href="#new/houses">Дары факультетов</a>':''}${['arrival','sorting','houses','firstmark','brooms','paths'].includes(e.id)?'<a class="btn" href="#new/mana">Как работает мана</a>':''}${e.id==='arrival'||e.id==='sorting'?'<a class="btn" href="#new/brooms">Урок полётов</a>':''}${e.id==='arrival'?'<a class="btn" href="#new/sorting">Как выбирают факультет</a><a class="btn" href="atlas.html#walk/181/172">Путь за покупками</a><a class="btn" href="#commands/list">'+icon('commands')+' Команды вступления</a><a class="btn" href="atlas.html#slice/start">'+icon('map')+' Двор без крыши</a>':''}${e.id==='geo'?'<a class="btn" href="atlas.html?journal=pano#amethyst">Панорама 360°</a>':''}</div></div></div>
  ${e.id==='paths'?'<div class="line links"><a class="btn" href="calendar.html#practice">21 учебное задание</a><a class="btn" href="#new/duo">Игра с друзьями</a><a class="btn" href="#life/careers">Работа и призвание</a></div>':''}${related61(e)}${e.id==='duo'?'<div class="line links"><a class="btn" href="#new/setup">Установка</a><a class="btn" href="#new/shared">Общие улики</a><a class="btn" href="#new/cup">Квиддич</a></div>':''}${e.pic?.startsWith('view13-')?'<small>Вид по блокам сохранения · материалы и свет упрощены</small>':''}<h3>${e.id==='paths'?'Что изменилось':'Что сделать'}</h3><ol>${e.steps.map(s=>'<li>'+s+'</li>').join('')}</ol><div class="result"><small>${e.id==='paths'?'Где искать подсказки':e.id==='keepers'?'Семь осколков':'Ожидаемый результат'}</small><p>${e.expect}</p></div>${directory61(e)}`}
 function review(e){
- return `<section id="review"><div class="line"><h3>Моя проверка</h3><button data-act="next" class="plain">Дальше по списку</button></div>
+ return `<section id="review"><div class="line"><h3>Мои отметки</h3><button data-act="next" class="plain">Дальше по списку</button></div>
  <div class="ratings">${states.map((s,i)=>`<button aria-pressed="${status(e.id)===i}" data-status="${i}">${s}</button>`).join('')}</div>
  <label for="note">Заметка${storageOK?' · сохраняется в этом браузере':' · скачай файл перед выходом'}</label><textarea rows="2" maxlength="4000" id="note" placeholder="Что произошло и где это повторить?">${esc(info(e.id).note)}</textarea></section>`
 }
@@ -349,14 +350,14 @@ function heat(i){return '<span class="heat h'+i+'">'+(i?icon('fire').repeat(i):i
 function brewingTime(s){return s===0?'сразу':s<60?s+' с':Math.floor(s/60)+' мин'+(s%60?' '+s%60+' с':'')}
 function brew(e){
  const x=8128+10*Math.floor((e.no-1)/8);
- return `<div class="brewRoute"><a href="atlas.html#0/8138/-2438/3">${icon('pin')} Мастерская трёх котлов</a><span>K · Зельеварение · В зал</span></div>
+ return `<div class="brewRoute"><a href="atlas.html#0/8138/-2438/3">${icon('pin')} Мастерская трёх котлов</a><span>K · Магия и зелья · Зельеварение · В зал</span></div>
  ${e.no>20?'<p class="notice">Для доступа свари восемь разных зелий или открой эту формулу вольной варкой.</p>':''}
  <div class="line"><h3>Добавляй по порядку</h3><span class="hint">По 1 шт. · <kbd>B</kbd> управление</span></div>
  <div class="ingredients">${e.ing.map((v,i)=>`<label class="ingredient"><input type="checkbox" aria-label="Добавлено — ${v}"><span class="seq">${i+1}</span>${material(v)}<b>${v}</b>${heat(e.heat[i])}</label>`).join('')}</div>
  <div class="tech"><div><h3>Помешивание</h3><div class="turns">${e.turns.map((v,i)=>`<label title="${i+1}. ${v==='↻'?'По часовой стрелке':'Против часовой стрелки'}"><input type="checkbox" aria-label="Шаг ${i+1}, ${v==='↻'?'по часовой':'против часовой'}"><span>${v}</span>${v==='↻'?'Палка':'Бамбук'}</label>`).join('')}</div><p>↻ по часовой　 ↺ против часовой</p></div>
  <div class="timer"><h3>Выдержка</h3>${heat(e.heat[2])}<div class="timerBox"><b id="secs"></b><button data-act="clock">Старт</button><button class="plain" data-act="stop">Сброс</button></div><div id="phase" role="status"></div></div></div>
  <p class="notice">После звонка нажми ПКМ по котлу с пустым пузырьком. На идеальный розлив есть <b>12 секунд</b>.</p>
- <details ${e.no===1?'open':''}><summary>У котла · управление и награда</summary><p>Встань рядом с котлом. В гримуаре открой «Зельеварение», «Книга рецептов» и «Начать у котла». Вода поступит сама. Добавляй предметы правой кнопкой мыши или через B и «Добавить из руки».</p>
+ <details ${e.no===1?'open':''}><summary>У котла · управление и награда</summary><p>Встань рядом с котлом. В гримуаре выбери «Магия и зелья», затем «Зельеварение», «Книга рецептов» и «Начать у котла». Вода поступит сама. Добавляй предметы правой кнопкой мыши или через B и «Добавить из руки».</p>
  <p>Поставь нужный огонь до добавления следующего ингредиента. Жар меняется на ступень в секунду. При помешивании и выдержке сохрани последний жар. Таймер на сайте запускай после последнего оборота. Если игра на паузе, ориентируйся на звонок в игре.</p>
  <p>Специализация «${e.pot}» даёт 2 дополнительные кроны за мастерскую порцию. Остальные котлы тоже подходят.</p>${coords([x,23,-2429])}</details>
  <details><summary>Эффекты, усилители и ошибки</summary><p>Обычная порция · ${e.effect.split(', ').map((s,i)=>s+' — '+brewingTime(e.durs[i])).join(' · ')}</p><p>До розлива можно применить один усилитель. Редстоун продлевает эффекты, светокаменная пыль усиливает основной эффект или его длительность, а порох даёт взрывное зелье.</p><p>Если смесь испорчена, один раз её можно спасти обычным блоком льда с потерей качества.</p></details>`
@@ -364,7 +365,7 @@ function brew(e){
 function automatic(e){
  const amounts={};for(const i of e.ing)amounts[i]=(amounts[i]||0)+1;
  const opts=autoMix.map(r=>'<option value="'+r.id+'">'+r.label+'</option>').join('');
- return `<div class="brewRoute">K · Мастерская · Алхимия<span>Действие · ${brewingTime(e.time)}</span></div>
+ return `<div class="brewRoute">K · Магия и зелья · Мастерская · Алхимия<span>Действие · ${brewingTime(e.time)}</span></div>
  ${e.second?`<h3>Составить двойной рецепт</h3><div class="line pair"><select id="left" aria-label="Первое зелье">${opts}</select> + <select id="right" aria-label="Второе зелье">${opts}</select></div><p>Оба эффекта длятся ¾ времени более короткого зелья с округлением вниз. Нужен более сильный из двух источников жара.</p>`:'<a href="#brew/'+pairs.find(t=>t.id.split('-').includes(e.id)).id+'" class="btn">Сочетать с другим зельем</a>'}
  <h3>Во входную бочку</h3><div class="supplies">${Object.entries(amounts).map(([v,n])=>`<span>${material(v)}${v} × ${n}</span>`).join('')}<span>${icon('brew')} Пустой пузырёк × 1</span></div>
  <h3>Схема сверху</h3><div class="scheme"><span>Север · вода</span><span>Запад · вход</span><b>${icon('brew')} Котёл</b><span>Восток · выход</span><span>Юг · медь</span></div>
@@ -403,11 +404,14 @@ const castIndex=[["Кассиус Нотт", "Слизерин · Библиот
 function find(){
  let q=$('#seek').value;
  let matches=(q?all.filter(e=>searchText(e).includes(norm(q))):[entries[0],manual[0],...entries.filter(e=>e.group==='path')]);
+ if(q.trim()&&!matches.length){const words=norm(q).trim().split(/\s+/).filter(w=>w.length>=3);if(words.length>1)matches=all.filter(e=>words.every(w=>searchText(e).includes(w)))}
  const placeQuery=norm(q).replace(/−/g,'-').replace(/[,;№]/g,' ').replace(/\s+/g,' ').trim();
  const address=placeQuery.match(/^камин *(\d+)$/);
  const onMap=placeQuery?mapLocations.filter(([n,k,url,x,z])=>address?url==='atlas.html#fire/'+Number(address[1]):norm(n+' '+k+' '+x+' '+z).replace(/ № /g,' ').includes(placeQuery)):[];
  const setup=byId.get('setup');
  if(!q.trim()||matches.includes(setup))matches=[setup,...matches.filter(e=>e!==setup)];
+ const priority=Object.keys(hints76).find(id=>placeQuery.length>=4&&hints76[id].includes(placeQuery));
+ if(priority&&byId.has(priority))matches=[byId.get(priority),...matches.filter(e=>e.id!==priority)];
  const inBook=matches.map(e=>`<a href="${hash(e.id)}">${icon(e.group)}<span>${e.label}<small>${e.region} · ${e.effect||chapter(e.group)}</small></span></a>`).join('');
  const links=onMap.map(([n,k,url,x,z])=>`<a href="${esc(url)}">${icon('pin')}<span>${esc(n)}<small>${esc(k)} · X ${x}　Z ${z}</small></span></a>`).join('');
  const castleLink=!q.trim()||['хогвартс в 3d','хогвартс 3д','объемная карта','карта замка','этажи','срезы','комнаты','лестницы'].some(v=>v.includes(norm(q.trim())))?'<a href="castle.html">'+icon('map')+'<span>Хогвартс в 3D<small>Комнаты, этажи и пути по замку</small></span></a>':'';
@@ -415,7 +419,7 @@ function find(){
  const query=norm(q.trim());
  const actors=query?castIndex.filter(([name,group])=>norm(name+' '+group).includes(query)).map(([name,group,id])=>'<a href="love.html#hero-'+id+'">'+icon('book')+'<span>'+esc(name)+'<small>'+esc(group)+'</small></span></a>').join(''):'';
  const linksOut=[['История мира · Ежедневный пророк','#world','газета теплица ириска первое сентября 2027 год 1998 битва за хогвартс невилл лонгботтом пролог'],['Календарь','calendar.html','курсы лето осень весна зима'],['Личные истории','love.html','свидания подарки отношения'],['Материки','fate.html','летопись хроника']].filter(([n,h,k])=>!query||norm(n+' '+k).includes(query)).map(([n,h])=>'<a href="'+h+'">'+icon('book')+'<span>'+n+'</span></a>').join('');
- $('#matches').innerHTML=(actors+linksOut+(!q.trim()||'бестиарий звери биомы животные болота клювокрыл дракон инкубатор яйцо разведение змея василиск метла полёт доверие питомцы рыбы природа'.includes(norm(q.trim()))?'<a href="animals.html">'+icon('book')+'<span>Звери и биомы<small>Портреты, разведение и полёты</small></span></a>':'')+((!q.trim()||'спорт игры правила квиддич кольца метла тренировка кубок балет лилий диск ледяное кольцо силовой круг след зверя танец тайфуна трасса молний гонки школы'.includes(norm(q.trim()))?'<a href="sports.html">'+icon('star')+'<span>Спорт шести школ<small>Площадки, правила и управление</small></span></a>':'')+ledgerLink(q)+commandShortcut(q)+castleLink+mapLink+inBook+(links?'<h3>На картах · '+onMap.length+'</h3>'+links:'')))||'<p>Совпадений нет. Попробуй другое слово.</p>';
+ $('#matches').innerHTML=(actors+linksOut+(!q.trim()||'бестиарий звери биомы животные болота клювокрыл дракон инкубатор яйцо разведение змея василиск метла полёт доверие питомцы рыбы природа'.includes(norm(q.trim()))?'<a href="animals.html">'+icon('book')+'<span>Звери и биомы<small>Портреты, разведение и полёты</small></span></a>':'')+((!q.trim()||'спорт игры правила квиддич кольца метла тренировка кубок балет лилий диск ледяное кольцо силовой круг след зверя танец тайфуна трасса молний гонки школы'.includes(norm(q.trim()))?'<a href="sports.html">'+icon('star')+'<span>Спорт шести школ<small>Площадки, правила и управление</small></span></a>':'')+ledgerLink(q)+commandShortcut(q)+castleLink+mapLink+inBook+(links?'<h3>На картах · '+onMap.length+'</h3>'+links:'')))||'<p>Совпадений нет. Попробуй другое слово.</p><a href="#new/setup">Установка и скины</a><a href="#new/arrival">Первые шаги в Лондоне</a><a href="#new/mana">Мана и заклинания</a><a href="atlas.html">Карта мира</a>';
  $('#matches').scrollTop=0;
 }
 function openSearch(){dialog.classList.remove('toc');dialog.querySelector('h2').textContent='Поиск в справочнике';dialog.showModal();$('#seek').value='';find();$('#seek').focus()}
