@@ -579,3 +579,9 @@ body:has(#finder[open]){overflow:hidden}
  [data-edition=love] #filter label:has(#group){grid-column:1/-1}
  [data-edition=love] #group{width:100%;font-size:14px}
 }
+#shell #paper .install89 .requirements{color:var(--brass);font:500 16px/1.55 var(--text);margin:0 0 12px}
+#shell #paper .install89>h3{margin:28px 0 10px;line-height:1.2}
+#shell #paper .install89>p{margin:0 0 13px}
+#shell #paper .install89 .disk89{border-left:2px solid var(--brass);padding:4px 0 4px 14px}
+#shell #paper .install89 :is(details,p) a{color:#f6d5a5;text-decoration:underline;text-underline-offset:3px}
+#shell #paper .install89>.outfit-link{padding-top:12px}
