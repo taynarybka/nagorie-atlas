@@ -63,7 +63,7 @@ function render(n,part,remember=false){
   $('lesson').innerHTML='<h2>'+q.title+'</h2><p class="subject">'+q.skill+' · Чары «'+q.spell+'»</p>'+
   (mine&&imported.mode?'<p class="complete">'+imported.mode+'</p>':'')+
   '<div class="steps">Шаг '+[0,1,2,3,4,5].map(k=>'<button data-step="'+k+'" aria-label="Шаг '+(k+1)+'" aria-pressed="'+(step===k)+'">'+(k+1)+'</button>').join('')+'</div>'+
-  '<p class="action">'+(step===1&&idx!==0?'Примени «'+q.spell+'». ':'')+q.tasks[step]+'</p>'+(idx===0?'<p><a href="index.html#story/firstmark">Проходы между залами и очаг № 15 →</a></p>':'')+(step===2?'<p>Если другой ученик уже начал практику рядом, отойди от него на 12 блоков и повтори подготовку возле цели.</p>':'')+'<ol>'+q.stops.map((id,j)=>{
+  '<p class="action">'+(step===1&&idx!==0?'Примени «'+q.spell+'». ':'')+q.tasks[step]+'</p>'+(idx===0?'<p><a href="index.html#story/firstmark">Проходы между залами и очаг № 15 →</a></p>':'')+(step===2?'<p>Если место занято, отойди хотя бы на 12 блоков от начала чужой площадки. Оставайся рядом с целью задания. После выхода из мира повтори подготовку в журнале.</p>':'')+'<ol>'+q.stops.map((id,j)=>{
     const dest=fires[id];
     return '<li class="'+(loc===j?'here':'')+'"><button data-step="'+(j*2)+'">'+(2*j+1)+'–'+(2*j+2)+'　'+dest[0]+'</button><a href="'+stopLink(id)+'">'+(id==='owl'?'Стойка':'Камин № '+id)+' ↗</a></li>';
   }).join('')+'</ol><div class="target"><a href="'+stopLink(q.stops[loc])+'">Показать на карте ↗</a><small>X '+place[1]+'　Y '+place[2]+'　Z '+place[3]+'</small></div><p class="note">В игре открой «Мои задания» и включи золотой след. Все шесть шагов можно пройти за один день.</p>'+after;
