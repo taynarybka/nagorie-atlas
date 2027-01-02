@@ -40,6 +40,7 @@ for(let side=0;side<2;side++){
  sheet.innerHTML='<div class="running"><span></span>'+ornament+'</div><div class="entries"></div><div class="folioNo"></div>';
  book.append(sheet);leaves.push(sheet)
 }
+const letter=$('#letter').content.firstElementChild;
 const engraving=document.createElement('div');
 engraving.className='endplate';
 engraving.innerHTML='<img loading="lazy" src="fauna/hippogriff-plate.webp" alt=""><b>Клювокрыл</b>'+ornament;
@@ -83,13 +84,14 @@ function entry(card){
 }
 function layout(max){
  book.hidden=!visible.length;
+ const last=matches===pages.length&&page===max-1;
  leaves.forEach((s,i)=>{
   const animals=visible.slice(3*i,3*i+3),entries=s.querySelector('.entries');
-  s.querySelector('.running span').textContent=animals.length?[...new Set(animals.map(a=>a.dataset.group))].join(' · '):'Нагорье';
+  s.querySelector('.running span').textContent=animals.length?[...new Set(animals.map(a=>a.dataset.group))].join(' · '):last?'Письмо читателю':'Нагорье';
   s.querySelector('.folioNo').textContent=String(page*2+i+1).padStart(2,'0');
   if(animals.length){
    if(entries.children.length!==animals.length||animals.some((a,n)=>entries.children[n]!==a))entries.replaceChildren(...animals);
-  }else if(i)entries.replaceChildren(engraving);
+  }else if(i)entries.replaceChildren(last?letter:engraving);
  });
  const pick=$('#spreads');
  if(pick.options.length!==max){

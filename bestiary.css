@@ -193,6 +193,13 @@
 #items .precis{font:400 14px/1.42 var(--text)}
 #folio #items .pos,#fieldNote .pos{position:relative;z-index:2;font:500 12px/1.45 var(--text);font-variant-numeric:tabular-nums;color:#654735;margin-top:3px;letter-spacing:.01em}
 #folio #items .pos:hover,#fieldNote a:hover{color:var(--pen);text-decoration:underline}
+#items .fieldLetter{grid-row:1/-1;min-width:0;align-self:center;margin:0;padding:20px clamp(6px,1.7vw,32px);font:500 clamp(19px,1.55vw,22px)/1.32 Cormorant,Georgia,serif;color:var(--ink);text-wrap:pretty}
+#folio #items .fieldLetter h3{color:var(--pen);font:400 1.18em/1.3 Prata,Georgia,serif;margin:0 0 .76em}
+#items .fieldLetter p{margin:0 0 .62em;color:inherit;font:inherit}
+#items .fieldLetter .signed{text-align:right;margin:1em 0;line-height:1.55}
+#items .fieldLetter strong{font:400 1em/1.4 Prata,Georgia,serif;color:var(--pen);white-space:nowrap;margin-left:.12em}
+#items .fieldLetter .postscript{margin:0;display:flex;align-items:center;gap:14px;border-top:1px solid var(--rule);padding-top:.7em;font-weight:600}
+#items .brassButton{flex:none;display:block;width:24px;height:24px;border-radius:50%;box-sizing:border-box;transform:rotate(24deg);box-shadow:1px 2px 3px #4e291c55,inset 0 0 0 1px #724321,inset 0 0 0 2px #eed595,inset 0 0 0 4px #ad793a,inset 0 0 0 5px #785024;background:radial-gradient(circle at 38% 50%,#402814 1.6px,transparent 2.1px),radial-gradient(circle at 62% 50%,#402814 1.6px,transparent 2.1px),linear-gradient(130deg,#855224,#f5d894 56%,#976430)}
 #items .endplate{grid-row:1/-1;align-self:center;text-align:center;display:grid;justify-items:center;gap:15px}
 #folio #items .endplate img{max-height:270px;filter:invert(1) grayscale(1) sepia(.35);mix-blend-mode:multiply}
 #items .endplate b{color:var(--ink);font:22px Prata,serif}
@@ -224,6 +231,8 @@
  #items .verso .running{padding-right:44px}
  #items .recto .running{padding-left:0}
  #items .recto:has(.endplate){display:none}
+ #items .fieldLetter{grid-row:auto;padding:21px 2% 12px;font-size:clamp(19px,4vw,22px)}
+ #items .fieldLetter .postscript{justify-content:space-between}
  #items .vellum{padding:14px clamp(13px,3.8vw,26px) 9px;border-radius:3px;background-image:var(--fibres),linear-gradient(90deg,#98764940,transparent 5%,transparent 95%,#98764925);box-shadow:0 2px #a59274,0 4px #f4e3bf,0 6px #967962}
  #items .entries{grid-template-rows:none;grid-auto-rows:minmax(135px,auto)}
  #folio #items article{grid-template-columns:34% minmax(0,1fr)}
