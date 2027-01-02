@@ -263,10 +263,10 @@ function installation(e){
  <p>Убедись, что на компьютере установлена Java Edition. На телефоне и в Bedrock Edition «Нагорье» не запустится.</p>
  <p>Чтобы начать с первого задания, скачай <strong>оба файла</strong>. Мод добавляет магию, персонажей и задания. Мир — готовая карта с началом истории в Лондоне.</p>
  <div class="game-files" role="group" aria-label="Скачать Нагорье">
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot8-4-feast-26.4.1/Nagorie-Pilot.jar" download="Nagorie-Pilot.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 26,1 МБ</span></a>
-  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot8-4-feast-26.4.1/Nagorie-Pilot-26.4.1.zip" download="Nagorie-Pilot-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot8-5-town-26.4.1/Nagorie-Pilot.jar" download="Nagorie-Pilot.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мод</span><span>JAR · 29,6 МБ</span></a>
+  <a href="https://github.com/taynarybka/nagorie-atlas/releases/download/pilot8-5-town-26.4.1/Nagorie-Pilot-26.4.1.zip" download="Nagorie-Pilot-26.4.1.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Скачать мир</span><span>ZIP · 594 МБ</span></a>
  </div>
- <p><strong>Уже играешь в «Живой мир» pilot.8–pilot.8.3?</strong> Закрой игру и замени старый файл «Нагорья» в папке <code>mods</code> на <code>Nagorie-Pilot.jar</code> версии pilot.8.4. Открой свой мир как обычно. Карта осталась прежней, переносить сохранение не нужно. Если играете вместе, обновите мод и на сервере, и у каждого игрока.</p>
+ <p><strong>Уже играешь в «Живой мир» pilot.8–pilot.8.4?</strong> Закрой игру и замени старый файл «Нагорья» в папке <code>mods</code> на <code>Nagorie-Pilot.jar</code> версии pilot.8.5. Открой свой мир как обычно. Карта осталась прежней, переносить сохранение не нужно. Если играете вместе, обновите мод и на сервере, и у каждого игрока.</p>
  <p><strong>У тебя более ранняя версия?</strong> <a class="btn" href="update.html">Обновить мир и сохранить дом →</a></p>
  <details><summary>Как перенести дом, вещи и задания из ранних версий</summary>
  <p><strong>1. Найди старый мир.</strong> В меню «Одиночная игра» выдели его и открой папку мира через настройки. В ней должен быть файл <code>level.dat</code>. Запомни путь и полностью закрой игру.</p>
