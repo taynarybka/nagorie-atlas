@@ -1,5 +1,9 @@
 'use strict';
 function stopLink(id){return id==='garden'?'atlas.html#0/8241/-2357/3.5':id==='owl'?'atlas.html#0/8111/-2506/3.5':'atlas.html#fire/'+id}
+function lessonRoute(id){
+ const route=id==='garden'?'1154/1004':id==='owl'?'0/1002':null;
+ return route?'<a href="castle.html#'+route+'/route">Путь в 3D ↗</a>':'';
+}
 const months=['Сентябрь','Октябрь','Ноябрь','Декабрь','Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август'];
 const dates='сентября октября ноября декабря января февраля марта апреля мая июня июля августа'.split(' ');
 const terms=['Осень','Зима','Весна','Лето'];
@@ -66,7 +70,7 @@ function render(n,part,remember=false){
   '<p class="action">'+(step===1&&idx!==0?'Примени «'+q.spell+'». ':'')+q.tasks[step]+'</p>'+(idx===2&&loc===1?'<p><a href="atlas.html#fire/54">Начало пути · читальный зал № 54 ↗</a></p>':'')+(idx===0?'<p><a href="index.html#story/firstmark">Проходы между залами и очаг № 15 →</a></p>':'')+(idx===1&&step<2?'<p>Если камин № 12 закрыт, начни у № 54 в Читальном зале. Иди на восток к лестнице на X 8326, Z −2429. Спустись по пролётам на Y 65. Мимо лодочной станции иди на восток к гавани. По пути откроется камин № 16.</p>':'')+(idx===1&&step===3?'<p>Выбери заряд ветра и отойди от колокола на четыре блока. Наведи прицел на колокол и нажми ПКМ. В случае промаха подожди, пока колокол перестанет качаться.</p>':'')+(idx===2&&step===3?'<p>Удобряй пшеницу правой кнопкой мыши, пока колосья не станут золотистыми. Убери костную муку из руки и нажми ПКМ по растению.</p>':'')+(idx<3&&step===4?'<p>Дойди до третьей точки и открой задание заново. Выбери ответ на первой странице.</p>':'')+(step===2?'<p>Если место занято, отойди хотя бы на 12 блоков от начала чужой площадки. Оставайся рядом с целью задания. После выхода из мира повтори подготовку в журнале.</p>':'')+'<ol>'+q.stops.map((id,j)=>{
     const dest=fires[id];
     return '<li class="'+(loc===j?'here':'')+'"><button data-step="'+(j*2)+'">'+(2*j+1)+'–'+(2*j+2)+'　'+dest[0]+'</button><a href="'+stopLink(id)+'">'+(id==='garden'?'Грядки':id==='owl'?'Стойка':'Камин № '+id)+' ↗</a></li>';
-  }).join('')+'</ol><div class="target"><a href="'+stopLink(q.stops[loc])+'">Показать на карте ↗</a><small>X '+place[1]+'　Y '+place[2]+'　Z '+place[3]+'</small></div><p class="note">В игре открой «Мои задания» и включи золотой след. Все шесть шагов можно пройти за один день.</p>'+after;
+  }).join('')+'</ol><div class="target"><a href="'+stopLink(q.stops[loc])+'">Показать на карте ↗</a>'+lessonRoute(q.stops[loc])+'<small>X '+place[1]+'　Y '+place[2]+'　Z '+place[3]+'</small></div><p class="note">В игре открой «Мои задания» и включи золотой след. Все шесть шагов можно пройти за один день.</p>'+after;
  }
  for(const button of $('all').querySelectorAll('button'))button.setAttribute('aria-current',+button.dataset.day===Math.floor(n/12)*12?'true':'false');
 }
